@@ -1,0 +1,416 @@
+class_name RunController
+extends Node
+## Conduz a run do Ato 1 dentro da Arena (o time do jogador nunca sai de cena):
+## mapa de nós → encontro (batalha/elite/chefe, evento, loja, descanso) →
+## economia e recompensas → mapa ... até o chefe.
+## Todos os números vêm de BalanceConfig.
+
+const ITEM_DB := preload("res://data/items/item_db.tres")
+const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
+const EVENT_LIST := preload("res://data/run/event_list.tres")
+const MENU_SCENE := "res://scenes/menu/menu_ide.tscn"
+
+var arena: Arena
+var player_stats: PlayerStats = preload("res://data/player/player_stats.tres")
+var game_state: GameState = preload("res://data/game_state/game_state.tres")
+var rng := RandomNumberGenerator.new()
+var nodes: Array[RunNode] = []
+var current: RunNode
+var hp := 0
+var max_hp := 0
+var win_streak := 0
+var loss_streak := 0
+var _used_events: Array[RunEvent] = []
+var _shop_offers: Array[Dictionary] = []
+
+var hud: RunHUD
+var map_ui: RunMapUI
+var dialog: ChoiceDialog
+
+
+func _ready() -> void:
+	arena = get_parent() as Arena
+	_build_ui()
+	arena.battle_handler.battle_finished.connect(_on_battle_finished)
+	player_stats.changed.connect(_update_hud)
+	start_run()
+
+
+func _build_ui() -> void:
+	var hud_layer := CanvasLayer.new()
+	hud_layer.layer = 1
+	add_child(hud_layer)
+	hud = RunHUD.new()
+	hud_layer.add_child(hud)
+	hud.map_requested.connect(_on_map_requested)
+
+	var overlay := CanvasLayer.new()
+	overlay.layer = 3
+	add_child(overlay)
+	map_ui = RunMapUI.new()
+	overlay.add_child(map_ui)
+	map_ui.node_chosen.connect(_on_node_chosen)
+	dialog = ChoiceDialog.new()
+	overlay.add_child(dialog)
+
+
+# ------------------------------------------------------------ início
+
+func start_run() -> void:
+	var cfg := Balance.cfg
+	rng.randomize()
+	game_state.current_phase = GameState.Phase.PREPARATION
+	game_state.encounter_ready = false
+	player_stats.level = cfg.run_start_level
+	player_stats.xp = 0
+	player_stats.gold = cfg.run_start_gold
+	max_hp = cfg.run_start_hp
+	hp = max_hp
+	win_streak = 0
+	loss_streak = 0
+	nodes = MapGenerator.generate(cfg, rng)
+	current = null
+	_update_hud()
+	dialog.open(
+		"Ato 1 — Assemble",
+		"Monte seu time e atravesse o mapa até o [color=#ff6b6b]Ransomware[/color].\n" +
+		"- Escolha o caminho: batalhas, elites, eventos, lojas e descanso.\n" +
+		"- Depois de cada combate você ganha [color=#ffd700]%s de ouro + juros[/color] (1 a cada %s guardados, até %s) e bônus de sequência.\n" % [cfg.income_base, cfg.interest_step, cfg.interest_cap] +
+		"- Derrotas tiram vida da run. Vida %s." % max_hp,
+		[{"text": "Abrir o mapa", "callback": _show_map.bind(true)}]
+	)
+
+
+# ------------------------------------------------------------ mapa
+
+func _available_ids() -> Array[int]:
+	var ids: Array[int] = []
+	if current == null:
+		for node in nodes:
+			if node.floor_index == 0:
+				ids.append(node.id)
+	else:
+		ids.assign(current.next)
+	return ids
+
+
+func _show_map(choose: bool) -> void:
+	map_ui.show_map(nodes, _available_ids(), current.id if current else -1, choose, "Vida %s/%s" % [hp, max_hp])
+
+
+func _on_map_requested() -> void:
+	if dialog.visible or map_ui.visible:
+		return
+	_show_map(false)
+
+
+func _on_node_chosen(id: int) -> void:
+	current = nodes[id]
+	_update_hud()
+	match current.type:
+		RunNode.Type.BATTLE, RunNode.Type.ELITE, RunNode.Type.BOSS:
+			_start_encounter()
+		RunNode.Type.EVENT:
+			_show_event()
+		RunNode.Type.SHOP:
+			_open_shop()
+		RunNode.Type.REST:
+			_show_rest()
+
+
+func _complete_node() -> void:
+	current.visited = true
+	_update_hud()
+	_show_map(true)
+
+
+# ------------------------------------------------------------ combate
+
+func _start_encounter() -> void:
+	var specs := EnemyGenerator.generate(current.floor_index, current.type, UNIT_POOL.available_units, ITEM_DB, rng)
+	arena.battle_handler.time_limit = Balance.cfg.boss_battle_time_limit if current.type == RunNode.Type.BOSS \
+		else Balance.cfg.battle_time_limit
+	arena.battle_handler.setup_encounter(specs)
+	game_state.encounter_ready = true
+	TooltipHandler.show_timed_popup(
+		"%s! Inimigos à direita (botão direito = detalhes). Monte o time e inicie a batalha." % current.get_type_name(), 3.0)
+
+
+func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) -> void:
+	if not current or not current.is_combat():
+		return
+	var cfg := Balance.cfg
+	game_state.encounter_ready = false
+	var lines: PackedStringArray = []
+	var is_boss := current.type == RunNode.Type.BOSS
+
+	if victory:
+		win_streak += 1
+		loss_streak = 0
+	else:
+		loss_streak += 1
+		win_streak = 0
+		var damage := cfg.boss_loss_damage if is_boss else cfg.loss_base_damage + floori(current.floor_index * cfg.loss_damage_per_floor)
+		damage += enemy_tiers_left * cfg.loss_damage_per_enemy_tier
+		if not is_boss:
+			damage = mini(damage, cfg.loss_damage_cap)
+		hp -= damage
+		lines.append("[color=#ff6b6b]-%s de vida[/color]%s (vida %s/%s)" % [damage, " — tempo esgotado" if timed_out else "", maxi(hp, 0), max_hp])
+
+	# Economia: juros sobre o que estava guardado + renda + sequência.
+	var interest := mini(player_stats.gold / maxi(cfg.interest_step, 1), cfg.interest_cap)
+	var streak := maxi(win_streak, loss_streak)
+	var streak_bonus: int = Balance.pick(cfg.streak_bonus, streak, 0)
+	var income := cfg.income_base + interest + streak_bonus + (cfg.win_bonus if victory else 0)
+	lines.append("Renda: [color=#ffd700]+%s de ouro[/color] (base %s, juros %s, sequência %s%s)" % [
+		income, cfg.income_base, interest, streak_bonus, ", vitória %s" % cfg.win_bonus if victory else ""])
+
+	if victory and current.type == RunNode.Type.BATTLE and rng.randf() < cfg.battle_item_drop_chance:
+		var drop: Item = ITEM_DB.components[rng.randi_range(0, ITEM_DB.components.size() - 1)]
+		arena.bench_items.add_new_item(drop)
+		lines.append("Componente encontrado: [color=#9fd3ff]%s[/color]" % drop.name)
+	if victory and current.type == RunNode.Type.ELITE:
+		income += cfg.elite_bonus_gold
+		lines.append("Elite derrotada: [color=#ffd700]+%s de ouro[/color] e escolha de componente" % cfg.elite_bonus_gold)
+
+	player_stats.gold += income
+	if not player_stats.is_max_level():
+		player_stats.xp += cfg.xp_per_combat
+		lines.append("+%s de XP" % cfg.xp_per_combat)
+	if cfg.free_reroll_after_combat:
+		arena.shop.refresh()
+	_update_hud()
+
+	var title := "Vitória!" if victory else "Derrota"
+	dialog.open(title, "\n".join(lines), [{"text": "Continuar", "callback": _after_combat.bind(victory)}])
+
+
+func _after_combat(victory: bool) -> void:
+	if hp <= 0:
+		_game_over()
+		return
+	match current.type:
+		RunNode.Type.BOSS:
+			if victory:
+				_run_victory()
+			else:
+				TooltipHandler.show_timed_popup("O Ransomware ainda resiste. Reforce o time e tente de novo!", 2.5)
+				_start_encounter()
+		RunNode.Type.ELITE:
+			if victory:
+				_offer_item_choice(Balance.cfg.elite_item_choices, _complete_node)
+			else:
+				_complete_node()
+		_:
+			_complete_node()
+
+
+func _offer_item_choice(count: int, then: Callable) -> void:
+	var options := []
+	var pool := ITEM_DB.components.duplicate()
+	pool.shuffle()
+	for i in mini(count, pool.size()):
+		var item: Item = pool[i]
+		options.append({
+			"text": "%s — %s" % [item.name, item.description],
+			"icon": _item_icon(item),
+			"callback": func():
+				arena.bench_items.add_new_item(item)
+				then.call()
+		})
+	dialog.open("Escolha um componente", "Ele vai para o seu inventário (à esquerda).", options)
+
+
+# ------------------------------------------------------------ eventos
+
+func _show_event() -> void:
+	var available := EVENT_LIST.events.filter(func(e): return not _used_events.has(e))
+	if available.is_empty():
+		_used_events.clear()
+		available = EVENT_LIST.events.duplicate()
+	var event: RunEvent = available[rng.randi_range(0, available.size() - 1)]
+	_used_events.append(event)
+	var options := []
+	for option: RunEventOption in event.options:
+		options.append({
+			"text": option.text,
+			"disabled": player_stats.gold < option.requires_gold,
+			"callback": _resolve_event_option.bind(option),
+		})
+	dialog.open(event.title, event.description, options)
+
+
+func _resolve_event_option(option: RunEventOption) -> void:
+	var success := rng.randf() < option.success_chance
+	var lines: PackedStringArray = []
+	if success:
+		lines.append(option.result_text)
+		_change_gold(option.gold, lines)
+		_change_hp(option.hp, lines)
+		if option.xp > 0 and not player_stats.is_max_level():
+			player_stats.xp += option.xp
+			lines.append("+%s de XP" % option.xp)
+		for i in option.components:
+			var item: Item = ITEM_DB.components[rng.randi_range(0, ITEM_DB.components.size() - 1)]
+			arena.bench_items.add_new_item(item)
+			lines.append("Recebeu: [color=#9fd3ff]%s[/color]" % item.name)
+		for i in option.combined_items:
+			var item: Item = ITEM_DB.combined[rng.randi_range(0, ITEM_DB.combined.size() - 1)]
+			arena.bench_items.add_new_item(item)
+			lines.append("Recebeu: [color=#9fd3ff]%s[/color]" % item.name)
+		if option.unit_cost > 0:
+			var unit := _take_unit_from_pool(option.unit_cost)
+			if unit:
+				arena.unit_spawner.spawn_unit(unit)
+				lines.append("Nova unidade: [color=#fafa82]%s[/color]" % unit.name)
+	else:
+		lines.append(option.fail_text)
+		_change_gold(option.fail_gold, lines)
+		_change_hp(option.fail_hp, lines)
+	_update_hud()
+	dialog.open("Resultado", "\n".join(lines), [{"text": "Continuar", "callback": _after_non_combat}])
+
+
+func _take_unit_from_pool(cost: int) -> UnitStats:
+	var pool := arena.shop.unit_pool
+	var candidates := pool.unit_pool.filter(func(s: UnitStats): return s.gold_cost == cost)
+	if candidates.is_empty():
+		candidates = UNIT_POOL.available_units.filter(func(s: UnitStats): return s.gold_cost == cost)
+		return candidates[rng.randi_range(0, candidates.size() - 1)] if not candidates.is_empty() else null
+	var picked: UnitStats = candidates[rng.randi_range(0, candidates.size() - 1)]
+	pool.unit_pool.erase(picked)
+	return picked
+
+
+func _change_gold(amount: int, lines: PackedStringArray) -> void:
+	if amount == 0:
+		return
+	player_stats.gold = maxi(0, player_stats.gold + amount)
+	lines.append(("[color=#ffd700]%+d de ouro[/color]" % amount))
+
+
+func _change_hp(amount: int, lines: PackedStringArray) -> void:
+	if amount == 0:
+		return
+	hp = clampi(hp + amount, 0, max_hp)
+	var color := "7dff8a" if amount > 0 else "ff6b6b"
+	lines.append("[color=#%s]%+d de vida[/color] (vida %s/%s)" % [color, amount, hp, max_hp])
+
+
+func _after_non_combat() -> void:
+	if hp <= 0:
+		_game_over()
+	else:
+		_complete_node()
+
+
+# ------------------------------------------------------------ loja
+
+func _open_shop() -> void:
+	var cfg := Balance.cfg
+	_shop_offers.clear()
+	var components := ITEM_DB.components.duplicate()
+	components.shuffle()
+	for i in mini(3, components.size()):
+		_shop_offers.append({"item": components[i], "price": cfg.shop_component_price, "sold": false})
+	if not ITEM_DB.combined.is_empty():
+		_shop_offers.append({"item": ITEM_DB.combined[rng.randi_range(0, ITEM_DB.combined.size() - 1)],
+			"price": cfg.shop_combined_price, "sold": false})
+	_shop_offers.append({"item": null, "price": cfg.shop_repair_price, "sold": false})
+	_show_shop_dialog()
+
+
+func _show_shop_dialog() -> void:
+	var options := []
+	for offer: Dictionary in _shop_offers:
+		var item: Item = offer.item
+		var label: String
+		if item:
+			label = "%s ($%s) — %s" % [item.name, offer.price, item.description]
+		else:
+			label = "Reparo: +%s de vida ($%s)" % [Balance.cfg.shop_repair_hp, offer.price]
+		if offer.sold:
+			label = "[vendido] " + label
+		options.append({
+			"text": label,
+			"icon": _item_icon(item) if item else null,
+			"disabled": offer.sold or player_stats.gold < offer.price or (not item and hp >= max_hp),
+			"keep_open": true,
+			"callback": _buy_offer.bind(offer),
+		})
+	options.append({"text": "Sair da loja", "callback": _complete_node})
+	dialog.open("Loja de Componentes", "Ouro: [color=#ffd700]%s[/color] · Vida: %s/%s" % [player_stats.gold, hp, max_hp], options)
+
+
+func _buy_offer(offer: Dictionary) -> void:
+	if offer.sold or player_stats.gold < offer.price:
+		return
+	player_stats.gold -= offer.price
+	if offer.item:
+		arena.bench_items.add_new_item(offer.item)
+		offer.sold = true
+	else:
+		hp = mini(hp + Balance.cfg.shop_repair_hp, max_hp)
+	_update_hud()
+	_show_shop_dialog()
+
+
+# ------------------------------------------------------------ descanso
+
+func _show_rest() -> void:
+	var cfg := Balance.cfg
+	var heal := roundi(max_hp * cfg.rest_heal_percent)
+	dialog.open("Descanso", "Um momento para respirar antes de seguir.", [
+		{"text": "Recarregar baterias: +%s de vida" % heal, "callback": func():
+			hp = mini(hp + heal, max_hp)
+			_update_hud()
+			_complete_node()},
+		{"text": "Refatorar o código: +%s de XP" % cfg.rest_xp, "disabled": player_stats.is_max_level(), "callback": func():
+			player_stats.xp += cfg.rest_xp
+			_complete_node()},
+	])
+
+
+# ------------------------------------------------------------ fim da run
+
+func _game_over() -> void:
+	var floor_reached := current.floor_index + 1 if current else 0
+	dialog.open("Fim da run", "Sua vida acabou no andar %s de %s.\nO código não compilou desta vez... ajuste as composições e tente outra vez!" % [
+		floor_reached, Balance.cfg.run_floors], _end_options())
+
+
+func _run_victory() -> void:
+	dialog.open("Ato 1 concluído!", "O [color=#ff6b6b]Ransomware[/color] foi descriptografado!\nVida restante: %s/%s · Ouro: %s · Nível %s" % [
+		hp, max_hp, player_stats.gold, player_stats.level], _end_options())
+
+
+func _end_options() -> Array:
+	return [
+		{"text": "Nova run", "callback": func(): get_tree().reload_current_scene()},
+		{"text": "Voltar ao menu", "callback": func(): get_tree().change_scene_to_file(MENU_SCENE)},
+	]
+
+
+# ------------------------------------------------------------ HUD
+
+func _update_hud() -> void:
+	if not hud or not is_inside_tree():
+		return
+	var cfg := Balance.cfg
+	var floor_text := "Andar %s/%s" % [current.floor_index + 1, cfg.run_floors] if current else "Início"
+	var interest := mini(player_stats.gold / maxi(cfg.interest_step, 1), cfg.interest_cap)
+	var streak_text := ""
+	if win_streak >= 2:
+		streak_text = "%s vitórias seguidas" % win_streak
+	elif loss_streak >= 2:
+		streak_text = "%s derrotas seguidas" % loss_streak
+	hud.update_info(maxi(hp, 0), max_hp, floor_text, interest, streak_text)
+
+
+func _item_icon(item: Item) -> Texture2D:
+	if not item:
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = preload("res://assets/sprites/items.png")
+	atlas.region = Rect2(Vector2(item.sprite_coordinates) * 32.0, Vector2(32, 32))
+	return atlas

@@ -86,9 +86,9 @@ func _start_chasing() -> void:
 	if not enabled:
 		return
 	if _mana_is_full():
-		_start_cast()
-		if is_casting():
-			return
+		# Adiado (pode estar dentro de um callback de física); a perseguição
+		# começa agora e o lançamento a substitui no próximo frame.
+		_start_cast.call_deferred()
 	var chase_state := ChaseState.new(actor)
 	chase_state.stuck.connect(_on_chase_state_stuck, CONNECT_ONE_SHOT)
 	chase_state.target_reached.connect(_on_chase_state_target_reached, CONNECT_ONE_SHOT)

@@ -20,6 +20,8 @@ static func setup(unit: BattleUnit) -> void:
 					target.status.add_armor_shred(1))
 		&"serra_cleave":
 			_serra(unit)
+		&"boss_ransomware":
+			unit.add_child(BossRansomware.new(unit))
 
 
 ## Python: +X% vel. de ataque para cada aliado de custo 1 ("simples") adjacente.

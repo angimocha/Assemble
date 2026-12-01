@@ -34,3 +34,11 @@ func _ready() -> void:
 	
 	MusicPlayer.play(arena_music_stream)
 	UnitNavigation.initialize(battle_grid, game_area)
+	
+	if run_enabled:
+		var run := RunController.new()
+		run.name = "RunController"
+		add_child(run)
+	else:
+		# Sem run (teste/arena avulsa): batalhas livres contra o encontro padrão.
+		battle_handler.game_state.encounter_ready = true

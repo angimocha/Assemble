@@ -12,5 +12,12 @@ enum Phase {
 		changed.emit()
 
 
+## Há inimigos posicionados esperando a batalha (controlado pela run).
+var encounter_ready := true:
+	set(value):
+		encounter_ready = value
+		changed.emit()
+
+
 func is_battling() -> bool: 
 	return current_phase == Phase.BATTLE

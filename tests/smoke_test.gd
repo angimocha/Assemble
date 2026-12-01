@@ -25,9 +25,49 @@ func _ready() -> void:
 	await _test_merge_items()
 	for i in BATTLES:
 		await _run_battle(i)
+	for i in 3:
+		await _run_boss_battle(i)
 	print("SMOKE TEST RESULTADOS: ", " | ".join(results))
 	print("SMOKE TEST FIM")
 	get_tree().quit()
+
+
+## Chefe contra um time forte (7 unidades tier 2 com itens): confere que as
+## mecânicas rodam e que ele é vencível.
+func _run_boss_battle(index: int) -> void:
+	var grid := arena.game_area.unit_grid
+	for unit: Unit in grid.get_all_units():
+		grid.remove_unit(grid.get_tile_of(unit))
+		unit.queue_free()
+	await get_tree().process_frame
+	var team: Array = ["postgresql", "perl", "serra_circular", "martelo_pneumatico", "gnu", "torreta", "drone_soldador"]
+	for i in team.size():
+		var unit := UNIT_SCENE.instantiate() as Unit
+		grid.add_child(unit)
+		var tile := Vector2i(3 if i < 4 else 1, [1, 2, 4, 5, 2, 3, 4][i])
+		grid.add_unit(tile, unit)
+		unit.global_position = arena.game_area.get_global_from_tile(tile) - Arena.HALF_CELL_SIZE
+		unit.stats = load("res://data/units/%s.tres" % team[i])
+		unit.stats.tier = 2
+		unit.item_handler.add_item((ITEM_DB.combined[(i + index) % ITEM_DB.combined.size()] as Item).duplicate())
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42 + index
+	arena.battle_handler.setup_encounter(EnemyGenerator.generate(9, RunNode.Type.BOSS, POOL.available_units, ITEM_DB, rng))
+	arena.battle_handler.time_limit = Balance.cfg.boss_battle_time_limit
+	await get_tree().process_frame
+	var state := {"done": false, "text": ""}
+	arena.battle_handler.battle_finished.connect(func(victory: bool, _t: int, timed_out: bool):
+		state.done = true
+		state.text = "chefe%s:%s%s" % [index, "V" if victory else "D", "(timeout)" if timed_out else ""], CONNECT_ONE_SHOT)
+	arena.battle_handler.game_state.current_phase = GameState.Phase.BATTLE
+	var elapsed := 0.0
+	while not state.done and elapsed < 200.0:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	results.append(state.text if state.done else "chefe%s:TRAVOU" % index)
+	arena.battle_handler.time_limit = 0.0
+	for _f in 3:
+		await get_tree().process_frame
 
 
 ## Merge 3 -> 1 com itens: nenhum item pode sumir nem duplicar.

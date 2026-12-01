@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://data/run/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://data/run/run_event_option.gd" id="2_opt"]
+
+[sub_resource type="Resource" id="opt_0"]
+script = ExtResource("2_opt")
+text = "Doar 5 de ouro (recebe uma unidade de custo 3)"
+requires_gold = 5
+gold = -5
+unit_cost = 3
+result_text = "A comunidade retribuiu: um novo colaborador entrou no seu time!"
+
+[sub_resource type="Resource" id="opt_1"]
+script = ExtResource("2_opt")
+text = "Dar uma estrela no repositório (+2 de ouro de patrocínio)"
+gold = 2
+result_text = "Uma estrela a mais no GitHub. Alguém mandou um trocado de agradecimento."
+
+[resource]
+script = ExtResource("1_event")
+title = "Doação Open Source"
+description = "Um projeto open source que você usa todo dia pede apoio."
+options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

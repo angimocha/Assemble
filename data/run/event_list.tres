@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EventList" format=3]
+
+[ext_resource type="Script" path="res://data/run/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://data/run/event_list.gd" id="2_list"]
+[ext_resource type="Resource" path="res://data/run/events/stack_overflow.tres" id="e_stack_overflow"]
+[ext_resource type="Resource" path="res://data/run/events/merge_conflict.tres" id="e_merge_conflict"]
+[ext_resource type="Resource" path="res://data/run/events/doacao_open_source.tres" id="e_doacao_open_source"]
+[ext_resource type="Resource" path="res://data/run/events/hackathon.tres" id="e_hackathon"]
+[ext_resource type="Resource" path="res://data/run/events/ferro_velho.tres" id="e_ferro_velho"]
+[ext_resource type="Resource" path="res://data/run/events/code_review.tres" id="e_code_review"]
+
+[resource]
+script = ExtResource("2_list")
+events = Array[ExtResource("1_event")]([ExtResource("e_stack_overflow"), ExtResource("e_merge_conflict"), ExtResource("e_doacao_open_source"), ExtResource("e_hackathon"), ExtResource("e_ferro_velho"), ExtResource("e_code_review")])

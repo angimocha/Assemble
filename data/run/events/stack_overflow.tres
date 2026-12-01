@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://data/run/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://data/run/run_event_option.gd" id="2_opt"]
+
+[sub_resource type="Resource" id="opt_0"]
+script = ExtResource("2_opt")
+text = "Copiar e colar sem ler (+1 componente, -4 de vida)"
+components = 1
+hp = -4
+result_text = "Funcionou... e trouxe junto uns bugs."
+
+[sub_resource type="Resource" id="opt_1"]
+script = ExtResource("2_opt")
+text = "Ler a documentação (+4 XP)"
+xp = 4
+result_text = "Você entendeu o porquê. Aprendizado garantido."
+
+[resource]
+script = ExtResource("1_event")
+title = "Stack Overflow"
+description = "Você encontra uma resposta antiga com 2 mil votos e um aviso: \"funciona na minha máquina\"."
+options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

@@ -81,6 +81,8 @@ extends Resource
 @export var loss_damage_per_enemy_tier := 1
 ## Dano extra por andar.
 @export var loss_damage_per_floor := 0.5
+## Dano máximo de uma derrota comum (o chefe usa boss_loss_damage).
+@export var loss_damage_cap := 10
 @export var boss_loss_damage := 10
 
 @export_group("Recompensas")
@@ -98,9 +100,9 @@ extends Resource
 
 @export_group("Inimigos")
 ## Orçamento (soma de custo × 3^(tier-1)) por andar.
-@export var enemy_budget_per_floor: Array[int] = [2, 4, 6, 8, 11, 14, 17, 20, 22, 18]
+@export var enemy_budget_per_floor: Array[int] = [2, 3, 5, 7, 9, 12, 14, 17, 19, 16]
 ## Quantidade máxima de inimigos por andar.
-@export var enemy_units_per_floor: Array[int] = [2, 3, 3, 4, 4, 5, 5, 6, 6, 4]
+@export var enemy_units_per_floor: Array[int] = [2, 2, 3, 3, 4, 4, 5, 5, 6, 4]
 ## Custo máximo das unidades inimigas por andar.
 @export var enemy_max_cost_per_floor: Array[int] = [1, 2, 2, 3, 3, 3, 4, 4, 4, 4]
 @export var elite_budget_multiplier := 1.5

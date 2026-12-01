@@ -72,7 +72,7 @@ func _on_pressed() -> void:
 	)
 	
 	if grids_full:
-		TooltipHandler.show_timed_popup("No available space for units!", 2.0)
+		TooltipHandler.show_timed_popup("Sem espaço para unidades!", 2.0)
 		return
 	
 	bought = true

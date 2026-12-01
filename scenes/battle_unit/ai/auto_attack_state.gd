@@ -61,7 +61,12 @@ func _attack() -> void:
 		hitbox.source = actor_unit
 		hitbox.collision_layer = actor_unit.stats.get_team_collision_layer()
 		hitbox.collision_mask = actor_unit.stats.get_team_collision_mask()
-		actor_unit.animation_player.animation_finished.connect(_on_attack_hit.unbind(1), CONNECT_ONE_SHOT)
+		var on_hit := _on_attack_hit.unbind(1)
+		if actor_unit.animation_player.animation_finished.is_connected(on_hit):
+			# Vel. de ataque altíssima: o golpe anterior ainda não terminou a animação.
+			_on_attack_hit()
+		else:
+			actor_unit.animation_player.animation_finished.connect(on_hit, CONNECT_ONE_SHOT)
 	else:
 		var projectile := actor_unit.ranged_attack.attack(target.global_position) as Projectile
 		projectile.target = target.global_position

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RunEvent" format=3]
+
+[ext_resource type="Script" path="res://data/run/run_event.gd" id="1_event"]
+[ext_resource type="Script" path="res://data/run/run_event_option.gd" id="2_opt"]
+
+[sub_resource type="Resource" id="opt_0"]
+script = ExtResource("2_opt")
+text = "Participar (60%: +8 de ouro; senão -5 de vida)"
+success_chance = 0.6
+gold = 8
+result_text = "Seu robô venceu a prova de seguir linha! Prêmio no bolso."
+fail_text = "O robô andou de ré o tempo todo. Noite em claro à toa."
+fail_hp = -5
+
+[sub_resource type="Resource" id="opt_1"]
+script = ExtResource("2_opt")
+text = "Dormir (+6 de vida)"
+hp = 6
+result_text = "Uma boa noite de sono resolve muitos bugs."
+
+[resource]
+script = ExtResource("1_event")
+title = "Hackathon de Robótica"
+description = "Um hackathon de 24 horas está começando agora mesmo."
+options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

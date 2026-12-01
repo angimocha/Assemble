@@ -26,7 +26,7 @@ func spawn_unit(unit: UnitStats) -> void:
 	var area := _get_first_available_area()
 	
 	if not area:
-		TooltipHandler.show_timed_popup("No available space for units!", 2.0)
+		TooltipHandler.show_timed_popup("Sem espaço para unidades!", 2.0)
 		return
 	
 	var new_unit := unit_scene_spawner.spawn_scene(area.unit_grid) as Unit

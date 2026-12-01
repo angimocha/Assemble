@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monsters.png" id="2_sheet"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/ring_ring_fireball.tscn" id="3_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_spell.wav" id="4_snd"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Ransomware"
+rarity = 3
+gold_cost = 5
+tier = 1
+pool_count = 0
+skin_coordinates = Vector2i(1, 3)
+spritesheet = ExtResource("2_sheet")
+visual_scale = 1.6
+team = 1
+max_health = Array[int]([800, 800, 800])
+max_mana = 0
+starting_mana = 0
+attack_damage = Array[int]([7, 7, 7])
+ability_power = 0
+attack_speed = 0.6
+armor = 3
+magic_resist = 0
+attack_range = 8
+ranged_attack = ExtResource("3_proj")
+auto_attack_sound = ExtResource("4_snd")
+ability_name = "Sequestro de Dados"
+ability_description = "A cada poucos segundos criptografa unidades (sem mana e mais lentas) e invoca Bugs e Malwares. Abaixo de 50% de vida ativa o Backup Criptografado (escudo) e fica enfurecido."
+passive_id = &"boss_ransomware"
+passive_name = "Chefe do Ato 1"
+passive_description = "Imóvel e inabalável. Quando cai, todos os lacaios são descriptografados (somem)."
+immobile = true
+displacement_immune = true

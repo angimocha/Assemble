@@ -42,6 +42,12 @@ func _on_unit_bought(unit: UnitStats) -> void:
 	unit_bought.emit(unit)
 
 
+## Nova loja sem custo (após cada combate da run).
+func refresh() -> void:
+	_put_back_remaining_to_pool()
+	_roll_units()
+
+
 func _on_reroll_button_pressed() -> void:
 	_put_back_remaining_to_pool()
 	_roll_units()
