@@ -72,10 +72,10 @@ func start_run() -> void:
 	current = null
 	_update_hud()
 	dialog.open(
-		"Ato 1 — Assemble",
-		"Monte seu time e atravesse o mapa até o [color=#ff6b6b]Ransomware[/color].\n" +
+		"Ato 1 - Assemble",
+		"Monte seu time e atravesse o mapa ate o [color=#ff6b6b]Ransomware[/color].\n" +
 		"- Escolha o caminho: batalhas, elites, eventos, lojas e descanso.\n" +
-		"- Depois de cada combate você ganha [color=#ffd700]%s de ouro + juros[/color] (1 a cada %s guardados, até %s) e bônus de sequência.\n" % [cfg.income_base, cfg.interest_step, cfg.interest_cap] +
+		"- Depois de cada combate voce ganha [color=#ffd700]%s de ouro + juros[/color] (1 a cada %s guardados, ate %s) e bonus de sequencia.\n" % [cfg.income_base, cfg.interest_step, cfg.interest_cap] +
 		"- Derrotas tiram vida da run. Vida %s." % max_hp,
 		[{"text": "Abrir o mapa", "primary": true, "callback": _show_map.bind(true)}]
 	)
@@ -133,7 +133,7 @@ func _start_encounter() -> void:
 	arena.battle_handler.setup_encounter(specs)
 	game_state.encounter_ready = true
 	TooltipHandler.show_timed_popup(
-		"%s! Inimigos à direita (botão direito = detalhes). Monte o time e inicie a batalha." % current.get_type_name(), 3.0)
+		"%s! Inimigos a direita (botao direito = detalhes). Monte o time e inicie a batalha." % current.get_type_name(), 3.0)
 
 
 func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) -> void:
@@ -155,15 +155,16 @@ func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) 
 		if not is_boss:
 			damage = mini(damage, cfg.loss_damage_cap)
 		hp -= damage
-		lines.append("[color=#ff6b6b]-%s de vida[/color]%s (vida %s/%s)" % [damage, " — tempo esgotado" if timed_out else "", maxi(hp, 0), max_hp])
+		lines.append("[color=#ff6b6b]-%s de vida[/color]%s (vida %s/%s)" % [damage, " - tempo esgotado" if timed_out else "", maxi(hp, 0), max_hp])
 
 	# Economia: juros sobre o que estava guardado + renda + sequência.
 	var interest := mini(player_stats.gold / maxi(cfg.interest_step, 1), cfg.interest_cap)
 	var streak := maxi(win_streak, loss_streak)
 	var streak_bonus: int = Balance.pick(cfg.streak_bonus, streak, 0)
-	var income := cfg.income_base + interest + streak_bonus + (cfg.win_bonus if victory else 0)
-	lines.append("Renda: [color=#ffd700]+%s de ouro[/color] (base %s, juros %s, sequência %s%s)" % [
-		income, cfg.income_base, interest, streak_bonus, ", vitória %s" % cfg.win_bonus if victory else ""])
+	var floor_bonus := floori(current.floor_index * cfg.income_per_floor)
+	var income := cfg.income_base + floor_bonus + interest + streak_bonus + (cfg.win_bonus if victory else 0)
+	lines.append("Renda: [color=#ffd700]+%s de ouro[/color] (base %s, andar %s, juros %s, sequencia %s%s)" % [
+		income, cfg.income_base, floor_bonus, interest, streak_bonus, ", vitoria %s" % cfg.win_bonus if victory else ""])
 
 	if victory and current.type == RunNode.Type.BATTLE and rng.randf() < cfg.battle_item_drop_chance:
 		var drop: Item = ITEM_DB.components[rng.randi_range(0, ITEM_DB.components.size() - 1)]
@@ -181,7 +182,7 @@ func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) 
 		arena.shop.refresh()
 	_update_hud()
 
-	var title := "Vitória!" if victory else "Derrota"
+	var title := "Vitoria!" if victory else "Derrota"
 	dialog.open(title, "\n".join(lines), [{"text": "Continuar", "primary": true, "callback": _after_combat.bind(victory)}])
 
 
@@ -212,13 +213,13 @@ func _offer_item_choice(count: int, then: Callable) -> void:
 	for i in mini(count, pool.size()):
 		var item: Item = pool[i]
 		options.append({
-			"text": "%s — %s" % [item.name, item.description],
+			"text": "%s - %s" % [item.name, item.description],
 			"icon": _item_icon(item),
 			"callback": func():
 				arena.bench_items.add_new_item(item)
 				then.call()
 		})
-	dialog.open("Escolha um componente", "Ele vai para o seu inventário (à esquerda).", options)
+	dialog.open("Escolha um componente", "Ele vai para o seu inventario (a esquerda).", options)
 
 
 # ------------------------------------------------------------ eventos
@@ -326,7 +327,7 @@ func _show_shop_dialog() -> void:
 		var item: Item = offer.item
 		var label: String
 		if item:
-			label = "%s ($%s) — %s" % [item.name, offer.price, item.description]
+			label = "%s ($%s) - %s" % [item.name, offer.price, item.description]
 		else:
 			label = "Reparo: +%s de vida ($%s)" % [Balance.cfg.shop_repair_hp, offer.price]
 		if offer.sold:
@@ -343,7 +344,7 @@ func _show_shop_dialog() -> void:
 			"callback": _buy_offer.bind(offer),
 		})
 	options.append({"text": "Sair da loja", "primary": true, "callback": _complete_node})
-	dialog.open("Loja de Componentes", "Ouro: [color=#ffd700]%s[/color] · Vida: %s/%s" % [player_stats.gold, hp, max_hp], options)
+	dialog.open("Loja de Componentes", "Ouro: [color=#ffd700]%s[/color] - Vida: %s/%s" % [player_stats.gold, hp, max_hp], options)
 
 
 func _buy_offer(offer: Dictionary) -> void:
@@ -369,7 +370,7 @@ func _show_rest() -> void:
 			hp = mini(hp + heal, max_hp)
 			_update_hud()
 			_complete_node()},
-		{"text": "Refatorar o código: +%s de XP" % cfg.rest_xp, "disabled": player_stats.is_max_level(), "callback": func():
+		{"text": "Refatorar o codigo: +%s de XP" % cfg.rest_xp, "disabled": player_stats.is_max_level(), "callback": func():
 			player_stats.xp += cfg.rest_xp
 			_complete_node()},
 	])
@@ -379,12 +380,12 @@ func _show_rest() -> void:
 
 func _game_over() -> void:
 	var floor_reached := current.floor_index + 1 if current else 0
-	dialog.open("Fim da run", "Sua vida acabou no andar %s de %s.\nO código não compilou desta vez... ajuste as composições e tente outra vez!" % [
+	dialog.open("Fim da run", "Sua vida acabou no andar %s de %s.\nO codigo nao compilou desta vez... ajuste as composicoes e tente outra vez!" % [
 		floor_reached, Balance.cfg.run_floors], _end_options())
 
 
 func _run_victory() -> void:
-	dialog.open("Ato 1 concluído!", "O [color=#ff6b6b]Ransomware[/color] foi descriptografado!\nVida restante: %s/%s · Ouro: %s · Nível %s" % [
+	dialog.open("Ato 1 concluido!", "O [color=#ff6b6b]Ransomware[/color] foi descriptografado!\nVida restante: %s/%s - Ouro: %s - Nivel %s" % [
 		hp, max_hp, player_stats.gold, player_stats.level], _end_options())
 
 
@@ -401,11 +402,11 @@ func _update_hud() -> void:
 	if not hud or not is_inside_tree():
 		return
 	var cfg := Balance.cfg
-	var floor_text := "Andar %s/%s" % [current.floor_index + 1, cfg.run_floors] if current else "Início"
+	var floor_text := "Andar %s/%s" % [current.floor_index + 1, cfg.run_floors] if current else "Inicio"
 	var interest := mini(player_stats.gold / maxi(cfg.interest_step, 1), cfg.interest_cap)
 	var streak_text := ""
 	if win_streak >= 2:
-		streak_text = "%s vitórias seguidas" % win_streak
+		streak_text = "%s vitorias seguidas" % win_streak
 	elif loss_streak >= 2:
 		streak_text = "%s derrotas seguidas" % loss_streak
 	hud.update_info(maxi(hp, 0), max_hp, floor_text, interest, streak_text)

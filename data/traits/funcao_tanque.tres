@@ -26,4 +26,4 @@ levels = 2
 unit_requirements = Array[int]([2, 4])
 trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
 is_role = true
-level_descriptions = Array[String](["(2) Membros: +20% de vida máxima.", "(4) Membros: +45% de vida máxima."])
+level_descriptions = Array[String](["(2) Membros: +20% de vida maxima.", "(4) Membros: +45% de vida maxima."])

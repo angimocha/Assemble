@@ -1,6 +1,6 @@
 class_name LearningTraitBonus
 extends TraitBonus
-## Cibernética e Redes Neurais ("Aprendizado de Máquina"): cada ataque que
+## Cibernética e Redes Neurais ("Aprendizado de Maquina"): cada ataque que
 ## acerta treina a rede e aumenta o dano (ataques e habilidades), até um limite.
 
 ## +dano por acúmulo (0.03 = +3%).

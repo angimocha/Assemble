@@ -1,6 +1,6 @@
 class_name TransacaoAcid
 extends UnitAbility
-## PostgreSQL — "Transação ACID": golpeia ao redor, ganha armadura e se recupera.
+## PostgreSQL — "Transacao ACID": golpeia ao redor, ganha armadura e se recupera.
 
 
 func use() -> void:

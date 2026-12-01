@@ -7,7 +7,7 @@ resource_local_to_scene = true
 script = ExtResource("1_led")
 name = "LED RGB"
 id = &"led_rgb"
-description = "Início: muda a cor do robô e sorteia um buff.
+description = "Inicio: muda a cor do robo e sorteia um buff.
 Vermelho: +50% de dano.
 Verde: cura 5% da vida por segundo.
 Azul: +5 de mana por segundo."

@@ -1,6 +1,6 @@
 class_name DiscoGiratorio
 extends UnitAbility
-## Serra Circular — "Disco Giratório": corta todos os inimigos ao redor.
+## Serra Circular — "Disco Giratorio": corta todos os inimigos ao redor.
 
 
 func use() -> void:

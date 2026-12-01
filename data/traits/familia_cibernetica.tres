@@ -17,11 +17,11 @@ max_stacks = 10
 
 [resource]
 script = ExtResource("1_trait")
-name = "Cibernética"
+name = "Cibernetica"
 icon = ExtResource("3_icon")
-description = "Cibernética e redes neurais. Aprendizado de máquina: cada ataque que acerta treina a rede e aumenta o dano (máx. 10 acúmulos)."
+description = "Cibernetica e redes neurais. Aprendizado de maquina: cada ataque que acerta treina a rede e aumenta o dano (max. 10 acumulos)."
 levels = 2
 unit_requirements = Array[int]([2, 3])
 trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
 is_role = false
-level_descriptions = Array[String](["(2) Membros: +3% de dano por acerto (até +30%).", "(3) Membros: +6% de dano por acerto (até +60%)."])
+level_descriptions = Array[String](["(2) Membros: +3% de dano por acerto (ate +30%).", "(3) Membros: +6% de dano por acerto (ate +60%)."])

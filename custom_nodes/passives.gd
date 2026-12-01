@@ -13,7 +13,10 @@ static func setup(unit: BattleUnit) -> void:
 		&"rollback":
 			_rollback(unit)
 		&"linha_reta":
-			jump_to_backline.call_deferred(unit)
+			var delay := unit.stats.get_ability_param("passiva_atraso", 2.5)
+			var landing_stun := unit.stats.get_ability_param("passiva_atordoamento", 0.6)
+			unit.get_tree().create_timer(delay, false).timeout.connect(
+				jump_to_backline.bind(unit, landing_stun))
 		&"roer_fios":
 			unit.attack_landed.connect(func(target: BattleUnit):
 				if Fx.is_alive(target):
@@ -87,8 +90,8 @@ static func _serra(unit: BattleUnit) -> void:
 
 
 ## Salta para um tile livre perto do inimigo mais distante (retaguarda).
-static func jump_to_backline(unit: BattleUnit) -> void:
-	if not Fx.is_alive(unit):
+static func jump_to_backline(unit: Variant, landing_stun := 0.0) -> void:
+	if not Fx.is_alive(unit) or not unit.unit_ai.enabled:
 		return
 	var target := Fx.farthest(unit.global_position, Fx.get_enemies(unit))
 	if not target:
@@ -101,3 +104,5 @@ static func jump_to_backline(unit: BattleUnit) -> void:
 		return
 	if UnitNavigation.move_unit_to_tile(unit, tile, 0.35, true):
 		Fx.float_text(unit, unit.global_position, "retaguarda!", Fx.COLOR_INFO)
+		if landing_stun > 0.0:
+			unit.unit_ai.stun(landing_stun)

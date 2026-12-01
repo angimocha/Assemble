@@ -53,7 +53,7 @@ func _ready() -> void:
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	legend.position = Vector2(12, 300)
 	legend.size = Vector2(616, 50)
-	legend.text = "[color=#aaaaaa]Batalha · [color=#ff8a3d]Elite[/color] · [color=#c07dff]? Evento[/color] · [color=#ffd700]Loja[/color] · [color=#7dff8a]Descanso[/color] · [color=#ff6b6b]Chefe[/color]\nPasse o mouse sobre um nó para ver o que ele oferece. O ouro guardado rende juros entre as batalhas.[/color]"
+	legend.text = "[color=#aaaaaa]Batalha - [color=#ff8a3d]Elite[/color] - [color=#c07dff]? Evento[/color] - [color=#ffd700]Loja[/color] - [color=#7dff8a]Descanso[/color] - [color=#ff6b6b]Chefe[/color]\nPasse o mouse sobre um no para ver o que ele oferece. O ouro guardado rende juros entre as batalhas.[/color]"
 	add_child(legend)
 
 	_close_button = Button.new()
@@ -80,7 +80,7 @@ func show_map(new_nodes: Array[RunNode], new_available: Array[int], new_current:
 	available = new_available
 	current_id = new_current
 	choosing = choose
-	_title.text = ("Ato 1 — escolha o próximo nó" if choose else "Ato 1 — mapa da run") + ("   " + hp_text if hp_text else "")
+	_title.text = ("Ato 1 - escolha o proximo no" if choose else "Ato 1 - mapa da run") + ("   " + hp_text if hp_text else "")
 	_close_button.visible = not choose
 	_rebuild()
 	visible = true

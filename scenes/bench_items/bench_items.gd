@@ -49,7 +49,7 @@ func add_item(item: Item) -> void:
 	if not slot:
 		pending.append(item)
 		_update_pending_label()
-		TooltipHandler.show_timed_popup("Inventário cheio: item na fila (+%s)" % pending.size(), 1.5)
+		TooltipHandler.show_timed_popup("Inventario cheio: item na fila (+%s)" % pending.size(), 1.5)
 		return
 	var bench_item := scene_spawner.spawn_scene(slot) as BenchItem
 	bench_item.item = item

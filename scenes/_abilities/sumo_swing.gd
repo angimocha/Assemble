@@ -1,6 +1,6 @@
 class_name SumoSwing
 extends UnitAbility
-## Robô Sumô — "Empurrão de Borda": golpe giratório que empurra o alvo para
+## Robô Sumô — "Empurrao de Borda": golpe giratório que empurra o alvo para
 ## fora da formação.
 
 ## Usado só se a unidade não tiver ability_values definidos.

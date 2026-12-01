@@ -29,7 +29,7 @@ func _build(trait_data: Trait, unique_units: int, tree: SceneTree) -> void:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	header.add_child(icon)
 	var title := Label.new()
-	title.text = "%s  (%s)" % [trait_data.name, "função" if trait_data.is_role else "família"]
+	title.text = "%s  (%s)" % [trait_data.name, "funcao" if trait_data.is_role else "familia"]
 	header.add_child(title)
 	add_child(header)
 
@@ -50,7 +50,7 @@ func _build(trait_data: Trait, unique_units: int, tree: SceneTree) -> void:
 		else:
 			lines.append("[color=#8a8a8a]%s[/color]" % line)
 	lines.append("")
-	lines.append("No tabuleiro: [color=#%s]%s[/color] únicos" % [ACTIVE_COLOR, unique_units])
+	lines.append("No tabuleiro: [color=#%s]%s[/color] unicos" % [ACTIVE_COLOR, unique_units])
 	text.text = "\n".join(lines)
 	add_child(text)
 
@@ -71,7 +71,7 @@ func _build(trait_data: Trait, unique_units: int, tree: SceneTree) -> void:
 	legend.scroll_active = false
 	legend.custom_minimum_size = Vector2(WIDTH, 0)
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	legend.text = "[color=#7dff8a]tabuleiro[/color] · [color=#6fb7ff]banco[/color] · [color=#666666]não tem[/color]"
+	legend.text = "[color=#7dff8a]tabuleiro[/color] - [color=#6fb7ff]banco[/color] - [color=#666666]nao tem[/color]"
 	add_child(legend)
 
 

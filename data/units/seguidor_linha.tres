@@ -30,7 +30,7 @@ pool_count = 12
 skin_coordinates = Vector2i(1, 1)
 team = 0
 max_health = Array[int]([30, 48, 78])
-max_mana = 30
+max_mana = 40
 starting_mana = 0
 attack_damage = Array[int]([4, 6, 9])
 ability_power = 0
@@ -41,13 +41,15 @@ attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
 ability_name = "Curva Fechada"
-ability_description = "Dois golpes rápidos de {valor} de dano no alvo."
+ability_description = "Dois golpes rapidos de {valor} de dano no alvo."
 ability_values = Array[int]([7, 11, 17])
 ability_params = Dictionary[String, float]({
-"intervalo": 0.2
+"intervalo": 0.2,
+"passiva_atraso": 2.5,
+"passiva_atordoamento": 0.6
 })
 passive_id = &"linha_reta"
 passive_name = "Segue a Linha"
-passive_description = "No início da batalha, corre direto para a retaguarda inimiga. Solda Fria."
+passive_description = "Depois de {passiva_atraso}s de batalha, corre ate o inimigo mais distante e fica {passiva_atordoamento}s se reorganizando ao chegar (bom momento para revidar). Solda Fria."
 move_speed = 1.3
 loose_connection = true

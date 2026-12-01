@@ -46,6 +46,6 @@ func _make_label(parent: Node) -> Label:
 
 func update_info(hp: int, max_hp: int, floor_text: String, interest: int, streak_text: String) -> void:
 	var hp_color := "7dff8a" if hp > max_hp * 0.5 else ("ffd700" if hp > max_hp * 0.25 else "ff6b6b")
-	_line1.text = "Vida %s/%s · %s" % [hp, max_hp, floor_text]
+	_line1.text = "Vida %s/%s - %s" % [hp, max_hp, floor_text]
 	_line1.add_theme_color_override("font_color", Color(hp_color))
-	_line2.text = "Juros +%s%s" % [interest, (" · " + streak_text) if streak_text else ""]
+	_line2.text = "Juros +%s%s" % [interest, (" - " + streak_text) if streak_text else ""]

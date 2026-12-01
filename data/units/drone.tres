@@ -31,13 +31,13 @@ ranged_attack = ExtResource("2_proj")
 ability = ExtResource("4_ab")
 auto_attack_sound = ExtResource("3_snd")
 ability_name = "Laser Barrage"
-ability_description = "Dispara {valor} tiros extras em inimigos aleatórios e dá +{critico_pct}% de chance de crítico a todos os aliados por {duracao}s."
+ability_description = "Dispara {valor} tiros extras em inimigos aleatorios e da +{critico_pct}% de chance de critico a todos os aliados por {duracao}s."
 ability_values = Array[int]([3, 4, 6])
 ability_params = Dictionary[String, float]({
 "critico_pct": 0.15,
 "duracao": 4.0,
 "intervalo": 0.15
 })
-passive_name = "Câmera FPV"
-passive_description = "Mira precisa: 10% de chance de crítico."
+passive_name = "Camera FPV"
+passive_description = "Mira precisa: 10% de chance de critico."
 crit_chance = 0.1

@@ -12,12 +12,12 @@ result_text = "Funcionou... e trouxe junto uns bugs."
 
 [sub_resource type="Resource" id="opt_1"]
 script = ExtResource("2_opt")
-text = "Ler a documentação (+4 XP)"
+text = "Ler a documentacao (+4 XP)"
 xp = 4
-result_text = "Você entendeu o porquê. Aprendizado garantido."
+result_text = "Voce entendeu o porque. Aprendizado garantido."
 
 [resource]
 script = ExtResource("1_event")
 title = "Stack Overflow"
-description = "Você encontra uma resposta antiga com 2 mil votos e um aviso: \"funciona na minha máquina\"."
+description = "Voce encontra uma resposta antiga com 2 mil votos e um aviso: \"funciona na minha maquina\"."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

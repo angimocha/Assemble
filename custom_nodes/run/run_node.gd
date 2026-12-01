@@ -16,7 +16,7 @@ const TYPE_NAMES := {
 const TYPE_HINTS := {
 	Type.BATTLE: "Combate normal. Renda + chance de componente.",
 	Type.ELITE: "Inimigos mais fortes e com itens. Recompensa: escolha 1 componente + ouro.",
-	Type.EVENT: "Encontro aleatório com escolhas.",
+	Type.EVENT: "Encontro aleatorio com escolhas.",
 	Type.SHOP: "Compre itens e reparos com ouro.",
 	Type.REST: "Recupere vida ou ganhe XP.",
 	Type.BOSS: "Fim do Ato 1.",

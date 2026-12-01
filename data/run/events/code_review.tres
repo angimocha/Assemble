@@ -5,22 +5,22 @@
 
 [sub_resource type="Resource" id="opt_0"]
 script = ExtResource("2_opt")
-text = "Aceitar a revisão (+3 XP, +1 de ouro)"
+text = "Aceitar a revisao (+3 XP, +1 de ouro)"
 xp = 3
 gold = 1
-result_text = "Revisão dura, mas o código saiu bem melhor."
+result_text = "Revisao dura, mas o codigo saiu bem melhor."
 
 [sub_resource type="Resource" id="opt_1"]
 script = ExtResource("2_opt")
-text = "Pular direto para produção (50%: +1 item combinado; senão -6 de vida)"
+text = "Pular direto para producao (50%: +1 item combinado; senao -6 de vida)"
 success_chance = 0.5
 combined_items = 1
 result_text = "Deploy de sexta-feira e nada quebrou. Sorte grande!"
-fail_text = "Produção caiu às 18h de sexta. Plantão no fim de semana."
+fail_text = "Producao caiu as 18h de sexta. Plantao no fim de semana."
 fail_hp = -6
 
 [resource]
 script = ExtResource("1_event")
 title = "Code Review Surpresa"
-description = "O tech lead quer revisar seu código antes do deploy."
+description = "O tech lead quer revisar seu codigo antes do deploy."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

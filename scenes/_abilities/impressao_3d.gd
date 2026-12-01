@@ -1,6 +1,6 @@
 class_name Impressao3D
 extends UnitAbility
-## Impressora 3D — "Impressão": escudo nos aliados mais feridos e imprime um mini-drone.
+## Impressora 3D — "Impressao": escudo nos aliados mais feridos e imprime um mini-drone.
 
 @export var summon_stats: UnitStats
 

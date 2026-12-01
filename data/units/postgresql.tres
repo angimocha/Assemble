@@ -40,7 +40,7 @@ magic_resist = 0
 attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
-ability_name = "Transação ACID"
+ability_name = "Transacao ACID"
 ability_description = "Causa {valor} de dano ao redor, ganha +{armadura} de armadura por {duracao}s e recupera {cura_pct}% da vida perdida."
 ability_values = Array[int]([15, 25, 40])
 ability_params = Dictionary[String, float]({
@@ -53,5 +53,5 @@ ability_params = Dictionary[String, float]({
 })
 passive_id = &"rollback"
 passive_name = "ROLLBACK"
-passive_description = "Na primeira vez que cair abaixo de {passiva_limite_pct}% de vida, volta para {passiva_restaura_pct}%. Não pode ser empurrado e sofre metade dos atordoamentos."
+passive_description = "Na primeira vez que cair abaixo de {passiva_limite_pct}% de vida, volta para {passiva_restaura_pct}%. Nao pode ser empurrado e sofre metade dos atordoamentos."
 displacement_immune = true

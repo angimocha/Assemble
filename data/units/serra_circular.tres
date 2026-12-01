@@ -40,8 +40,8 @@ magic_resist = 0
 attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
-ability_name = "Disco Giratório"
-ability_description = "Corta todos os inimigos a até {raio} tiles: {valor} de dano."
+ability_name = "Disco Giratorio"
+ability_description = "Corta todos os inimigos a ate {raio} tiles: {valor} de dano."
 ability_values = Array[int]([14, 22, 34])
 ability_params = Dictionary[String, float]({
 "raio": 1.5,
@@ -50,6 +50,6 @@ ability_params = Dictionary[String, float]({
 "passiva_movimento_pct": 0.2
 })
 passive_id = &"serra_cleave"
-passive_name = "Lâmina Exposta"
-passive_description = "Ataques causam {passiva_cleave_pct}% do dano em volta do alvo. Cada abate dá +{passiva_abate_pct}% de vel. de ataque e +{passiva_movimento_pct}% de movimento. Superaquece."
+passive_name = "Lamina Exposta"
+passive_description = "Ataques causam {passiva_cleave_pct}% do dano em volta do alvo. Cada abate da +{passiva_abate_pct}% de vel. de ataque e +{passiva_movimento_pct}% de movimento. Superaquece."
 overheat = true

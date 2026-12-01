@@ -31,6 +31,6 @@ ability_name = "Sequestro de Dados"
 ability_description = "A cada poucos segundos criptografa unidades (sem mana e mais lentas) e invoca Bugs e Malwares. Abaixo de 50% de vida ativa o Backup Criptografado (escudo) e fica enfurecido."
 passive_id = &"boss_ransomware"
 passive_name = "Chefe do Ato 1"
-passive_description = "Imóvel e inabalável. Quando cai, todos os lacaios são descriptografados (somem)."
+passive_description = "Imovel e inabalavel. Quando cai, todos os lacaios sao descriptografados (somem)."
 immobile = true
 displacement_immune = true

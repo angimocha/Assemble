@@ -5,9 +5,9 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_item")
-name = "Fibra Óptica"
+name = "Fibra Optica"
 id = &"fibra_optica"
-description = "+20% de vel. de ataque e +1 de alcance (unidades à distância)."
+description = "+20% de vel. de ataque e +1 de alcance (unidades a distancia)."
 component = false
 sprite_coordinates = Vector2i(7, 0)
 attack_speed_pct = 0.2

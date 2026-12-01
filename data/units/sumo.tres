@@ -21,7 +21,7 @@ stream_3/stream = ExtResource("s4")
 
 [resource]
 script = ExtResource("1_script")
-name = "Robô Sumô"
+name = "Robo Sumo"
 rarity = 0
 gold_cost = 1
 tier = 1
@@ -40,8 +40,8 @@ magic_resist = 0
 attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
-ability_name = "Empurrão de Borda"
-ability_description = "Gira causando {valor} de dano e empurra o alvo {empurrao} tiles, desalinhando a formação."
+ability_name = "Empurrao de Borda"
+ability_description = "Gira causando {valor} de dano e empurra o alvo {empurrao} tiles, desalinhando a formacao."
 ability_values = Array[int]([6, 9, 14])
 ability_params = Dictionary[String, float]({
 "empurrao": 2.0

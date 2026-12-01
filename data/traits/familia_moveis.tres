@@ -18,11 +18,11 @@ crit_chance = 0.1
 
 [resource]
 script = ExtResource("1_trait")
-name = "Robôs Móveis"
+name = "Robos Moveis"
 icon = ExtResource("3_icon")
-description = "Robôs de locomoção. Tração: andam e atacam mais rápido."
+description = "Robos de locomocao. Tracao: andam e atacam mais rapido."
 levels = 2
 unit_requirements = Array[int]([2, 3])
 trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
 is_role = false
-level_descriptions = Array[String](["(2) Membros: +30% de movimento e +15% de vel. de ataque.", "(3) Membros: +60% de movimento, +30% de vel. de ataque e +10% de crítico."])
+level_descriptions = Array[String](["(2) Membros: +30% de movimento e +15% de vel. de ataque.", "(3) Membros: +60% de movimento, +30% de vel. de ataque e +10% de critico."])

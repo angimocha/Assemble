@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="opt_0"]
 script = ExtResource("2_opt")
-text = "Garimpar peças por 3 de ouro (+2 componentes)"
+text = "Garimpar pecas por 3 de ouro (+2 componentes)"
 requires_gold = 3
 gold = -3
 components = 2
@@ -19,6 +19,6 @@ result_text = "O cobre vale bem mais do que parece."
 
 [resource]
 script = ExtResource("1_event")
-title = "Ferro-velho de Robótica"
-description = "Uma pilha de placas, motores e sensores esquecidos atrás do laboratório."
+title = "Ferro-velho de Robotica"
+description = "Uma pilha de placas, motores e sensores esquecidos atras do laboratorio."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

@@ -21,7 +21,7 @@ stream_3/stream = ExtResource("s4")
 
 [resource]
 script = ExtResource("1_script")
-name = "Robô K9"
+name = "Robo K9"
 rarity = 1
 gold_cost = 2
 tier = 1
@@ -32,7 +32,7 @@ team = 0
 max_health = Array[int]([36, 58, 94])
 max_mana = 40
 starting_mana = 0
-attack_damage = Array[int]([5, 8, 11])
+attack_damage = Array[int]([4, 6, 9])
 ability_power = 0
 attack_speed = 1.0
 armor = 1
@@ -41,14 +41,14 @@ attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
 ability_name = "Roer os Fios"
-ability_description = "Morde o alvo (-{reducao} de armadura) e provoca um Curto-Circuito: {valor} de dano a até {raio} tiles e os inimigos travam."
-ability_values = Array[int]([9, 14, 22])
+ability_description = "Morde o alvo (-{reducao} de armadura) e provoca um Curto-Circuito: {valor} de dano a ate {raio} tiles e os inimigos travam."
+ability_values = Array[int]([8, 12, 18])
 ability_params = Dictionary[String, float]({
 "reducao": 2.0,
 "raio": 1.5
 })
 passive_id = &"roer_fios"
 passive_name = "Dentes Afiados"
-passive_description = "Caça a retaguarda. Ataques reduzem 1 de armadura do alvo (acumula até 5)."
+passive_description = "Caca a retaguarda. Ataques reduzem 1 de armadura do alvo (acumula ate 5)."
 move_speed = 1.2
 target_priority = 1

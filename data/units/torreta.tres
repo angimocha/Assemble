@@ -31,13 +31,13 @@ ranged_attack = ExtResource("2_proj")
 ability = ExtResource("4_ab")
 auto_attack_sound = ExtResource("3_snd")
 ability_name = "Rajada"
-ability_description = "Dispara {valor} tiros rápidos ({dano_pct}% do dano) no inimigo mais próximo."
+ability_description = "Dispara {valor} tiros rapidos ({dano_pct}% do dano) no inimigo mais proximo."
 ability_values = Array[int]([5, 7, 10])
 ability_params = Dictionary[String, float]({
 "dano_pct": 0.8,
 "intervalo": 0.1
 })
 passive_name = "Sentinela"
-passive_description = "Não se move e tem alcance longo. Superaquece."
+passive_description = "Nao se move e tem alcance longo. Superaquece."
 immobile = true
 overheat = true

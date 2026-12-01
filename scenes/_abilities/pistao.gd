@@ -1,6 +1,6 @@
 class_name Pistao
 extends UnitAbility
-## Martelo Pneumático — "Pistão": golpe devastador que atordoa e empurra.
+## Martelo Pneumático — "Pistao": golpe devastador que atordoa e empurra.
 
 
 func use() -> void:

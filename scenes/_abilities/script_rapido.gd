@@ -1,6 +1,6 @@
 class_name ScriptRapido
 extends UnitAbility
-## Python — "Script Rápido": ganha {valor}% de vel. de ataque por {duracao}s.
+## Python — "Script Rapido": ganha {valor}% de vel. de ataque por {duracao}s.
 
 
 func use() -> void:

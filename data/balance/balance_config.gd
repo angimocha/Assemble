@@ -41,7 +41,7 @@ extends Resource
 
 @export_group("Run")
 @export var run_start_hp := 30
-@export var run_start_gold := 10
+@export var run_start_gold := 15
 @export var run_start_level := 2
 ## Andares do Ato 1 (o último é o chefe; o penúltimo é sempre descanso).
 @export var run_floors := 10
@@ -61,15 +61,19 @@ extends Resource
 
 @export_group("Economia")
 ## Ouro ganho após cada combate.
-@export var income_base := 5
+@export var income_base := 8
 ## +1 de ouro a cada X guardados.
 @export var interest_step := 10
 ## Teto dos juros.
 @export var interest_cap := 5
 ## Bônus por vencer o combate.
-@export var win_bonus := 1
+@export var win_bonus := 2
 ## Bônus por sequência (índice = tamanho da sequência; o último vale para sequências maiores).
-@export var streak_bonus: Array[int] = [0, 0, 1, 2, 2, 3]
+@export var streak_bonus: Array[int] = [0, 0, 1, 2, 3, 4]
+## Ouro extra por andar (andar × valor, arredondado para baixo): lutas finais pagam mais.
+@export var income_per_floor := 0.5
+## Custo do reroll da loja de unidades.
+@export var reroll_cost := 2
 ## XP ganha automaticamente após cada combate.
 @export var xp_per_combat := 2
 ## Reroll da loja de unidades grátis após cada combate.
@@ -87,8 +91,8 @@ extends Resource
 
 @export_group("Recompensas")
 ## Chance de um componente após vencer uma batalha normal.
-@export var battle_item_drop_chance := 0.35
-@export var elite_bonus_gold := 3
+@export var battle_item_drop_chance := 0.5
+@export var elite_bonus_gold := 6
 ## Quantas opções de componente a elite oferece.
 @export var elite_item_choices := 3
 @export var rest_heal_percent := 0.3

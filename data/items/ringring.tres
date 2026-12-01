@@ -17,7 +17,7 @@ script = ExtResource("2_07ps7")
 ring_ring_spell = ExtResource("2_58ufg")
 name = "RingRing"
 id = &"ring_ring"
-description = "+13 de poder de habilidade. Início da batalha: lança uma bola de fogo de 10 de dano num inimigo aleatório."
+description = "+13 de poder de habilidade. Inicio da batalha: lanca uma bola de fogo de 10 de dano num inimigo aleatorio."
 sprite_coordinates = Vector2i(0, 17)
 modifiers = Dictionary[int, ExtResource("1_07ps7")]({
 4: SubResource("Resource_07ps7")

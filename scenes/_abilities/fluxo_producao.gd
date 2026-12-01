@@ -1,6 +1,6 @@
 class_name FluxoProducao
 extends UnitAbility
-## Esteira Rolante — "Fluxo de Produção": empurra os inimigos das linhas
+## Esteira Rolante — "Fluxo de Producao": empurra os inimigos das linhas
 ## próximas de volta e causa dano.
 
 

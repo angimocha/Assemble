@@ -5,11 +5,11 @@
 
 [sub_resource type="Resource" id="opt_0"]
 script = ExtResource("2_opt")
-text = "Participar (60%: +8 de ouro; senão -5 de vida)"
+text = "Participar (60%: +8 de ouro; senao -5 de vida)"
 success_chance = 0.6
 gold = 8
-result_text = "Seu robô venceu a prova de seguir linha! Prêmio no bolso."
-fail_text = "O robô andou de ré o tempo todo. Noite em claro à toa."
+result_text = "Seu robo venceu a prova de seguir linha! Premio no bolso."
+fail_text = "O robo andou de re o tempo todo. Noite em claro a toa."
 fail_hp = -5
 
 [sub_resource type="Resource" id="opt_1"]
@@ -20,6 +20,6 @@ result_text = "Uma boa noite de sono resolve muitos bugs."
 
 [resource]
 script = ExtResource("1_event")
-title = "Hackathon de Robótica"
-description = "Um hackathon de 24 horas está começando agora mesmo."
+title = "Hackathon de Robotica"
+description = "Um hackathon de 24 horas esta comecando agora mesmo."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

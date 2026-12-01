@@ -36,6 +36,6 @@ ability_values = Array[int]([18, 28, 45])
 ability_params = Dictionary[String, float]({
 "segundo_pct": 0.5
 })
-passive_name = "Mão Trêmula"
+passive_name = "Mao Tremula"
 passive_description = "Solda Fria: a solda pode falhar ou sair em dobro."
 loose_connection = true

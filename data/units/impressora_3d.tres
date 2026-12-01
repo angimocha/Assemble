@@ -30,13 +30,13 @@ attack_range = 3
 ranged_attack = ExtResource("2_proj")
 ability = ExtResource("4_ab")
 auto_attack_sound = ExtResource("3_snd")
-ability_name = "Impressão 3D"
-ability_description = "Dá {valor} de escudo aos {alvos} aliados mais feridos por {duracao}s e imprime um Mini-drone (tier da Impressora)."
+ability_name = "Impressao 3D"
+ability_description = "Da {valor} de escudo aos {alvos} aliados mais feridos por {duracao}s e imprime um Mini-drone (tier da Impressora)."
 ability_values = Array[int]([20, 35, 60])
 ability_params = Dictionary[String, float]({
 "alvos": 2.0,
 "duracao": 5.0
 })
 passive_name = "Bico Entupido"
-passive_description = "Solda Fria: a impressão pode falhar ou sair em dobro."
+passive_description = "Solda Fria: a impressao pode falhar ou sair em dobro."
 loose_connection = true

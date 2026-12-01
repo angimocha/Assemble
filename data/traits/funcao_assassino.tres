@@ -11,22 +11,21 @@ region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="Resource" id="bonus_1"]
 script = ExtResource("s_stat")
-crit_chance = 0.2
-crit_damage = 0.25
+crit_chance = 0.15
+crit_damage = 0.2
 
 [sub_resource type="Resource" id="bonus_2"]
 script = ExtResource("s_stat")
-crit_chance = 0.35
-crit_damage = 0.5
-jump_to_backline = true
+crit_chance = 0.25
+crit_damage = 0.35
 
 [resource]
 script = ExtResource("1_trait")
 name = "Assassino"
 icon = SubResource("icon")
-description = "Caçadores da retaguarda: críticos certeiros."
+description = "Cacadores da retaguarda: criticos certeiros."
 levels = 2
 unit_requirements = Array[int]([2, 3])
 trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
 is_role = true
-level_descriptions = Array[String](["(2) Membros: +20% de chance de crítico e +25% de dano crítico.", "(3) Membros: +35% de crítico, +50% de dano crítico e saltam para a retaguarda no início."])
+level_descriptions = Array[String](["(2) Membros: +15% de chance de critico e +20% de dano critico.", "(3) Membros: +25% de chance de critico e +35% de dano critico."])

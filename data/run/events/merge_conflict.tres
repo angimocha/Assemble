@@ -5,22 +5,22 @@
 
 [sub_resource type="Resource" id="opt_0"]
 script = ExtResource("2_opt")
-text = "Resolver na mão (+6 de ouro, -3 de vida)"
+text = "Resolver na mao (+6 de ouro, -3 de vida)"
 gold = 6
 hp = -3
 result_text = "Horas de diff depois, tudo verde. O cliente pagou o extra."
 
 [sub_resource type="Resource" id="opt_1"]
 script = ExtResource("2_opt")
-text = "git push --force (60%: item combinado; senão -8 de vida)"
+text = "git push --force (60%: item combinado; senao -8 de vida)"
 success_chance = 0.6
 combined_items = 1
-result_text = "Ninguém percebeu. Você ainda achou um item combinado no histórico!"
-fail_text = "Você apagou o trabalho do colega. Ele não ficou feliz."
+result_text = "Ninguem percebeu. Voce ainda achou um item combinado no historico!"
+fail_text = "Voce apagou o trabalho do colega. Ele nao ficou feliz."
 fail_hp = -8
 
 [resource]
 script = ExtResource("1_event")
 title = "Merge Conflict"
-description = "Dois ramos do time mexeram no mesmo arquivo. O CI está vermelho."
+description = "Dois ramos do time mexeram no mesmo arquivo. O CI esta vermelho."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])

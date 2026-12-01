@@ -30,13 +30,13 @@ attack_range = 3
 ranged_attack = ExtResource("2_proj")
 ability = ExtResource("4_ab")
 auto_attack_sound = ExtResource("3_snd")
-ability_name = "Fluxo de Produção"
-ability_description = "Empurra {empurrao} tile para trás os inimigos da sua linha e das {linhas} vizinhas e causa {valor} de dano."
+ability_name = "Fluxo de Producao"
+ability_description = "Empurra {empurrao} tile para tras os inimigos da sua linha e das {linhas} vizinhas e causa {valor} de dano."
 ability_values = Array[int]([5, 8, 12])
 ability_params = Dictionary[String, float]({
 "empurrao": 1.0,
 "linhas": 1.0
 })
 passive_name = "Estrutura Fixa"
-passive_description = "Não se move pelo tabuleiro: posicione com cuidado."
+passive_description = "Nao se move pelo tabuleiro: posicione com cuidado."
 immobile = true

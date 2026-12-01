@@ -8,12 +8,13 @@ extends Button
 
 
 func _ready() -> void:
+	(hbox_container.get_node("Text") as Label).text = "reroll %s" % Balance.cfg.reroll_cost
 	player_stats.changed.connect(_on_player_stats_changed)
 	_on_player_stats_changed()
 
 
 func _on_player_stats_changed() -> void:
-	var has_enough_gold := player_stats.gold >= 2
+	var has_enough_gold := player_stats.gold >= Balance.cfg.reroll_cost
 	disabled = not has_enough_gold
 	
 	if has_enough_gold:
@@ -23,5 +24,5 @@ func _on_player_stats_changed() -> void:
 
 
 func _on_pressed() -> void:
-	player_stats.gold -= 2
+	player_stats.gold -= Balance.cfg.reroll_cost
 	SFXPlayer.play(reroll_sound)

@@ -116,6 +116,6 @@ func _cheat_death(unit: BattleUnit) -> bool:
 	if not is_instance_valid(unit):
 		return false
 	unit.stats.health = 1
-	Fx.float_text(unit, unit.global_position, "fusível queimou!", Fx.COLOR_ELECTRIC)
+	Fx.float_text(unit, unit.global_position, "fusivel queimou!", Fx.COLOR_ELECTRIC)
 	Fx.short_circuit(unit, unit.global_position, 1.5, short_circuit_damage)
 	return true

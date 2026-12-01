@@ -45,7 +45,7 @@ func _play() -> void:
 		await get_tree().process_frame
 		if run.dialog.visible:
 			var title: String = run.dialog._title.text
-			if title in ["Fim da run", "Ato 1 concluído!"]:
+			if title in ["Fim da run", "Ato 1 concluido!"]:
 				log_lines.append("FIM: " + title)
 				return
 			_press_first_option(title)
@@ -79,7 +79,7 @@ func _press_first_option(title: String) -> void:
 	var button: Button = buttons[0]
 	if title.begins_with("Loja"):
 		button = buttons[buttons.size() - 1]  # sai da loja (rodapé)
-	if title in ["Vitória!", "Derrota"]:
+	if title in ["Vitoria!", "Derrota"]:
 		log_lines.append(title + "(vida %s)" % run.hp)
 	button.pressed.emit()
 

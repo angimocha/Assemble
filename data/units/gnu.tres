@@ -31,7 +31,7 @@ ranged_attack = ExtResource("2_proj")
 ability = ExtResource("4_ab")
 auto_attack_sound = ExtResource("3_snd")
 ability_name = "Copyleft"
-ability_description = "Cura {valor} dos aliados a até {raio} tiles e dá +{vel_ataque_pct}% de vel. de ataque por {duracao}s."
+ability_description = "Cura {valor} dos aliados a ate {raio} tiles e da +{vel_ataque_pct}% de vel. de ataque por {duracao}s."
 ability_values = Array[int]([15, 25, 40])
 ability_params = Dictionary[String, float]({
 "raio": 2.0,

@@ -55,7 +55,7 @@ func _ready() -> void:
 	move_child(info_label, item_container.get_index())
 
 	item_hint = Label.new()
-	item_hint.text = "clique num item para removê-lo"
+	item_hint.text = "clique num item para remove-lo"
 	item_hint.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	item_hint.visible = false
 	add_child(item_hint)
@@ -77,8 +77,8 @@ func _update_info() -> void:
 	var lines: PackedStringArray = []
 	var trait_names := Trait.get_trait_names(stats.traits)
 	if not trait_names.is_empty():
-		lines.append("[color=#fafa82]%s[/color]" % " · ".join(trait_names))
-	lines.append("Dano %s · Vel. %s · Alcance %s · Armadura %s" % [
+		lines.append("[color=#fafa82]%s[/color]" % " - ".join(trait_names))
+	lines.append("Dano %s - Vel. %s - Alcance %s - Armadura %s" % [
 		stats.get_attack_damage(), snappedf(stats.attack_speed, 0.01), stats.attack_range, stats.armor
 	])
 	var tags: PackedStringArray = []
@@ -87,11 +87,11 @@ func _update_info() -> void:
 	if stats.loose_connection:
 		tags.append("[color=#fff35c]Solda Fria[/color]")
 	if stats.immobile:
-		tags.append("Imóvel")
+		tags.append("Imovel")
 	if stats.displacement_immune:
-		tags.append("Inabalável")
+		tags.append("Inabalavel")
 	if not tags.is_empty():
-		lines.append(" · ".join(tags))
+		lines.append(" - ".join(tags))
 	if stats.ability_name:
 		lines.append("[color=#9fd3ff]%s[/color] (mana %s): %s" % [
 			stats.ability_name, stats.max_mana, stats.get_ability_description()

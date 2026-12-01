@@ -49,4 +49,4 @@ ability_params = Dictionary[String, float]({
 })
 passive_id = &"corcova"
 passive_name = "Corcova de Carga"
-passive_description = "Carrega buffs pesados: +{passiva_vida_pct}% de vida máxima por item equipado."
+passive_description = "Carrega buffs pesados: +{passiva_vida_pct}% de vida maxima por item equipado."

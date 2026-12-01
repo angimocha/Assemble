@@ -41,7 +41,7 @@ attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
 ability_name = "Modo Limpeza"
-ability_description = "Causa {valor} de dano e rebate os inimigos colados ({empurrao} tile); limpa os debuffs dos aliados a até {raio} tiles."
+ability_description = "Causa {valor} de dano e rebate os inimigos colados ({empurrao} tile); limpa os debuffs dos aliados a ate {raio} tiles."
 ability_values = Array[int]([8, 12, 18])
 ability_params = Dictionary[String, float]({
 "empurrao": 1.0,

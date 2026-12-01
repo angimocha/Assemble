@@ -133,7 +133,7 @@ func roll_attack_damage() -> int:
 	damage *= 1.0 + status.bonus_damage_pct
 	if randf() < get_crit_chance():
 		damage *= Balance.cfg.crit_multiplier + status.bonus_crit_damage
-		Fx.float_text(self, global_position, "crítico!", Fx.COLOR_HEAT)
+		Fx.float_text(self, global_position, "critico!", Fx.COLOR_HEAT)
 	return maxi(1, roundi(damage))
 
 

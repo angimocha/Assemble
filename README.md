@@ -116,10 +116,10 @@ A run inteira acontece dentro da Arena. O mapa, os eventos, a loja e o descanso 
 | O'Reilly | Perl | 2 | Tanque | Regex Blindado: escudo | Corcova: + vida por item equipado |
 | O'Reilly | Fedora | 2 | Lutador | Investida: dano, empurra e atordoa | |
 | O'Reilly | GNU | 3 | Suporte | Copyleft: cura em área + vel. de ataque | |
-| O'Reilly | Vim | 3 | Assassino | :wq!: salta no inimigo com menos vida | Roubo de vida 20% |
+| O'Reilly | Vim | 3 | Assassino | :wq!: salta no inimigo com menos vida | Roubo de vida 15% |
 | O'Reilly | PostgreSQL | 4 | Tanque | Transação ACID: dano ao redor, armadura e cura | ROLLBACK; inabalável |
 | Robôs Móveis | Drone FPV | 1 | Atirador | Laser Barrage + crítico para o time | 10% de crítico |
-| Robôs Móveis | Seguidor de Linha | 1 | Assassino | Curva Fechada: 2 golpes | Corre para a retaguarda; **Solda Fria** |
+| Robôs Móveis | Seguidor de Linha | 1 | Assassino | Curva Fechada: 2 golpes | Após 2,5 s, corre até o inimigo mais distante e fica 0,6 s atordoado ao chegar; **Solda Fria** |
 | Robôs Móveis | Roomba | 2 | Tanque | Modo Limpeza: rebate inimigos e limpa debuffs | |
 | Automação | Esteira Rolante | 1 | Suporte | Fluxo de Produção: empurra linhas inimigas | Imóvel |
 | Automação | Braço Mecânico | 3 | Lutador | Pick-and-Place: puxa o inimigo mais frágil | |
@@ -148,7 +148,7 @@ Cada personagem tem **1 família + 1 função**. A borda do painel mostra o nív
 | Cibernética | 2/3 | Aprendizado: + dano a cada acerto (acumula) |
 | Tanque | 2/4 | + vida máxima |
 | Lutador | 2/4 | + dano e roubo de vida |
-| Assassino | 2/3 | Crítico; com 3, saltam para a retaguarda |
+| Assassino | 2/3 | Chance e dano de crítico |
 | Atirador | 2/3 | Vel. de ataque (+alcance) |
 | Suporte | 2/4 | Regeneração para o time todo (+mana) |
 
@@ -175,10 +175,10 @@ Os inimigos também recebem os bônus das próprias composições.
   - O andar 1 é sempre batalha, o andar 9 é sempre descanso e o andar 10 é o chefe.
   - Todo mapa tem pelo menos uma loja e uma elite.
 - **Economia** (depois de cada combate):
-  - renda de 5;
+  - renda de 8, mais 1 a cada 2 andares;
   - juros de 1 a cada 10 de ouro guardado, até 5;
-  - bônus de sequência de vitórias ou de derrotas;
-  - +1 por vitória;
+  - bônus de sequência de vitórias ou de derrotas (até +4);
+  - +2 por vitória;
   - +2 de XP;
   - nova loja de unidades de graça.
 - **Inimigos:**

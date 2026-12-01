@@ -5,7 +5,7 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_item")
-name = "Fusível"
+name = "Fusivel"
 id = &"fusivel"
 description = "+3 de armadura. Uma vez por batalha, sobrevive a um golpe letal com 1 de vida e solta um Curto-Circuito."
 component = false

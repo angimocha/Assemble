@@ -21,7 +21,7 @@ stream_3/stream = ExtResource("s4")
 
 [resource]
 script = ExtResource("1_script")
-name = "Martelo Pneumático"
+name = "Martelo Pneumatico"
 rarity = 3
 gold_cost = 4
 tier = 1
@@ -40,7 +40,7 @@ magic_resist = 0
 attack_range = 1
 ability = ExtResource("4_ab")
 auto_attack_sound = SubResource("melee_snd")
-ability_name = "Pistão Pneumático"
+ability_name = "Pistao Pneumatico"
 ability_description = "Golpe de {valor} de dano que atordoa por {atordoamento}s e empurra {empurrao} tile."
 ability_values = Array[int]([32, 48, 75])
 ability_params = Dictionary[String, float]({

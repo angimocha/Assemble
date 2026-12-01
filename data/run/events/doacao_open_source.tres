@@ -13,12 +13,12 @@ result_text = "A comunidade retribuiu: um novo colaborador entrou no seu time!"
 
 [sub_resource type="Resource" id="opt_1"]
 script = ExtResource("2_opt")
-text = "Dar uma estrela no repositório (+2 de ouro de patrocínio)"
+text = "Dar uma estrela no repositorio (+2 de ouro de patrocinio)"
 gold = 2
-result_text = "Uma estrela a mais no GitHub. Alguém mandou um trocado de agradecimento."
+result_text = "Uma estrela a mais no GitHub. Alguem mandou um trocado de agradecimento."
 
 [resource]
 script = ExtResource("1_event")
-title = "Doação Open Source"
-description = "Um projeto open source que você usa todo dia pede apoio."
+title = "Doacao Open Source"
+description = "Um projeto open source que voce usa todo dia pede apoio."
 options = Array[ExtResource("2_opt")]([SubResource("opt_0"), SubResource("opt_1")])
