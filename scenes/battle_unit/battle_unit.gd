@@ -10,7 +10,7 @@ signal killed_enemy(target: BattleUnit)
 ## Emitido ao terminar de lançar a habilidade.
 signal ability_finished
 
-const ENEMY_HEALTH_TINT := Color(1.0, 0.55, 0.55)
+const ENEMY_HEALTH_COLOR := Color("e83b3b")
 
 @export var stats: UnitStats: set = _set_stats
 
@@ -68,8 +68,25 @@ func _set_stats(value: UnitStats) -> void:
 	tier_icon.stats = stats
 	health_bar.stats = stats
 	mana_bar.stats = stats
-	health_bar.modulate = ENEMY_HEALTH_TINT if stats.team == UnitStats.Team.ENEMY else Color.WHITE
+	_apply_team_colors()
 	stats.health_reached_zero.connect(queue_free)
+
+
+## Deixa claro de que lado a unidade está: aro no chão + barra de vida
+## verde (seu time) ou vermelha (inimigo).
+func _apply_team_colors() -> void:
+	var marker := get_node_or_null("TeamMarker") as TeamMarker
+	if not marker:
+		marker = TeamMarker.new()
+		marker.name = "TeamMarker"
+		add_child(marker)
+		move_child(marker, 0) # desenha antes (embaixo) do sprite
+	marker.setup(stats.team, stats.visual_scale)
+
+	if stats.team == UnitStats.Team.ENEMY:
+		var fill := (health_bar.get_theme_stylebox("fill") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		fill.bg_color = ENEMY_HEALTH_COLOR
+		health_bar.add_theme_stylebox_override("fill", fill)
 
 
 ## Chamado pelo BattleHandler logo antes de ligar a IA.
