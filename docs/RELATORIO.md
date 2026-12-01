@@ -132,8 +132,8 @@ Erros encontrados e corrigidos durante a verificação:
 - Bônus que valem para o time todo (Suporte, O'Reilly com 6) abrem espaço para composições mistas.
 
 **Economia** (inspirada em TFT, com nós de StS)
-- O jogo começa com **10 de ouro e nível 2**. O original começava com 50 de ouro, o que tornaria os juros irrelevantes.
-- Renda de 5 por combate, juros de 1 a cada 10 guardados (máx. 5), sequência de +1/+2/+2/+3 e +1 por vitória.
+- O jogo começa com **15 de ouro e nível 2**. O original começava com 50 de ouro, o que tornaria os juros irrelevantes.
+- Renda de 8 por combate + 1 a cada 2 andares, juros de 1 a cada 10 guardados (máx. 5), sequência de +1/+2/+3/+4 e +2 por vitória. Elite dá +6 de ouro e batalha normal tem 50% de chance de componente. Esses valores foram aumentados depois do primeiro teste, em que as recompensas estavam fracas.
 - Guardar ouro rende até +5 por combate, mas significa um time mais fraco agora: é a decisão estratégica pedida.
 
 **Inimigos**
@@ -175,7 +175,8 @@ Erros encontrados e corrigidos durante a verificação:
 - **Tempo esgotado:** 75 s (120 s no chefe) conta como derrota. Para evitar travamentos, quando só sobram unidades imóveis num time, elas passam a andar.
 - **Evento sem espaço:** se o evento der uma unidade com o banco cheio, aparece "Sem espaço para unidades!" e a unidade não é entregue.
 - **Cores sobrepostas:** o LED RGB, a criptografia do chefe e o frenesi de Combate pintam a unidade, e a última cor aplicada prevalece.
-- **Fonte:** a m5x7 não tem alguns acentos (ç, ã, é...), então o Godot usa uma fonte de reserva nesses trechos, e algumas palavras aparecem "em negrito". O problema já existia e é de asset, não de código.
+- **Textos sem acentos:** as fontes do jogo não têm ç, ã, é etc., e o Godot usava uma fonte de reserva. Por isso todos os textos dentro do jogo foram convertidos para ASCII. O menu ficou como estava.
+- **Assassinos:** foram enfraquecidos depois do primeiro teste. O nível 3 não salta mais; o Seguidor de Linha só salta depois de 2,5 s e fica 0,6 s atordoado ao chegar; Vim e K9 causam menos dano.
 - **`TooltipHandler.show_timed_popup`:** passou a mostrar um aviso próprio, que não bloqueia a tela, no topo, em vez de usar o popup dos tooltips.
 - **Pasta `tests/`:** fica fora da exportação (filtro `tests/*` no `export_presets.cfg`).
 

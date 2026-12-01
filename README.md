@@ -225,7 +225,7 @@ Godot --path . res://tests/screenshot_test.tscn -- --out=C:/pasta  # captura tel
 - [ ] Ato 2 e novos chefes
 - [ ] Animações de ataque próprias para cada personagem (arte)
 - [ ] Ajuste fino de balanceamento com partidas reais
-- [ ] Fonte com todos os acentos (a m5x7 usa fonte de reserva em ç, ã, é...)
+- [ ] Fonte com acentos: hoje os textos dentro do jogo ficam sem acentos (só o menu mantém)
 
 ## Créditos
 
