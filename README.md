@@ -2,7 +2,7 @@
 
 > Auto battler roguelite com personagens do folclore da computação e da robótica.
 
-Monte seu time comprando unidades como **Python**, **PostgreSQL**, **Robo Sumo** e **Drone FPV**, posicione-as no tabuleiro, equipe componentes eletrônicos e veja-as lutar sozinhas.
+Monte seu time com mascotes de linguagens (**Python**, **Perl**, **GNU**, **Vim**, **PostgreSQL**, **Fedora**) e robôs (**Drone FPV**, **Roomba**, **Braço Mecânico**, **Serra Circular**, **Torreta**...). Posicione as unidades no tabuleiro, equipe componentes eletrônicos e atravesse o mapa do Ato 1 até o chefe **Ransomware**.
 
 Projeto desenvolvido por **Vitor Chaves** e **João Pedro Francisco Salles** na disciplina optativa *Desenvolvimento de Jogos com Godot*.
 
@@ -12,30 +12,25 @@ Projeto desenvolvido por **Vitor Chaves** e **João Pedro Francisco Salles** na 
 
 | | |
 |---|---|
-| **Gênero** | Auto battler / auto chess com elementos de roguelite |
+| **Gênero** | Auto battler / auto chess com estrutura de roguelite |
 | **Modo** | Singleplayer |
 | **Estilo visual** | Pixel art 2D, resolução interna 640×360 com escala inteira |
-| **Tema** | Personagens baseados no "folclore" da computação (os animais das capas da O'Reilly, como a píton do Python e o elefante do PostgreSQL) e em robôs reais (seguidor de linha, robô sumô, drone, braço industrial...). As classes ("traits") são áreas como *Open Source*, *Redes* e *Hardware*, e os itens são componentes eletrônicos |
-| **Versão interna** | v0.4 (segundo a tela inicial) |
+| **Tema** | Personagens do "folclore" da computação (os animais das capas da O'Reilly) e robôs reais, organizados em 5 famílias. Os itens são componentes eletrônicos |
+| **Design** | Ver [`GDD.md`](GDD.md) |
 
-### Conceito
-O jogo reúne esses personagens em partidas de auto chess. Cada personagem terá animações de ataque únicas e poderá ser posicionado de forma estratégica em diferentes tabuleiros.
-
-A estrutura planejada é de **runs roguelite**:
-- O jogador começa no **lobby**, que é uma IDE com o botão "RUN", menus laterais com submenus e comentários ao clicar em itens desbloqueados.
-- Dentro da run, um **mapa em árvore** oferece caminhos diferentes, cada um com recompensas próprias.
-- Os inimigos são os próprios personagens do jogo, posicionados para serem desafiadores sem ser impossíveis.
-- O **Ato 1** termina com uma batalha contra um **chefe**.
-- A **metaprogressão** desbloqueia personagens, atributos, composições e itens por meio de conquistas:
-  - de progressão natural, como "vender 10 unidades";
-  - de desafio, como "vencer com menos de 10% de vida";
-  - de maestria, como "derrotar o chefe do Ato 1 com só 3 unidades".
+### Loop de jogo
+1. **Lobby:** o menu principal é uma IDE. Pressione ENTER (ou "jogar()") para começar uma run.
+2. **Mapa da run:** são 10 andares com caminhos ramificados. Você escolhe entre batalha, elite, evento, loja e descanso, até chegar ao chefe.
+3. **Preparação:** os inimigos do próximo combate já aparecem à direita. Você compra unidades, posiciona o time, combina 3 cópias iguais e equipa itens.
+4. **Batalha automática:** as unidades lutam sozinhas, usando habilidades, sinergias e itens.
+5. **Economia:** depois de cada combate você recebe ouro, juros sobre o que guardou e bônus de sequência. Vale decidir quando gastar e quando economizar.
+6. **Chefe:** o Ransomware, no fim do Ato 1. Se você perder e ainda tiver vida, pode tentar de novo.
 
 ## Tecnologia
 
 - **Engine:** Godot **4.7** (renderizador *GL Compatibility*)
-- **Linguagem:** **GDScript** (83 scripts, nenhum C#)
-- Usa recursos recentes do Godot 4, como `@abstract`, dicionários tipados e `TileMapLayer`, por isso não abre em versões antigas do Godot 4.
+- **Linguagem:** **GDScript** (cerca de 120 scripts, nenhum C#)
+- Usa recursos recentes do Godot 4, como `@abstract`, dicionários tipados e `TileMapLayer`. Por isso não abre em versões antigas do Godot 4.
 
 ## Como abrir e rodar
 
@@ -52,175 +47,185 @@ A estrutura planejada é de **runs roguelite**:
 
 | Ação (Input Map) | Tecla / botão | O que faz |
 |---|---|---|
-| `select` | Botão esquerdo do mouse | Arrastar e soltar unidades e itens; clicar em botões da loja |
-| `cancel_drag` | Botão direito do mouse (durante o arraste) | Cancela o arraste e devolve a unidade/item à posição original |
-| `tooltip` | Botão direito do mouse | Mostra detalhes da unidade, item ou trait sob o cursor |
+| `select` | Botão esquerdo do mouse | Arrastar e soltar unidades e itens; botões da loja e do mapa; **clicar numa composição** abre o detalhe dela; **clicar num item no tooltip da unidade** devolve o item ao inventário (na preparação) |
+| `cancel_drag` | Botão direito do mouse (durante o arraste) | Cancela o arraste e devolve a unidade ou o item à posição original |
+| `tooltip` | Botão direito do mouse | Detalhes da unidade (atributos, habilidade, passiva, itens), do item ou da composição. Também funciona nos inimigos |
 | `quick_sell` | **S** (com o mouse sobre uma unidade) | Vende a unidade na hora |
-| `ui_accept` | **Enter** | No menu: inicia a partida |
+| `ui_accept` | **Enter** | No menu: inicia a run |
 
-Também é possível vender arrastando a unidade até o **portal de venda**.
+O botão **Mapa**, no topo, mostra o mapa da run a qualquer momento.
 
 ## Estrutura de pastas
 
 ```
-assets/            Arte, áudio, fontes, shaders e tema da interface
-  font/            Fontes pixel (m5x7, Abaddon)
-  music/  sfx/     Música e efeitos sonoros
-  shaders/         Shader de contorno (destaque ao passar o mouse)
-  sprites/         Spritesheets de unidades, itens, ícones de traits, tiles
-  theme/           Tema global da UI (game_theme.tres)
-components/        Componentes reutilizáveis e genéricos (FSM, drag & drop,
-                   hitbox/hurtbox, projéteis, modificadores, spawner de cenas)
-custom_nodes/      "Sistemas" da arena: grid, movimentação, spawn, combinação,
-                   batalha, traits, itens e pathfinding
-data/              Dados do jogo como Resources (.tres) + suas classes
-  units/           Unidades do jogador (UnitStats)
-  enemies/         Inimigos (Malware)
-  items/           Itens, receitas e banco de receitas (ItemDB)
-  traits/          Classes/sinergias e seus bônus
-  unit_pool/       Pool compartilhado de unidades da loja
-  player/          Ouro, XP e nível do jogador
-  game_state/      Fase atual (preparação / batalha)
-scenes/            Uma pasta por cena, com .tscn e .gd lado a lado
-  menu/            Menu principal com visual de IDE
-  arena/           Cena principal do jogo
-  unit/            Unidade na fase de preparação
-  battle_unit/     Unidade em combate + IA (ai/)
-  shop/ unit_card/ Loja e cartas de unidade
-  _abilities/      Habilidades especiais das unidades
-  _projectiles/    Projéteis (laser, bola de fogo)
-  _effects/        Efeitos visuais de ataque
-  tooltips/        Tooltips e popups
-  ...              Demais elementos de UI (ouro, XP, reroll, traits, barras)
-script_templates/  Modelos de script para criar novos itens, bônus e habilidades
+assets/              Arte, áudio, fontes, shaders e tema (sem alterações nesta versão)
+components/          Componentes genéricos (FSM, drag & drop, hitbox/hurtbox,
+                     projéteis, modificadores, spawner de cenas)
+custom_nodes/        Sistemas da arena: grid, movimentação, spawn, merge, batalha,
+                     traits, itens, pathfinding/deslocamento, passivas, efeitos (Fx)
+  run/               Run: RunController, gerador de mapa, gerador de inimigos, RunNode
+data/                Dados do jogo como Resources (.tres) + classes
+  balance/           balance_config.tres — economia, run, inimigos, mecânicas globais
+  units/             18 personagens (+ summons/ e boss/)
+  traits/            10 composições (famílias e funções) + bonuses/
+  items/             5 componentes, 15 combinados, receitas (item_db.tres)
+  run/               Eventos da run (events/) e lista de eventos
+  enemies/ unit_pool/ player/ game_state/
+scenes/              Uma pasta por cena (.tscn + .gd)
+  arena/             Cena principal do jogo
+  battle_unit/       Unidade em combate, IA (ai/), StatusHandler, Overheat, chefe
+  run/               Interface da run: mapa, diálogos, HUD
+  _abilities/        Habilidades (uma cena por habilidade)
+  trait_ui/ traits/  Painel de composições e detalhe da composição
+  ...                Loja, cartas, tooltips, barras etc.
+tests/               Testes automatizados headless (ver "Testes")
+docs/                Plano de implementação e relatório
 ```
 
 ## Principais cenas e scripts
 
 ### Fluxo de cenas
 ```
-menu_ide.tscn  ──(Enter / "jogar()")──►  arena.tscn
+menu_ide.tscn ──(Enter)──► arena.tscn (+ RunController: mapa → encontro → mapa ... → chefe)
+                                └──(fim da run)──► nova run (recarrega) ou menu
 ```
 
-- **`scenes/menu/menu_ide.tscn`**: cena inicial. Toda a interface (que imita um editor de código escuro, com explorador, abas, terminal e barra de status) é construída por código em `menu_ide.gd`. Mostra os arquivos fictícios `main.gd`, `personagens.json` e `sobre.md`.
-- **`scenes/arena/arena.tscn`**: onde o jogo acontece. Contém:
-  - **GameArea**: tabuleiro de combate (`PlayArea` + `UnitGrid`)
-  - **Bench**: banco de reserva (`PlayArea` + `UnitGrid`)
-  - **BenchItems**: slots de itens disponíveis para equipar
-  - **SellPortal**: portal onde se vendem unidades
-  - Nós de lógica: `UnitMover`, `UnitSpawner`, `UnitCombiner`, `BattleHandler`, `TraitTracker`
-  - **UI**: `Shop`, `TeamSizeUI`, `Traits`, `StartBattleButton`
+A run inteira acontece dentro da Arena. O mapa, os eventos, a loja e o descanso são overlays, e assim o time do jogador nunca é destruído entre os nós.
 
-### Autoloads (singletons)
-| Nome | Arquivo | Função |
-|---|---|---|
-| `MusicPlayer` | `scenes/audio_player/music_player.tscn` | Toca a música |
-| `SFXPlayer` | `scenes/audio_player/sfx_player.tscn` | Toca efeitos sonoros |
-| `UnitNavigation` | `custom_nodes/unit_navigation.gd` | Pathfinding A* (`AStarGrid2D`) no tabuleiro de batalha |
-| `TooltipHandler` | `scenes/tooltips/tooltip_handler.tscn` | Tooltips e popups temporários |
+### Autoloads
+| Nome | Função |
+|---|---|
+| `MusicPlayer` / `SFXPlayer` | Música e efeitos sonoros |
+| `UnitNavigation` | Pathfinding A* no tabuleiro e deslocamentos (empurrar, puxar, saltar) |
+| `TooltipHandler` | Tooltips, popups e avisos temporários |
 
 ### Como tudo se conecta
+- **`arena.gd`** liga os sistemas por sinais (loja → spawner → mover, venda, merge; traits → painel; merge → inventário) e cria o **`RunController`**.
+- **`RunController`** gera o mapa (`MapGenerator`), monta os encontros (`EnemyGenerator` → `BattleHandler.setup_encounter`) e recebe o resultado (`BattleHandler.battle_finished`). Depois disso aplica a economia e as recompensas e mostra o mapa de novo.
+- **`BattleHandler`** prepara a luta: cria as cópias de batalha do jogador, aplica itens e as **composições dos dois times**, chama `BattleUnit.start_battle()` (passivas e Superaquecimento) e liga as IAs. Ele também cria as invocações e detecta o fim da luta ou o tempo esgotado.
+- **`BattleUnit`** concentra o combate: `take_damage` (armadura, escudo, roubo de vida, crédito de abate), `heal`, `add_shield`, `stun` e `gain_mana`. Emite os sinais `attack_landed`, `took_damage`, `killed_enemy` e `ability_finished`, que passivas, itens e composições usam como ganchos.
+- **`StatusHandler`** guarda escudos, buffs temporários, regeneração, redução de armadura, criptografia e gatilhos de vida baixa.
+- **IA** (`battle_unit/ai/`): máquina de estados com Perseguir, Atacar, Lançar habilidade, Travado e Atordoado. O estado Atordoado é novo e é usado pelo Curto-Circuito, pelo Thermal Throttling e pelos empurrões.
 
-**`arena.gd` é o ponto central.** No `_ready()` ele liga os sistemas por sinais:
+## Sistemas implementados
 
+### Personagens (18)
+| Família | Personagem | Custo | Função | Habilidade | Especial |
+|---|---|---|---|---|---|
+| O'Reilly | Python | 1 | Atirador | Script Rápido: + vel. de ataque | Zen do Python: + vel. de ataque por aliado de custo 1 adjacente |
+| O'Reilly | Perl | 2 | Tanque | Regex Blindado: escudo | Corcova: + vida por item equipado |
+| O'Reilly | Fedora | 2 | Lutador | Investida: dano, empurra e atordoa | |
+| O'Reilly | GNU | 3 | Suporte | Copyleft: cura em área + vel. de ataque | |
+| O'Reilly | Vim | 3 | Assassino | :wq!: salta no inimigo com menos vida | Roubo de vida 20% |
+| O'Reilly | PostgreSQL | 4 | Tanque | Transação ACID: dano ao redor, armadura e cura | ROLLBACK; inabalável |
+| Robôs Móveis | Drone FPV | 1 | Atirador | Laser Barrage + crítico para o time | 10% de crítico |
+| Robôs Móveis | Seguidor de Linha | 1 | Assassino | Curva Fechada: 2 golpes | Corre para a retaguarda; **Solda Fria** |
+| Robôs Móveis | Roomba | 2 | Tanque | Modo Limpeza: rebate inimigos e limpa debuffs | |
+| Automação | Esteira Rolante | 1 | Suporte | Fluxo de Produção: empurra linhas inimigas | Imóvel |
+| Automação | Braço Mecânico | 3 | Lutador | Pick-and-Place: puxa o inimigo mais frágil | |
+| Automação | Impressora 3D | 4 | Suporte | Impressão 3D: escudos + imprime um Mini-drone | **Solda Fria** |
+| Combate | Robô Sumô | 1 | Tanque | Empurrão de Borda | |
+| Combate | Serra Circular | 3 | Lutador | Disco Giratório: dano em área | Cleave, acelera a cada abate; **Superaquecimento** |
+| Combate | Martelo Pneumático | 4 | Lutador | Pistão: golpe enorme, atordoa e empurra | |
+| Cibernética | Robô K9 | 2 | Assassino | Roer os Fios: **Curto-Circuito** + reduz armadura | Caça a retaguarda; ataques reduzem armadura |
+| Cibernética | Drone Soldador | 2 | Suporte | Solda a Quente: cura os mais feridos | **Solda Fria** |
+| Cibernética | Torreta Sentinela | 3 | Atirador | Rajada | Imóvel, alcance 7; **Superaquecimento** |
+
+**Mecânicas especiais do GDD:**
+- **Superaquecimento:** cada ataque aquece a unidade e aumenta a velocidade de ataque. Com a barra cheia, a unidade para (*Thermal Throttling*) e solta uma explosão térmica.
+- **Curto-Circuito:** dano em área, e os inimigos atingidos travam por 1 s.
+- **Solda Fria:** a habilidade pode falhar ou sair duas vezes sem gastar mana.
+
+### Composições (10)
+Cada personagem tem **1 família + 1 função**. A borda do painel mostra o nível ativo (bronze, prata, ouro). Clique na composição para ver os bônus e os membros: verde = no tabuleiro, azul = no banco, apagado = você ainda não tem.
+
+| Composição | Níveis | Bônus |
+|---|---|---|
+| O'Reilly | 2/4/6 | Mana inicial e dano; com 6, o time todo recebe |
+| Robôs Móveis | 2/3 | Movimento e vel. de ataque (+crítico) |
+| Automação | 2/3 | Habilidades mais baratas (+escudo inicial) |
+| Combate | 2/3 | Armadura + frenesi abaixo de 50% de vida |
+| Cibernética | 2/3 | Aprendizado: + dano a cada acerto (acumula) |
+| Tanque | 2/4 | + vida máxima |
+| Lutador | 2/4 | + dano e roubo de vida |
+| Assassino | 2/3 | Crítico; com 3, saltam para a retaguarda |
+| Atirador | 2/3 | Vel. de ataque (+alcance) |
+| Suporte | 2/4 | Regeneração para o time todo (+mana) |
+
+Os inimigos também recebem os bônus das próprias composições.
+
+### Itens
+- **Componentes:**
+  - Resistor: +2 de armadura;
+  - Capacitor: +10 de mana e descarga elétrica no 1º ataque;
+  - LED RGB: buff aleatório de dano, cura ou mana;
+  - Transistor: + vel. de ataque;
+  - Bateria Li-Ion: + vida.
+- **Combinados:** são 15, um para cada par de componentes. Por exemplo:
+  - Bobina de Tesla: Curto-Circuito a cada 3 ataques;
+  - Overclock: + vel. de ataque, mas dá Superaquecimento;
+  - Nobreak: escudo de emergência;
+  - Fusível: sobrevive a um golpe letal.
+- Até 3 itens por unidade. Soltar um componente numa unidade que já tem o par certo combina os dois.
+- **Remover item:** botão direito na unidade e clique no item. Ele volta para o inventário.
+- **Merge sem perder itens:** ao combinar 3 unidades, os itens vão para a unidade resultante. O que não couber volta ao inventário. Se os 8 espaços do inventário estiverem cheios, o item espera numa fila.
+
+### Run, economia e chefe
+- **Mapa:** 10 andares e 5 faixas.
+  - O andar 1 é sempre batalha, o andar 9 é sempre descanso e o andar 10 é o chefe.
+  - Todo mapa tem pelo menos uma loja e uma elite.
+- **Economia** (depois de cada combate):
+  - renda de 5;
+  - juros de 1 a cada 10 de ouro guardado, até 5;
+  - bônus de sequência de vitórias ou de derrotas;
+  - +1 por vitória;
+  - +2 de XP;
+  - nova loja de unidades de graça.
+- **Inimigos:**
+  - montados com os personagens do jogo, a partir de um orçamento que cresce a cada andar e de uma família-tema por andar;
+  - tanques e lutadores ficam na frente, suportes e atiradores atrás;
+  - as elites têm mais orçamento e carregam itens.
+- **Chefe Ransomware:**
+  - é imóvel;
+  - criptografa unidades do jogador, que ficam sem ganhar mana e mais lentas;
+  - invoca Bugs e Malwares;
+  - abaixo de 50% de vida ativa o *Backup Criptografado*, um escudo grande, e fica enfurecido.
+- **Fim de run:** derrotas tiram vida da run. As telas de fim de run e de vitória oferecem nova run ou voltar ao menu.
+
+### Onde ajustar o balanceamento
+| O quê | Arquivo |
+|---|---|
+| Atributos, habilidade (valores por tier e parâmetros) e passiva de cada personagem | `data/units/*.tres` |
+| Bônus de cada nível das composições | `data/traits/*.tres` |
+| Itens e receitas | `data/items/*.tres`, `data/items/item_db.tres` |
+| Economia, run, inimigos, Superaquecimento, Curto-Circuito, Solda Fria, chefe | `data/balance/balance_config.tres` |
+| Eventos | `data/run/events/*.tres` |
+
+Os textos das habilidades usam marcadores: `{valor}` vira os valores por tier e `{nome}` vira um parâmetro. Assim a descrição acompanha o número quando ele muda.
+
+## Testes
+
+Os testes automatizados rodam sem janela (headless):
+
+```bash
+Godot --headless --path . res://tests/smoke_test.tscn     # batalhas aleatórias, chefe e merge de itens
+Godot --headless --path . res://tests/run_test.tscn       # joga uma run inteira
+Godot --headless --path . res://tests/load_all_test.tscn  # carrega todas as cenas e recursos
+Godot --path . res://tests/screenshot_test.tscn -- --out=C:/pasta  # captura telas (abre janela)
 ```
-Shop.unit_bought ─────────► UnitSpawner.spawn_unit
-UnitSpawner.unit_spawned ─► UnitMover.setup_unit         (habilita arrastar)
-                         ├► SellPortal.setup_unit        (habilita vender)
-                         └► UnitCombiner.queue_update    (checa trincas)
-TraitTracker.traits_changed ► Traits.update_traits       (UI de sinergias)
-SellPortal.unit_sold ─────► BenchItems.return_items_from_unit
-```
-
-**Recursos compartilhados como estado global.** `GameState` (`data/game_state/game_state.tres`) e `PlayerStats` (`data/player/player_stats.tres`) são referenciados por vários nós. Quem precisa reagir escuta o sinal `changed`, como os botões de reroll e XP, o display de ouro, as cartas da loja e o botão de batalha.
-
-**Ciclo de batalha:**
-1. `StartBattleButton` muda `GameState.current_phase` para `BATTLE`. Ele só fica habilitado se houver pelo menos 1 unidade no tabuleiro e no máximo *nível do jogador* unidades.
-2. `BattleHandler` esconde as `Unit` e cria uma `BattleUnit` para cada uma, copiando stats e itens e aplicando bônus de traits e efeitos de itens.
-3. Os inimigos (`Malware`) são criados em posições fixas.
-4. Cada `BattleUnit` tem uma `UnitAI` com máquina de estados:
-   `ChaseState` (anda até o alvo via A*) → `AutoAttackState` (ataca e ganha mana) → `CastState` (com mana cheia, usa a habilidade) → volta a perseguir. Se ficar sem caminho, entra em `StuckState`.
-5. Quando um time é eliminado, a fase volta para `PREPARATION`, as unidades de batalha são removidas e as originais reaparecem.
-
-## Sistemas já implementados
-
-- **Loja** com 5 cartas por rodada, raridade sorteada conforme o nível do jogador e pool compartilhado (unidades compradas saem do pool e voltam ao vender ou rolar)
-- **Reroll** (2 de ouro) e **compra de XP** (4 de ouro → 4 XP), com níveis de 1 a 10
-- **Tamanho do time** limitado ao nível do jogador
-- **Arrastar e soltar** unidades entre banco e tabuleiro, com troca de posição e destaque dos tiles
-- **Venda** de unidades (portal ou tecla S), devolvendo ouro e itens
-- **Combinação 3 → 1**: três unidades iguais viram uma de tier maior (até tier 3)
-- **Traits/sinergias** com níveis e bônus:
-  - *Open Source*: +10% / +25% de velocidade de ataque
-  - *Hardware*: frenesi abaixo de 75% de vida (+70% de velocidade de ataque)
-  - *Combate*, *Linguagem*, *Banco de Dados*, *Redes*, *Redes Neurais*: definidos, ainda **sem bônus**
-- **Itens** (até 3 por unidade) com modificadores e efeitos de início de batalha:
-  - *Capacitor*: descarga elétrica de 8 de dano no 1º ataque
-  - *LED RGB*: sorteia vermelho (+50% dano), verde (cura) ou azul (mana)
-  - *Resistor*: +2 de armadura
-  - *RingRing*: +13 AP e bola de fogo no início (resultado da receita LED RGB + LED RGB)
-- **Sistema de modificadores** (vida, mana, velocidade de ataque, dano, AP, armadura, resistência mágica) com valores fixos e percentuais
-- **Combate automático**: ataques corpo a corpo e à distância, projéteis, mana por ataque, habilidades
-- **Habilidades**: *Laser Barrage* (Drone FPV) e *Sumo Swing* (Robo Sumo)
-- **Tooltips** detalhados de unidades, itens e traits
-- **Áudio**: música e efeitos para compra, venda, combinação, ataques e habilidades
-- **Menu principal** temático em estilo IDE
-- **Debug**: `UnitNavigationDebug` (oculto por padrão) desenha os caminhos do A*
-
-### Unidades
-| Unidade | Traits | Custo | Alcance | Habilidade |
-|---|---|---|---|---|
-| Python | Open Source, Redes Neurais | 2 | 3 (distância) | — |
-| PostgreSQL | Combate, Banco de Dados | 4 | 1 (corpo a corpo) | — |
-| Robo Sumo | Combate, Hardware | 1 | 1 (corpo a corpo) | Sumo Swing |
-| Drone FPV | Open Source, Redes | 1 | 4 (distância) | Laser Barrage |
-| *Malware* (inimigo) | — | — | 1 | — |
 
 ## Status atual
 
-**Em desenvolvimento: protótipo jogável** (v0.4). A base do jogo, construída a partir do tutorial do curso, está pronta. O loop de preparar e batalhar funciona, mas ainda não há progressão entre rodadas nem a estrutura de runs.
+**Em desenvolvimento.** O Ato 1 é jogável do começo ao fim. O que já existe e o que falta estão detalhados em [`docs/RELATORIO.md`](docs/RELATORIO.md).
 
-Limitações conhecidas:
-- Os inimigos são sempre 5 Malwares em posições fixas de teste (`MALWARE_TEST_POSITIONS` em `battle_handler.gd`).
-- Os sinais `player_won` / `enemy_won` são emitidos, mas nada os usa ainda: não há recompensa, dano ao jogador nem contagem de rodadas.
-- Não há renda de ouro por rodada (o jogador começa com 50 de ouro).
-- Itens só aparecem no início da partida (3 sorteados no banco).
-- Várias receitas de itens no `item_db.tres` ainda não têm resultado.
-- Alguns textos ainda estão em inglês (ex.: "No available space for units!", descrição do RingRing).
-- Python e PostgreSQL ainda não têm habilidade especial.
-- Os arquivos de traits mantêm nomes antigos (`elf.tres`, `viking.tres`...) diferentes dos nomes exibidos no jogo.
+## Próximos passos
 
-## Roadmap
-
-### Estrutura do jogo
-- [ ] Runs roguelite com mapa de caminhos em árvore e recompensas por caminho
-- [ ] Sequência de batalhas com inimigos montados a partir dos próprios personagens, posicionados por nível
-- [ ] Chefe ao final do Ato 1
-- [ ] Vida do jogador, vitória/derrota e economia (ouro por rodada)
-- [ ] Metaprogressão: desbloqueios por conquistas (natural, desafio e maestria)
-- [ ] Lobby: liberar os submenus bloqueados (Conquistas, Laboratório) e o status do sistema
-
-### Personagens planejados
-- **O'Reilly:** Píton (Python), Camelo (Perl), Gnu (GNU/Linux), Morcego (Vim), Elefante (PostgreSQL), Touro (Fedora)
-- **Robôs móveis:** Carrinho seguidor de linha, Robô aspirador, Drone FPV
-- **Automação industrial:** Braço mecânico, Esteira rolante, CNC / Impressora 3D
-- **Robôs de combate:** Serra circular, Martelo pneumático, Robô sumô
-- **Cibernética e redes neurais:** Cão robô K9, Torreta sentinela, Drone de manutenção (soldador)
-
-Já existem no jogo: Python, PostgreSQL, Drone FPV e Robô Sumô (ainda sem as mecânicas finais descritas no design).
-
-### Mecânicas planejadas
-- [ ] **Superaquecimento:** barra de calor que acelera os ataques até travar a unidade (*thermal throttling*), terminando em uma explosão térmica
-- [ ] **Curto-circuito:** habilidade em área que causa dano e "trava" os inimigos atingidos por 1 s
-- [ ] **Solda fria:** traço caótico em que a habilidade pode falhar ou disparar duas vezes sem gastar mana
-- [ ] Escolher skills do personagem e ver os atributos ao clicar
-
-### Melhorias técnicas
-- [ ] Concluir os bônus das traits restantes e as receitas de itens sem resultado
-- [ ] Habilidades para Python e PostgreSQL
-- [ ] Traduzir os textos restantes para português
-- [ ] Renomear os arquivos de traits (`elf.tres`, `viking.tres`...) para os nomes temáticos
-- [ ] Configurar a exportação e publicar uma build
+- [ ] Metaprogressão e desbloqueios (GDD 5.2): conquistas de progressão natural, de desafio e de maestria
+- [ ] Salvar a run em andamento
+- [ ] Ato 2 e novos chefes
+- [ ] Animações de ataque próprias para cada personagem (arte)
+- [ ] Ajuste fino de balanceamento com partidas reais
+- [ ] Fonte com todos os acentos (a m5x7 usa fonte de reserva em ç, ã, é...)
 
 ## Créditos
 
