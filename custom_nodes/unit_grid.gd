@@ -15,6 +15,12 @@ func _ready() -> void:
 
 
 func add_unit(tile: Vector2i, unit: Node) -> void:
+	# Uma unidade ocupa um único tile: se ela já estava em outro, sai de lá.
+	var previous := get_tile_of(unit)
+	if previous != Vector2i(-1, -1):
+		if previous == tile:
+			return
+		remove_unit(previous)
 	units[tile] = unit
 	unit.tree_exited.connect(_on_unit_tree_exited.bind(unit, tile))
 	unit_grid_changed.emit()

@@ -38,7 +38,7 @@ func update_occupied_tiles() -> void:
 
 
 func get_next_position(moving_unit: BattleUnit, target_unit: BattleUnit) -> Vector2:
-	var unit_tile := game_area.get_tile_from_global(moving_unit.global_position)
+	var unit_tile := get_unit_tile(moving_unit)
 	var target_tile := game_area.get_tile_from_global(target_unit.global_position)
 
 	# STEP 1: remove the unit's current position as a solid

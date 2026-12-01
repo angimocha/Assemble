@@ -71,13 +71,14 @@ func _play() -> void:
 
 
 func _press_first_option(title: String) -> void:
-	var buttons := run.dialog._options.get_children().filter(
+	var all: Array = run.dialog._options.get_children() + run.dialog._footer.get_children()
+	var buttons := all.filter(
 		func(b): return b is Button and not b.disabled and not b.is_queued_for_deletion())
 	if buttons.is_empty():
 		return
 	var button: Button = buttons[0]
-	if title.begins_with("Loja") and buttons.size() > 1:
-		button = buttons[buttons.size() - 1]  # sai da loja
+	if title.begins_with("Loja"):
+		button = buttons[buttons.size() - 1]  # sai da loja (rodapé)
 	if title in ["Vitória!", "Derrota"]:
 		log_lines.append(title + "(vida %s)" % run.hp)
 	button.pressed.emit()

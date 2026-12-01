@@ -62,7 +62,7 @@ func _right_click() -> InputEventAction:
 
 
 func _press_first() -> void:
-	var buttons := run.dialog._options.get_children()
+	var buttons := run.dialog._footer.get_children() + run.dialog._options.get_children()
 	if not buttons.is_empty():
 		(buttons[0] as Button).pressed.emit()
 

@@ -77,7 +77,7 @@ func start_run() -> void:
 		"- Escolha o caminho: batalhas, elites, eventos, lojas e descanso.\n" +
 		"- Depois de cada combate você ganha [color=#ffd700]%s de ouro + juros[/color] (1 a cada %s guardados, até %s) e bônus de sequência.\n" % [cfg.income_base, cfg.interest_step, cfg.interest_cap] +
 		"- Derrotas tiram vida da run. Vida %s." % max_hp,
-		[{"text": "Abrir o mapa", "callback": _show_map.bind(true)}]
+		[{"text": "Abrir o mapa", "primary": true, "callback": _show_map.bind(true)}]
 	)
 
 
@@ -182,7 +182,7 @@ func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) 
 	_update_hud()
 
 	var title := "Vitória!" if victory else "Derrota"
-	dialog.open(title, "\n".join(lines), [{"text": "Continuar", "callback": _after_combat.bind(victory)}])
+	dialog.open(title, "\n".join(lines), [{"text": "Continuar", "primary": true, "callback": _after_combat.bind(victory)}])
 
 
 func _after_combat(victory: bool) -> void:
@@ -268,7 +268,7 @@ func _resolve_event_option(option: RunEventOption) -> void:
 		_change_gold(option.fail_gold, lines)
 		_change_hp(option.fail_hp, lines)
 	_update_hud()
-	dialog.open("Resultado", "\n".join(lines), [{"text": "Continuar", "callback": _after_non_combat}])
+	dialog.open("Resultado", "\n".join(lines), [{"text": "Continuar", "primary": true, "callback": _after_non_combat}])
 
 
 func _take_unit_from_pool(cost: int) -> UnitStats:
@@ -331,6 +331,10 @@ func _show_shop_dialog() -> void:
 			label = "Reparo: +%s de vida ($%s)" % [Balance.cfg.shop_repair_hp, offer.price]
 		if offer.sold:
 			label = "[vendido] " + label
+		elif player_stats.gold < offer.price:
+			label += "  (ouro insuficiente)"
+		elif not item and hp >= max_hp:
+			label += "  (vida cheia)"
 		options.append({
 			"text": label,
 			"icon": _item_icon(item) if item else null,
@@ -338,7 +342,7 @@ func _show_shop_dialog() -> void:
 			"keep_open": true,
 			"callback": _buy_offer.bind(offer),
 		})
-	options.append({"text": "Sair da loja", "callback": _complete_node})
+	options.append({"text": "Sair da loja", "primary": true, "callback": _complete_node})
 	dialog.open("Loja de Componentes", "Ouro: [color=#ffd700]%s[/color] · Vida: %s/%s" % [player_stats.gold, hp, max_hp], options)
 
 
@@ -386,8 +390,8 @@ func _run_victory() -> void:
 
 func _end_options() -> Array:
 	return [
-		{"text": "Nova run", "callback": func(): get_tree().reload_current_scene()},
-		{"text": "Voltar ao menu", "callback": func(): get_tree().change_scene_to_file(MENU_SCENE)},
+		{"text": "Nova run", "primary": true, "callback": func(): get_tree().reload_current_scene()},
+		{"text": "Voltar ao menu", "primary": true, "callback": func(): get_tree().change_scene_to_file(MENU_SCENE)},
 	]
 
 
