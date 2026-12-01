@@ -14,7 +14,12 @@ func get_recipe_for_new_item(equipped_items: Array[Item], new_item: Item) -> Ite
 	if not new_item.component or components.is_empty():
 		return null
 	
-	return _get_recipe_from_components(components[0], new_item)
+	# Tenta combinar com cada componente equipado, na ordem.
+	for component: Item in components:
+		var recipe := _get_recipe_from_components(component, new_item)
+		if recipe:
+			return recipe
+	return null
 
 
 func _get_component_items(items: Array[Item]) -> Array[Item]:

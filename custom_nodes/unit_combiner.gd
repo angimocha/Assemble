@@ -1,6 +1,9 @@
 class_name UnitCombiner
 extends Node
 
+## Itens das unidades consumidas que não couberam na unidade resultante.
+signal items_overflow(items: Array)
+
 @export var game_state: GameState
 @export var buffer_timer: Timer
 @export var combine_sound: AudioStream
@@ -39,12 +42,26 @@ func _update_unit_combinations(tier: int) -> void:
 
 
 func _combine_units(unit1: Unit, unit2: Unit, unit3: Unit) -> void:
+	_transfer_items(unit1, [unit2, unit3])
 	unit1.stats.tier += 1
 	unit2.remove_from_group("units")
 	unit3.remove_from_group("units")
 	unit2.animations.play_combine_animation(unit1.global_position + Arena.QUARTER_CELL_SIZE)
 	unit3.animations.play_combine_animation(unit1.global_position + Arena.QUARTER_CELL_SIZE)
 	SFXPlayer.play(combine_sound)
+
+
+# Os itens das unidades consumidas vão para a unidade resultante; o que não
+# couber volta para o inventário. Cada item muda de dono exatamente uma vez,
+# então nada é perdido nem duplicado.
+func _transfer_items(result: Unit, consumed: Array) -> void:
+	var leftovers: Array[Item] = []
+	for unit: Unit in consumed:
+		for item: Item in unit.item_handler.take_all_items():
+			if not result.item_handler.add_item(item):
+				leftovers.append(item)
+	if not leftovers.is_empty():
+		items_overflow.emit(leftovers)
 
 
 # Returns a dictionary of units grouped by name and tier where

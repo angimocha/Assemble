@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Banco de Capacitores"
+id = &"banco_capacitores"
+description = "+30 de mana inicial e +15% de vida máxima."
+component = false
+sprite_coordinates = Vector2i(3, 1)
+start_mana = 30
+max_health_pct = 0.15

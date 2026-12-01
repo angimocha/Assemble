@@ -46,12 +46,11 @@ func _heal(battle_unit: BattleUnit) -> void:
 		return
 	
 	var max_health := battle_unit.stats.get_max_health()
-	var amount := maxi(1, roundi(max_health * green_heal_percent))
-	battle_unit.stats.health = mini(battle_unit.stats.health + amount, max_health)
+	battle_unit.heal(maxi(1, roundi(max_health * green_heal_percent)), false)
 
 
 func _give_mana(battle_unit: BattleUnit) -> void:
 	if not is_instance_valid(battle_unit) or battle_unit.stats.health <= 0:
 		return
 	
-	battle_unit.stats.mana += blue_mana_per_tick
+	battle_unit.gain_mana(blue_mana_per_tick)

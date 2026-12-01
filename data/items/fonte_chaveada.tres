@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Fonte Chaveada"
+id = &"fonte_chaveada"
+description = "+3 de armadura, +10% de vida e regenera 2% da vida por segundo."
+component = false
+sprite_coordinates = Vector2i(0, 6)
+armor = 3
+max_health_pct = 0.1
+regen_pct = 0.02

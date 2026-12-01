@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Nobreak (UPS)"
+id = &"nobreak"
+description = "+25% de vida máxima. Ao cair abaixo de 30% de vida, ganha um escudo de 40% da vida (uma vez)."
+component = false
+sprite_coordinates = Vector2i(5, 0)
+max_health_pct = 0.25
+shield_below_pct = 0.3
+shield_amount_pct = 0.4

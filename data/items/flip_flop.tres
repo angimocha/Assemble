@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Flip-Flop"
+id = &"flip_flop"
+description = "+15% de vel. de ataque e +15 de mana inicial. Depois de lançar a habilidade, recupera 20 de mana."
+component = false
+sprite_coordinates = Vector2i(0, 10)
+attack_speed_pct = 0.15
+start_mana = 15
+mana_after_cast = 20

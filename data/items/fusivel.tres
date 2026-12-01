@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Fusível"
+id = &"fusivel"
+description = "+3 de armadura. Uma vez por batalha, sobrevive a um golpe letal com 1 de vida e solta um Curto-Circuito."
+component = false
+sprite_coordinates = Vector2i(4, 9)
+armor = 3
+cheat_death = true
+short_circuit_damage = 12

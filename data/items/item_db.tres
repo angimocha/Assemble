@@ -1,50 +1,121 @@
 [gd_resource type="Resource" script_class="ItemDB" format=3 uid="uid://hlytcy68u6yc"]
 
-[ext_resource type="Script" uid="uid://dg01v8kfef3f0" path="res://data/items/item_recipe.gd" id="1_j0gvu"]
-[ext_resource type="Resource" uid="uid://v2wvgq2r4wr5" path="res://data/items/led_rgb.tres" id="2_led"]
-[ext_resource type="Script" uid="uid://rx1qah28vttk" path="res://data/items/item_db.gd" id="2_rbtw8"]
-[ext_resource type="Resource" uid="uid://bxomc04ha0ly" path="res://data/items/resistor.tres" id="3_res"]
-[ext_resource type="Resource" uid="uid://mvls68lbkal2" path="res://data/items/capacitor.tres" id="4_cap"]
-[ext_resource type="Resource" uid="uid://pldk5d0k2c7" path="res://data/items/ringring.tres" id="5_65t8j"]
+[ext_resource type="Script" path="res://data/items/item_recipe.gd" id="1_recipe"]
+[ext_resource type="Script" path="res://data/items/item_db.gd" id="2_db"]
+[ext_resource type="Script" path="res://data/items/item.gd" id="3_item"]
+[ext_resource type="Resource" path="res://data/items/resistor.tres" id="i_resistor"]
+[ext_resource type="Resource" path="res://data/items/capacitor.tres" id="i_capacitor"]
+[ext_resource type="Resource" path="res://data/items/led_rgb.tres" id="i_led_rgb"]
+[ext_resource type="Resource" path="res://data/items/transistor.tres" id="i_transistor"]
+[ext_resource type="Resource" path="res://data/items/bateria.tres" id="i_bateria"]
+[ext_resource type="Resource" path="res://data/items/dissipador.tres" id="i_dissipador"]
+[ext_resource type="Resource" path="res://data/items/bobina_tesla.tres" id="i_bobina_tesla"]
+[ext_resource type="Resource" path="res://data/items/ringring.tres" id="i_ringring"]
+[ext_resource type="Resource" path="res://data/items/overclock.tres" id="i_overclock"]
+[ext_resource type="Resource" path="res://data/items/nobreak.tres" id="i_nobreak"]
+[ext_resource type="Resource" path="res://data/items/fonte_chaveada.tres" id="i_fonte_chaveada"]
+[ext_resource type="Resource" path="res://data/items/banco_capacitores.tres" id="i_banco_capacitores"]
+[ext_resource type="Resource" path="res://data/items/fibra_optica.tres" id="i_fibra_optica"]
+[ext_resource type="Resource" path="res://data/items/ponte_h.tres" id="i_ponte_h"]
+[ext_resource type="Resource" path="res://data/items/diodo_zener.tres" id="i_diodo_zener"]
+[ext_resource type="Resource" path="res://data/items/flip_flop.tres" id="i_flip_flop"]
+[ext_resource type="Resource" path="res://data/items/painel_solar.tres" id="i_painel_solar"]
+[ext_resource type="Resource" path="res://data/items/fusivel.tres" id="i_fusivel"]
+[ext_resource type="Resource" path="res://data/items/placa_arduino.tres" id="i_placa_arduino"]
+[ext_resource type="Resource" path="res://data/items/motor_dc.tres" id="i_motor_dc"]
 
-[sub_resource type="Resource" id="Resource_b2bp3"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("2_led")
-source_item_2 = ExtResource("3_res")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_0"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_resistor")
+source_item_2 = ExtResource("i_resistor")
+result = ExtResource("i_dissipador")
 
-[sub_resource type="Resource" id="Resource_deo3c"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("2_led")
-source_item_2 = ExtResource("4_cap")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_1"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_capacitor")
+source_item_2 = ExtResource("i_capacitor")
+result = ExtResource("i_bobina_tesla")
 
-[sub_resource type="Resource" id="Resource_u6g05"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("2_led")
-source_item_2 = ExtResource("2_led")
-result = ExtResource("5_65t8j")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_2"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_led_rgb")
+source_item_2 = ExtResource("i_led_rgb")
+result = ExtResource("i_ringring")
 
-[sub_resource type="Resource" id="Resource_l7kx7"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("4_cap")
-source_item_2 = ExtResource("3_res")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_3"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_transistor")
+source_item_2 = ExtResource("i_transistor")
+result = ExtResource("i_overclock")
 
-[sub_resource type="Resource" id="Resource_6rqr8"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("4_cap")
-source_item_2 = ExtResource("4_cap")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_4"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_bateria")
+source_item_2 = ExtResource("i_bateria")
+result = ExtResource("i_nobreak")
 
-[sub_resource type="Resource" id="Resource_hp31h"]
-script = ExtResource("1_j0gvu")
-source_item_1 = ExtResource("3_res")
-source_item_2 = ExtResource("3_res")
-metadata/_custom_type_script = "uid://dg01v8kfef3f0"
+[sub_resource type="Resource" id="recipe_5"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_resistor")
+source_item_2 = ExtResource("i_bateria")
+result = ExtResource("i_fonte_chaveada")
+
+[sub_resource type="Resource" id="recipe_6"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_capacitor")
+source_item_2 = ExtResource("i_bateria")
+result = ExtResource("i_banco_capacitores")
+
+[sub_resource type="Resource" id="recipe_7"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_led_rgb")
+source_item_2 = ExtResource("i_transistor")
+result = ExtResource("i_fibra_optica")
+
+[sub_resource type="Resource" id="recipe_8"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_transistor")
+source_item_2 = ExtResource("i_resistor")
+result = ExtResource("i_ponte_h")
+
+[sub_resource type="Resource" id="recipe_9"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_led_rgb")
+source_item_2 = ExtResource("i_resistor")
+result = ExtResource("i_diodo_zener")
+
+[sub_resource type="Resource" id="recipe_10"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_capacitor")
+source_item_2 = ExtResource("i_transistor")
+result = ExtResource("i_flip_flop")
+
+[sub_resource type="Resource" id="recipe_11"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_led_rgb")
+source_item_2 = ExtResource("i_bateria")
+result = ExtResource("i_painel_solar")
+
+[sub_resource type="Resource" id="recipe_12"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_resistor")
+source_item_2 = ExtResource("i_capacitor")
+result = ExtResource("i_fusivel")
+
+[sub_resource type="Resource" id="recipe_13"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_led_rgb")
+source_item_2 = ExtResource("i_capacitor")
+result = ExtResource("i_placa_arduino")
+
+[sub_resource type="Resource" id="recipe_14"]
+script = ExtResource("1_recipe")
+source_item_1 = ExtResource("i_bateria")
+source_item_2 = ExtResource("i_transistor")
+result = ExtResource("i_motor_dc")
 
 [resource]
-script = ExtResource("2_rbtw8")
-recipes = Array[ExtResource("1_j0gvu")]([SubResource("Resource_b2bp3"), SubResource("Resource_deo3c"), SubResource("Resource_u6g05"), SubResource("Resource_l7kx7"), SubResource("Resource_6rqr8"), SubResource("Resource_hp31h")])
-metadata/_custom_type_script = "uid://rx1qah28vttk"
+script = ExtResource("2_db")
+recipes = Array[ExtResource("1_recipe")]([SubResource("recipe_0"), SubResource("recipe_1"), SubResource("recipe_2"), SubResource("recipe_3"), SubResource("recipe_4"), SubResource("recipe_5"), SubResource("recipe_6"), SubResource("recipe_7"), SubResource("recipe_8"), SubResource("recipe_9"), SubResource("recipe_10"), SubResource("recipe_11"), SubResource("recipe_12"), SubResource("recipe_13"), SubResource("recipe_14")])
+components = Array[ExtResource("3_item")]([ExtResource("i_resistor"), ExtResource("i_capacitor"), ExtResource("i_led_rgb"), ExtResource("i_transistor"), ExtResource("i_bateria")])
+combined = Array[ExtResource("3_item")]([ExtResource("i_dissipador"), ExtResource("i_bobina_tesla"), ExtResource("i_ringring"), ExtResource("i_overclock"), ExtResource("i_nobreak"), ExtResource("i_fonte_chaveada"), ExtResource("i_banco_capacitores"), ExtResource("i_fibra_optica"), ExtResource("i_ponte_h"), ExtResource("i_diodo_zener"), ExtResource("i_flip_flop"), ExtResource("i_painel_solar"), ExtResource("i_fusivel"), ExtResource("i_placa_arduino"), ExtResource("i_motor_dc")])

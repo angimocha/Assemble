@@ -1,5 +1,5 @@
 class_name Capacitor
-extends Item
+extends EffectItem
 
 @export var discharge_damage := 8
 @export var discharge_color := Color(1.0, 0.95, 0.35)

@@ -30,6 +30,7 @@ func _ready() -> void:
 	shop.unit_bought.connect(unit_spawner.spawn_unit)
 	trait_tracker.traits_changed.connect(traits.update_traits)
 	sell_portal.unit_sold.connect(bench_items.return_items_from_unit)
+	unit_combiner.items_overflow.connect(bench_items.add_items)
 	
 	MusicPlayer.play(arena_music_stream)
 	UnitNavigation.initialize(battle_grid, game_area)

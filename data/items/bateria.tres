@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EffectItem" format=3]
+
+[ext_resource type="Script" path="res://data/items/effect_item.gd" id="1_item"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_item")
+name = "Bateria Li-Ion"
+id = &"bateria"
+description = "+15% de vida máxima."
+component = true
+sprite_coordinates = Vector2i(2, 9)
+max_health_pct = 0.15
