@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
 [ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
 [ext_resource type="PackedScene" path="res://scenes/_abilities/laser_barrage.tscn" id="4_ab"]
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="5_trait"]
+[ext_resource type="Resource" path="res://data/traits/familia_moveis.tres" id="t_moveis"]
+[ext_resource type="Resource" path="res://data/traits/funcao_atirador.tres" id="t_atirador"]
 
 [resource]
 script = ExtResource("1_script")
@@ -11,6 +14,7 @@ name = "Drone FPV"
 rarity = 0
 gold_cost = 1
 tier = 1
+traits = Array[ExtResource("5_trait")]([ExtResource("t_moveis"), ExtResource("t_atirador")])
 pool_count = 12
 skin_coordinates = Vector2i(3, 1)
 team = 0

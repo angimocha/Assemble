@@ -6,6 +6,7 @@ extends Control
 const FONT = preload("res://assets/font/m5x7.ttf")
 const ICON = preload("res://icon.png")
 const ARENA_SCENE := "res://scenes/arena/arena.tscn"
+const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const FS := 16
 const INDENT_PX := 12
 
@@ -393,7 +394,7 @@ func _build_terminal() -> Control:
 	var texts := [
 		"[color=#6a9955]$[/color] godot --run assemble",
 		"[color=#6a9955]>[/color] carregando unidades ........ [color=#4ec9b0][lb]ok[rb][/color]",
-		"[color=#6a9955]>[/color] 4 unidades, 7 classes carregadas",
+		"[color=#6a9955]>[/color] 18 unidades, 10 composições carregadas",
 	]
 	for t in texts:
 		var r := _rich(t)
@@ -453,17 +454,17 @@ func _file_lines(file_name: String) -> Array:
 			a.append({"i": 1, "a": "sobre()", "c": "# abre sobre.md", "id": "about"})
 			a.append({"i": 1, "a": "sair()", "c": "# fecha o jogo", "id": "quit"})
 		"personagens.json":
-			var units := [
-				["Python", "Open Source", "Redes Neurais"],
-				["PostgreSQL", "Combate", "Banco de Dados"],
-				["Robo Sumo", "Combate", "Hardware"],
-				["Drone FPV", "Open Source", "Redes"],
-			]
+			var units := []
+			for unit_stats: UnitStats in UNIT_POOL.available_units:
+				units.append([unit_stats.name] + Array(Trait.get_trait_names(unit_stats.traits)))
 			a.append({"i": 0, "t": "{"})
 			a.append({"i": 1, "t": _vr("\"unidades\"") + ": [lb]"})
 			for u in units:
 				a.append({"i": 2, "t": "{" + _vr("\"nome\"") + ": " + _st("\"%s\"" % u[0]) + ","})
-				a.append({"i": 3, "t": _vr("\"classes\"") + ": [lb]" + _st("\"%s\"" % u[1]) + ", " + _st("\"%s\"" % u[2]) + "[rb]},"})
+				var classes: PackedStringArray = []
+				for c in u.slice(1):
+					classes.append(_st("\"%s\"" % c))
+				a.append({"i": 3, "t": _vr("\"classes\"") + ": [lb]" + ", ".join(classes) + "[rb]},"})
 			a.append({"i": 1, "t": "[rb]"})
 			a.append({"i": 0, "t": "}"})
 		"sobre.md":

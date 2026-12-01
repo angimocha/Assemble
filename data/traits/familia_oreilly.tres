@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="Trait" format=3]
+
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="1_trait"]
+[ext_resource type="Script" path="res://data/traits/bonuses/trait_bonus.gd" id="2_base"]
+[ext_resource type="Script" path="res://data/traits/bonuses/stat_trait_bonus.gd" id="s_stat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traits/human.png" id="3_icon"]
+
+[sub_resource type="Resource" id="bonus_1"]
+script = ExtResource("s_stat")
+start_mana = 10
+attack_damage_pct = 0.1
+
+[sub_resource type="Resource" id="bonus_2"]
+script = ExtResource("s_stat")
+start_mana = 25
+attack_damage_pct = 0.2
+ability_power = 10
+
+[sub_resource type="Resource" id="bonus_3"]
+script = ExtResource("s_stat")
+start_mana = 25
+attack_damage_pct = 0.2
+ability_power = 10
+affects_all_allies = true
+
+[resource]
+script = ExtResource("1_trait")
+name = "O'Reilly"
+icon = ExtResource("3_icon")
+description = "Mascotes das linguagens e sistemas (capas da O'Reilly). Bibliotecas prontas: começam a luta com mana e batem mais forte."
+levels = 3
+unit_requirements = Array[int]([2, 4, 6])
+trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2"), SubResource("bonus_3")])
+is_role = false
+level_descriptions = Array[String](["(2) Membros: +10 de mana inicial e +10% de dano.", "(4) Membros: +25 de mana inicial, +20% de dano e +10 de poder de habilidade.", "(6) TODO o time recebe o bônus de (4)."])

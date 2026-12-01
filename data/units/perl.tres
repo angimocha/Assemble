@@ -6,6 +6,9 @@
 [ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
 [ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
 [ext_resource type="PackedScene" path="res://scenes/_abilities/regex_blindado.tscn" id="4_ab"]
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="5_trait"]
+[ext_resource type="Resource" path="res://data/traits/familia_oreilly.tres" id="t_oreilly"]
+[ext_resource type="Resource" path="res://data/traits/funcao_tanque.tres" id="t_tanque"]
 
 [sub_resource type="AudioStreamRandomizer" id="melee_snd"]
 playback_mode = 1
@@ -22,6 +25,7 @@ name = "Perl"
 rarity = 1
 gold_cost = 2
 tier = 1
+traits = Array[ExtResource("5_trait")]([ExtResource("t_oreilly"), ExtResource("t_tanque")])
 pool_count = 10
 skin_coordinates = Vector2i(1, 0)
 team = 0

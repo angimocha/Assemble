@@ -9,13 +9,16 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_m71nx")
 
-[node name="TraitContainer" type="VBoxContainer" parent="."]
+[node name="TraitContainer" type="GridContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 76.0
-offset_bottom = 204.0
+offset_right = 156.0
+offset_bottom = 232.0
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 2
 
 [node name="TraitUI" parent="TraitContainer" instance=ExtResource("1_j557w")]
 layout_mode = 2

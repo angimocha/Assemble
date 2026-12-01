@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
 [ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
 [ext_resource type="PackedScene" path="res://scenes/_abilities/solda_quente.tscn" id="4_ab"]
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="5_trait"]
+[ext_resource type="Resource" path="res://data/traits/familia_cibernetica.tres" id="t_cibernetica"]
+[ext_resource type="Resource" path="res://data/traits/funcao_suporte.tres" id="t_suporte"]
 
 [resource]
 script = ExtResource("1_script")
@@ -11,6 +14,7 @@ name = "Drone Soldador"
 rarity = 1
 gold_cost = 2
 tier = 1
+traits = Array[ExtResource("5_trait")]([ExtResource("t_cibernetica"), ExtResource("t_suporte")])
 pool_count = 10
 skin_coordinates = Vector2i(2, 3)
 team = 0

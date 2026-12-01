@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Trait" format=3]
+
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="1_trait"]
+[ext_resource type="Script" path="res://data/traits/bonuses/trait_bonus.gd" id="2_base"]
+[ext_resource type="Script" path="res://data/traits/bonuses/stat_trait_bonus.gd" id="s_stat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/traits/viking.png" id="3_icon"]
+
+[sub_resource type="Resource" id="bonus_1"]
+script = ExtResource("s_stat")
+mana_cost_pct = -0.2
+
+[sub_resource type="Resource" id="bonus_2"]
+script = ExtResource("s_stat")
+mana_cost_pct = -0.35
+shield_pct = 0.15
+
+[resource]
+script = ExtResource("1_trait")
+name = "Automação"
+icon = ExtResource("3_icon")
+description = "Automação industrial. Linha de montagem: habilidades mais baratas."
+levels = 2
+unit_requirements = Array[int]([2, 3])
+trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
+is_role = false
+level_descriptions = Array[String](["(2) Membros: habilidades custam 20% menos mana.", "(3) Membros: habilidades custam 35% menos mana e começam com escudo de 15% da vida."])

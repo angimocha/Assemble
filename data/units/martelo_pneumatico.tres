@@ -6,6 +6,9 @@
 [ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
 [ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
 [ext_resource type="PackedScene" path="res://scenes/_abilities/pistao.tscn" id="4_ab"]
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="5_trait"]
+[ext_resource type="Resource" path="res://data/traits/familia_combate.tres" id="t_combate"]
+[ext_resource type="Resource" path="res://data/traits/funcao_lutador.tres" id="t_lutador"]
 
 [sub_resource type="AudioStreamRandomizer" id="melee_snd"]
 playback_mode = 1
@@ -22,6 +25,7 @@ name = "Martelo Pneumático"
 rarity = 3
 gold_cost = 4
 tier = 1
+traits = Array[ExtResource("5_trait")]([ExtResource("t_combate"), ExtResource("t_lutador")])
 pool_count = 6
 skin_coordinates = Vector2i(3, 2)
 team = 0

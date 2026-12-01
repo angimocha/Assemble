@@ -1,7 +1,7 @@
 class_name Traits
 extends Control
 
-@onready var trait_container: VBoxContainer = %TraitContainer
+@onready var trait_container: GridContainer = %TraitContainer
 @onready var trait_ui_spawner: SceneSpawner = $SceneSpawner
 
 var current_traits := {}

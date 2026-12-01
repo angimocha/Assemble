@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Trait" format=3]
+
+[ext_resource type="Script" path="res://data/traits/trait.gd" id="1_trait"]
+[ext_resource type="Script" path="res://data/traits/bonuses/trait_bonus.gd" id="2_base"]
+[ext_resource type="Script" path="res://data/traits/bonuses/stat_trait_bonus.gd" id="s_stat"]
+[ext_resource type="Texture2D" path="res://assets/sprites/rogues.png" id="3_sheet"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_sheet")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="Resource" id="bonus_1"]
+script = ExtResource("s_stat")
+max_health_pct = 0.2
+
+[sub_resource type="Resource" id="bonus_2"]
+script = ExtResource("s_stat")
+max_health_pct = 0.45
+
+[resource]
+script = ExtResource("1_trait")
+name = "Tanque"
+icon = SubResource("icon")
+description = "Linha de frente: aguentam o dano pelo time."
+levels = 2
+unit_requirements = Array[int]([2, 4])
+trait_bonuses = Array[ExtResource("2_base")]([SubResource("bonus_1"), SubResource("bonus_2")])
+is_role = true
+level_descriptions = Array[String](["(2) Membros: +20% de vida máxima.", "(4) Membros: +45% de vida máxima."])
