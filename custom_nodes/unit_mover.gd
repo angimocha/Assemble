@@ -6,10 +6,15 @@ extends Node
 @export var unit_place_sound: AudioStream
 
 
+## Mostra os lados do tabuleiro (barreira vermelha no lado inimigo) ao arrastar.
+var zone_overlay: ZoneOverlay
+
+
 func _ready() -> void:
 	var units := get_tree().get_nodes_in_group("units")
 	for unit: Unit in units:
 		setup_unit(unit)
+	_create_zone_overlay.call_deferred()
 
 
 func setup_unit(unit: Unit) -> void:
@@ -18,9 +23,27 @@ func setup_unit(unit: Unit) -> void:
 	unit.drag_and_drop.dropped.connect(_on_unit_dropped.bind(unit))
 
 
+func _create_zone_overlay() -> void:
+	var game_area: PlayArea = play_areas[0]
+	zone_overlay = ZoneOverlay.new()
+	zone_overlay.name = "ZoneOverlay"
+	zone_overlay.player_size = game_area.unit_grid.size
+	var battle_grid := game_area.get_node_or_null("BattleUnitGrid") as UnitGrid
+	if battle_grid:
+		zone_overlay.board_size = battle_grid.size
+	game_area.add_child(zone_overlay)
+	# Acima do chão/realce, abaixo das unidades.
+	game_area.move_child(zone_overlay, mini(2, game_area.get_child_count() - 1))
+
+
 func _set_highlighters(enabled: bool) -> void:
 	for play_area: PlayArea in play_areas:
 		play_area.tile_highlighter.enabled = enabled
+	if zone_overlay:
+		if enabled and not game_state.is_battling():
+			zone_overlay.show_zones()
+		else:
+			zone_overlay.hide_zones()
 
 
 func _get_play_area_for_position(global: Vector2) -> int:
@@ -59,6 +82,8 @@ func _on_unit_dropped(starting_position: Vector2, unit: Unit) -> void:
 	var bench_to_game := old_area_index == 1 and drop_area_index == 0
 	
 	if invalid_drop or (bench_to_game and game_state.is_battling()):
+		if invalid_drop and _is_enemy_side(unit.get_global_mouse_position()):
+			TooltipHandler.show_timed_popup("Esse lado e do inimigo! Posicione no lado verde.", 1.5)
 		_reset_unit_to_starting_position(starting_position, unit)
 		return
 
@@ -78,3 +103,13 @@ func _on_unit_dropped(starting_position: Vector2, unit: Unit) -> void:
 	
 	_move_unit(unit, new_area, new_tile)
 	SFXPlayer.play(unit_place_sound)
+
+
+## O ponto está no tabuleiro, mas fora da área do jogador (lado inimigo)?
+func _is_enemy_side(global: Vector2) -> bool:
+	if not zone_overlay:
+		return false
+	var game_area: PlayArea = play_areas[0]
+	var tile := game_area.get_tile_from_global(global)
+	return tile.x >= zone_overlay.player_size.x and tile.x < zone_overlay.board_size.x \
+		and tile.y >= 0 and tile.y < zone_overlay.board_size.y

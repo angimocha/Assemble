@@ -32,6 +32,10 @@ func _ready() -> void:
 	arena.shop.player_stats.level = 5
 	await _wait(0.6)
 	await _shot("03_preparacao")
+	arena.unit_mover._set_highlighters(true)
+	await _wait(0.2)
+	await _shot("03b_arrastando")
+	arena.unit_mover._set_highlighters(false)
 	# detalhe da composição O'Reilly
 	var traits_ui: Traits = arena.traits
 	for trait_ui in traits_ui.trait_container.get_children():
