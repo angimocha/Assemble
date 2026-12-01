@@ -38,6 +38,7 @@ func _ready() -> void:
 func add_new_item(template: Item) -> void:
 	if template:
 		add_item(template.duplicate())
+		Progress.discover_item(template)
 
 
 ## Adiciona uma instância de item (que já pertencia a alguém).

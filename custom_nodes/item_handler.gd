@@ -80,6 +80,8 @@ func _combine_components(recipe: ItemRecipe, new_item: Item) -> bool:
 	var old_item := equipped_items[idx]
 	var result := recipe.result.duplicate() as Item
 	result.equip_index = idx
+	if get_parent() is Unit:
+		Progress.discover_item(result)
 	equipped_items[idx] = result
 	old_item.equip_index = -1
 	item_removed.emit(old_item)

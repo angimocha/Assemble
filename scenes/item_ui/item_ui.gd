@@ -42,7 +42,8 @@ func _get_item_tooltip() -> DetailedTooltip:
 	var data := new_tooltip.DetailedTooltipData.new()
 	data.texture = icon.texture.duplicate()
 	data.title = item.name
-	data.description = item.description
+	data.description = (load("res://data/items/item_db.tres") as ItemDB).describe(item)
+	data.min_size_x = 230.0
 	new_tooltip.tooltip_data = data
 	return new_tooltip
 

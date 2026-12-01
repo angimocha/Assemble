@@ -7,6 +7,7 @@ const FONT = preload("res://assets/font/m5x7.ttf")
 const ICON = preload("res://icon.png")
 const ARENA_SCENE := "res://scenes/arena/arena.tscn"
 const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
+const ITEM_DB := preload("res://data/items/item_db.tres")
 const FS := 16
 const INDENT_PX := 12
 
@@ -261,6 +262,8 @@ func _build_sidebar() -> Control:
 			Progress.known_unit_count(), UNIT_POOL.available_units.size()]],
 		["Composicoes", "compositions", true, "Compêndio de composições: %s/%s desbloqueadas. Ative uma composição numa batalha para liberar os bônus." % [
 			Progress.known_trait_count(), _all_traits().size()]],
+		["Itens", "items", true, "Componentes e receitas: veja o que cada componente faz e qual item nasce de cada par. Já obtidos: %s/%s." % [
+			Progress.known_item_count(), ITEM_DB.components.size() + ITEM_DB.combined.size()]],
 		["Arquivos", "files", true, "Arquivos do projeto: scripts, dados e documentação do ASSEMBLE."]
 	], true)
 	_add_tree_group(v, "Desenvolvimento", "dev", [
@@ -332,6 +335,8 @@ func _show_comment(comment: String, id: String) -> void:
 		_open_file("historico.log")
 	elif id == "runs":
 		_open_file("runs.log")
+	elif id == "items":
+		_open_file("itens.md")
 	elif id == "editor":
 		_open_file("main.gd")
 	elif id == "files":
@@ -468,6 +473,7 @@ func _file_lines(file_name: String) -> Array:
 			a.append({"i": 1, "a": "jogar()", "c": "# inicia a partida", "id": "play"})
 			a.append({"i": 1, "a": "personagens()", "c": "# abre personagens.json", "id": "chars"})
 			a.append({"i": 1, "a": "composicoes()", "c": "# abre composicoes.md", "id": "comps"})
+			a.append({"i": 1, "a": "itens()", "c": "# abre itens.md", "id": "items"})
 			if Progress.get_stat("runs") > 0:
 				a.append({"i": 1, "a": "historico()", "c": "# abre historico.log", "id": "history"})
 			if not Progress.get_history().is_empty():
@@ -482,6 +488,8 @@ func _file_lines(file_name: String) -> Array:
 			a.append_array(_history_file())
 		"runs.log":
 			a.append_array(_runs_file())
+		"itens.md":
+			a.append_array(_items_file())
 		"sobre.md":
 			a.append({"i": 0, "t": _kw("# ASSEMBLE")})
 			a.append({"i": 0, "t": " "})
@@ -607,6 +615,8 @@ func _on_action(id: String) -> void:
 			_open_file("historico.log")
 		"runs":
 			_open_file("runs.log")
+		"items":
+			_open_file("itens.md")
 		"about":
 			_open_file("sobre.md")
 		"quit":
@@ -834,3 +844,44 @@ func _runs_file() -> Array:
 			for line in _wrap("caminho: " + ", ".join(path), WRAP_CHARS - 2):
 				a.append({"i": 1, "t": _cm(line)})
 	return a
+
+
+func _items_file() -> Array:
+	var a: Array = []
+	var total := ITEM_DB.components.size() + ITEM_DB.combined.size()
+	a.append({"i": 0, "t": _kw("# Itens - já obtidos: %s/%s" % [Progress.known_item_count(), total])})
+	a.append({"i": 0, "t": _cm("Componentes caem em batalhas, elites, eventos e lojas.")})
+	a.append({"i": 0, "t": _cm("Solte 2 componentes na mesma unidade para montar um item.")})
+	a.append({"i": 0, "t": _cm("[x] = já obtido em alguma run. Role com a roda do mouse.")})
+
+	a.append({"i": 0, "t": " "})
+	a.append({"i": 0, "t": _kw("## Componentes")})
+	for item: Item in ITEM_DB.components:
+		a.append({"i": 0, "t": " "})
+		a.append({"i": 0, "t": _item_title(item)})
+		for line in _wrap(item.description, WRAP_CHARS - 4):
+			a.append({"i": 2, "t": line})
+		var combos: PackedStringArray = []
+		for recipe in ITEM_DB.get_recipes_using(item):
+			combos.append("+ %s = %s" % [recipe.get_other_source_item(item).name, recipe.result.name])
+		for combo in combos:
+			a.append({"i": 2, "t": _ty(combo)})
+
+	a.append({"i": 0, "t": " "})
+	a.append({"i": 0, "t": _kw("## Itens combinados")})
+	for item: Item in ITEM_DB.combined:
+		a.append({"i": 0, "t": " "})
+		var recipe := ITEM_DB.get_recipe_producing(item)
+		var source := ""
+		if recipe:
+			source = "  =  %s + %s" % [recipe.source_item_1.name, recipe.source_item_2.name]
+		a.append({"i": 0, "t": _item_title(item) + _ty(source)})
+		for line in _wrap(item.description, WRAP_CHARS - 4):
+			a.append({"i": 2, "t": line})
+	return a
+
+
+func _item_title(item: Item) -> String:
+	var known := Progress.is_item_known(item)
+	var mark := _c("#7dff8a", "[x]") if known else _c("#858585", "[ ]")
+	return mark + " " + _fn(item.name)

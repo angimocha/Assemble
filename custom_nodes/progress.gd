@@ -68,6 +68,30 @@ static func known_unit_count() -> int:
 	return _data.units.size()
 
 
+# ------------------------------------------------------------ itens
+
+## Item obtido ou montado pelo jogador.
+static func discover_item(item: Item) -> void:
+	if not item:
+		return
+	_ensure_loaded()
+	var items: Dictionary = _data.get("items", {})
+	if not items.has(str(item.id)):
+		items[str(item.id)] = true
+		_data["items"] = items
+		save()
+
+
+static func is_item_known(item: Item) -> bool:
+	_ensure_loaded()
+	return _data.get("items", {}).has(str(item.id))
+
+
+static func known_item_count() -> int:
+	_ensure_loaded()
+	return _data.get("items", {}).size()
+
+
 # ------------------------------------------------------------ composições
 
 ## Registra os níveis ativos das composições do time do jogador numa batalha.
