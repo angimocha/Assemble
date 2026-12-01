@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="LedRGB" load_steps=2 format=3 uid="uid://v2wvgq2r4wr5"]
+
+[ext_resource type="Script" uid="uid://jueh7129les5" path="res://data/items/led_rgb.gd" id="1_led"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_led")
+name = "LED RGB"
+id = &"led_rgb"
+description = "Início: muda a cor do robô e sorteia um buff.
+Vermelho: +50% de dano.
+Verde: cura 5% da vida por segundo.
+Azul: +5 de mana por segundo."
+component = true
+sprite_coordinates = Vector2i(4, 2)
+metadata/_custom_type_script = "uid://jueh7129les5"

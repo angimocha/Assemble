@@ -1,0 +1,42 @@
+# --- Godot 4 ---
+# Cache do editor e arquivos importados (regenerados automaticamente ao abrir o projeto)
+.godot/
+# Pasta de cache do Godot 3 (por precaução)
+.import/
+
+# Template de build Android (gerado pelo editor)
+/android/
+
+# Traduções importadas (geradas a partir de CSV)
+*.translation
+
+# Builds exportados
+/build/
+/builds/
+/export/
+*.exe
+*.pck
+*.apk
+*.aab
+*.x86_64
+*.app
+*.dmg
+
+# Observação: export_presets.cfg é versionado de propósito. No Godot 4
+# senhas/keystores ficam em .godot/export_credentials.cfg (já ignorado).
+
+# --- C# / Mono (caso o projeto passe a usar C#) ---
+.mono/
+mono_crash.*.json
+*.csproj.user
+
+# --- Sistema operacional ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# --- Editores / IDEs ---
+.vscode/
+.idea/
+*.swp

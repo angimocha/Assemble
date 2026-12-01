@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Capacitor" load_steps=3 format=3 uid="uid://mvls68lbkal2"]
+
+[ext_resource type="Script" uid="uid://faws60w8ydhd" path="res://data/items/capacitor.gd" id="1_cap"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_spell.wav" id="2_snd"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_cap")
+sound = ExtResource("2_snd")
+name = "Capacitor"
+id = &"capacitor"
+description = "Início: acumula energia.
+1º ataque básico: descarga elétrica de 8 de dano."
+component = true
+sprite_coordinates = Vector2i(1, 5)
+metadata/_custom_type_script = "uid://faws60w8ydhd"

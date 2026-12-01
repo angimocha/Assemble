@@ -1,0 +1,16 @@
+# Normaliza finais de linha para LF em todos os arquivos de texto (padrão do Godot).
+* text=auto eol=lf
+
+# Arquivos binários: nunca converter finais de linha nem tentar fazer diff de texto.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.res binary
+*.scn binary
