@@ -1,29 +1,53 @@
-[gd_resource type="Resource" script_class="UnitStats" load_steps=6 format=3 uid="uid://cxt8jraate1vr"]
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://cxt8jraate1vr"]
 
-[ext_resource type="Script" uid="uid://bp143y4igd7sa" path="res://data/units/unit_stats.gd" id="1_dy7fj"]
-[ext_resource type="Script" uid="uid://dsyxdgrby4ar7" path="res://data/traits/trait.gd" id="2_4s8jw"]
-[ext_resource type="Resource" uid="uid://bekcuvjro6nqe" path="res://data/traits/fighter.tres" id="3_5nwna"]
-[ext_resource type="Resource" uid="uid://clx1gl1vn35sq" path="res://data/traits/noble.tres" id="4_oqw0g"]
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/transacao_acid.tscn" id="4_ab"]
 
-[ext_resource type="AudioStream" uid="uid://y2xuakbipa65" path="res://assets/sfx/bjorn_2.ogg" id="5_snd"]
+[sub_resource type="AudioStreamRandomizer" id="melee_snd"]
+playback_mode = 1
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
 
 [resource]
-script = ExtResource("1_dy7fj")
+script = ExtResource("1_script")
 name = "PostgreSQL"
-rarity = 2
+rarity = 3
 gold_cost = 4
 tier = 1
-traits = Array[ExtResource("2_4s8jw")]([ExtResource("3_5nwna"), ExtResource("4_oqw0g")])
-pool_count = 5
+pool_count = 6
 skin_coordinates = Vector2i(4, 0)
 team = 0
-max_health = Array[int]([60, 90, 120])
-max_mana = 60
-starting_mana = 0
-attack_damage = Array[int]([3, 6, 9])
+max_health = Array[int]([110, 176, 286])
+max_mana = 70
+starting_mana = 20
+attack_damage = Array[int]([5, 8, 11])
 ability_power = 0
-attack_speed = 0.5
-armor = 0
+attack_speed = 0.55
+armor = 6
 magic_resist = 0
 attack_range = 1
-auto_attack_sound = ExtResource("5_snd")
+ability = ExtResource("4_ab")
+auto_attack_sound = SubResource("melee_snd")
+ability_name = "Transação ACID"
+ability_description = "Causa {valor} de dano ao redor, ganha +{armadura} de armadura por {duracao}s e recupera {cura_pct}% da vida perdida."
+ability_values = Array[int]([15, 25, 40])
+ability_params = Dictionary[String, float]({
+"raio": 1.5,
+"armadura": 5.0,
+"duracao": 5.0,
+"cura_pct": 0.15,
+"passiva_limite_pct": 0.25,
+"passiva_restaura_pct": 0.45
+})
+passive_id = &"rollback"
+passive_name = "ROLLBACK"
+passive_description = "Na primeira vez que cair abaixo de {passiva_limite_pct}% de vida, volta para {passiva_restaura_pct}%. Não pode ser empurrado e sofre metade dos atordoamentos."
+displacement_immune = true

@@ -36,6 +36,12 @@ func apply_bonus_effect(_battle_unit: BattleUnit) -> void:
 	pass
 
 
+## Bônus aplicados direto na cópia de batalha (vida máx., mana inicial...).
+## Chamado uma vez no início da luta. Sobrescrito por EffectItem.
+func apply_battle_stats(_battle_unit: BattleUnit) -> void:
+	pass
+
+
 func remove_modifiers(mod_handler: ModifierHandler) -> void:
 	for type: Modifier.Type in modifiers.keys():
 		var unit_modifier := mod_handler.get_modifier(type)

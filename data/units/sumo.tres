@@ -1,35 +1,44 @@
 [gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://dyqvoxv3vg6hp"]
 
-[ext_resource type="Script" uid="uid://bp143y4igd7sa" path="res://data/units/unit_stats.gd" id="1_6fqjr"]
-[ext_resource type="AudioStream" uid="uid://eyjx57qspqgj" path="res://assets/sfx/bjorn_1.ogg" id="1_poga5"]
-[ext_resource type="PackedScene" uid="uid://tg737lwfmt14" path="res://scenes/_abilities/sumo_swing.tscn" id="1_y5alr"]
-[ext_resource type="Script" uid="uid://dsyxdgrby4ar7" path="res://data/traits/trait.gd" id="2_v4q1r"]
-[ext_resource type="AudioStream" uid="uid://y2xuakbipa65" path="res://assets/sfx/bjorn_2.ogg" id="2_y5alr"]
-[ext_resource type="Resource" uid="uid://bekcuvjro6nqe" path="res://data/traits/fighter.tres" id="3_362j6"]
-[ext_resource type="AudioStream" uid="uid://bdseh6x313gqd" path="res://assets/sfx/bjorn_3.ogg" id="3_v1jki"]
-[ext_resource type="Resource" uid="uid://bkgurfdcihufj" path="res://data/traits/viking.tres" id="4_3x2x7"]
-[ext_resource type="AudioStream" uid="uid://ookfpdkg1k3v" path="res://assets/sfx/bjorn_4.ogg" id="4_6ud85"]
-[ext_resource type="PackedScene" uid="uid://6xbfap3o0lej" path="res://scenes/_effects/attack_smear_effect.tscn" id="5_66cgf"]
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/sumo_swing.tscn" id="4_ab"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bk82h"]
+[sub_resource type="AudioStreamRandomizer" id="melee_snd"]
 playback_mode = 1
 random_pitch = 1.2
 streams_count = 4
-stream_0/stream = ExtResource("1_poga5")
-stream_1/stream = ExtResource("2_y5alr")
-stream_2/stream = ExtResource("3_v1jki")
-stream_3/stream = ExtResource("4_6ud85")
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
 
 [resource]
-script = ExtResource("1_6fqjr")
-name = "Robo Sumo"
-traits = Array[ExtResource("2_v4q1r")]([ExtResource("3_362j6"), ExtResource("4_3x2x7")])
+script = ExtResource("1_script")
+name = "Robô Sumô"
+rarity = 0
+gold_cost = 1
+tier = 1
+pool_count = 12
 skin_coordinates = Vector2i(4, 2)
-max_health = Array[int]([40, 50, 60])
+team = 0
+max_health = Array[int]([46, 74, 120])
 max_mana = 50
 starting_mana = 15
-attack_damage = Array[int]([2, 5, 8])
-attack_speed = 0.75
+attack_damage = Array[int]([3, 4, 7])
+ability_power = 0
+attack_speed = 0.7
+armor = 3
+magic_resist = 0
 attack_range = 1
-ability = ExtResource("1_y5alr")
-auto_attack_sound = SubResource("AudioStreamRandomizer_bk82h")
+ability = ExtResource("4_ab")
+auto_attack_sound = SubResource("melee_snd")
+ability_name = "Empurrão de Borda"
+ability_description = "Gira causando {valor} de dano e empurra o alvo {empurrao} tiles, desalinhando a formação."
+ability_values = Array[int]([6, 9, 14])
+ability_params = Dictionary[String, float]({
+"empurrao": 2.0
+})

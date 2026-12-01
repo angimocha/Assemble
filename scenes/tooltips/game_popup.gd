@@ -13,6 +13,9 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_pressed("select") or event.is_action_pressed("tooltip"):
+		# Cliques dentro do próprio popup (ex.: remover item) não o fecham.
+		if event is InputEventMouse and get_global_rect().has_point(get_global_mouse_position()):
+			return
 		hide_popup()
 
 

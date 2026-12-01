@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/_abilities/roer_fios.gd" id="1_scr"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_spell.wav" id="2_snd"]
+
+[node name="RoerFios" type="Node2D"]
+script = ExtResource("1_scr")
+sound = ExtResource("2_snd")

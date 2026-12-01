@@ -20,7 +20,7 @@ func _discharge(battle_unit: BattleUnit) -> void:
 		return
 	
 	var target := attack_state.target
-	target.hurt_box.hurt.emit(discharge_damage)
+	target.take_damage(discharge_damage, battle_unit, true)
 	
 	if sound:
 		SFXPlayer.play(sound)

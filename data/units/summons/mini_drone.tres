@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Mini-drone"
+rarity = 0
+gold_cost = 1
+tier = 1
+pool_count = 0
+skin_coordinates = Vector2i(2, 4)
+team = 0
+max_health = Array[int]([14, 22, 36])
+max_mana = 0
+starting_mana = 0
+attack_damage = Array[int]([2, 3, 4])
+ability_power = 0
+attack_speed = 1.0
+armor = 0
+magic_resist = 0
+attack_range = 3
+ranged_attack = ExtResource("2_proj")
+auto_attack_sound = ExtResource("3_snd")
+passive_name = "Impresso"
+passive_description = "Invocado pela Impressora 3D."
+is_summon = true

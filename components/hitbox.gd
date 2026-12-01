@@ -6,6 +6,8 @@ extends Area2D
 signal hit
 
 @export var damage: int
+## Quem causou o dano (BattleUnit). Usado para roubo de vida, crédito de abate etc.
+var source: Node
 
 
 func _ready() -> void:

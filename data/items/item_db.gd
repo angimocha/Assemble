@@ -2,6 +2,10 @@ class_name ItemDB
 extends Resource
 
 @export var recipes: Array[ItemRecipe]
+## Componentes básicos (recompensas, loja, inventário inicial).
+@export var components: Array[Item]
+## Itens combinados (recompensas raras e loja).
+@export var combined: Array[Item]
 
 
 func get_recipe_for_new_item(equipped_items: Array[Item], new_item: Item) -> ItemRecipe:

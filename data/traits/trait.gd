@@ -10,6 +10,10 @@ const HIGHLIGHT_COLOR_CODE := Color("fafa82")
 @export_range(1, 5) var levels: int
 @export var unit_requirements: Array[int]
 @export var trait_bonuses: Array[TraitBonus]
+## true = composição de função (Tanque, Suporte...); false = família do GDD.
+@export var is_role := false
+## Texto de cada nível (mostrado no detalhe da composição).
+@export_multiline var level_descriptions: Array[String]
 
 
 static func get_unique_traits_for_units(units: Array[Unit]) -> Array[Trait]:
@@ -21,6 +25,23 @@ static func get_unique_traits_for_units(units: Array[Unit]) -> Array[Trait]:
 				traits.append(trait_data)
 	
 	return traits
+
+
+## Conta unidades únicas (por nome) de cada trait numa lista de UnitStats.
+static func count_unique_units(stats_list: Array) -> Dictionary[Trait, int]:
+	var names_by_trait := {}
+	for s: UnitStats in stats_list:
+		if s.is_summon:
+			continue
+		for t: Trait in s.traits:
+			if not names_by_trait.has(t):
+				names_by_trait[t] = []
+			if not names_by_trait[t].has(s.name):
+				names_by_trait[t].append(s.name)
+	var result: Dictionary[Trait, int] = {}
+	for t: Trait in names_by_trait:
+		result[t] = names_by_trait[t].size()
+	return result
 
 
 static func get_trait_names(traits: Array[Trait]) -> PackedStringArray:

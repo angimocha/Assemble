@@ -7,6 +7,8 @@ signal target_died
 var actor_unit: BattleUnit
 var as_modifier: Modifier
 var target: BattleUnit
+## false depois que o estado sai (golpes atrasados não disparam sinais do estado).
+var active := true
 
 
 func _init(new_actor: Node, current_target: BattleUnit) -> void:
@@ -17,7 +19,6 @@ func _init(new_actor: Node, current_target: BattleUnit) -> void:
 func enter() -> void:
 	actor_unit = actor as BattleUnit
 	as_modifier = actor_unit.modifier_handler.get_modifier(Modifier.Type.UNIT_ATKSPEED)
-	
 	as_modifier.changed.connect(_setup_attack_timer)
 	actor_unit.detect_range.area_exited.connect(_on_detect_range_exited)
 	actor_unit.attack_timer.timeout.connect(_attack)
@@ -26,26 +27,38 @@ func enter() -> void:
 
 
 func exit() -> void:
+	active = false
+	if as_modifier.changed.is_connected(_setup_attack_timer):
+		as_modifier.changed.disconnect(_setup_attack_timer)
 	actor_unit.detect_range.area_exited.disconnect(_on_detect_range_exited)
 	actor_unit.attack_timer.stop()
 	actor_unit.attack_timer.timeout.disconnect(_attack)
 
 
 func _setup_attack_timer() -> void:
-	var base_atk_speed := actor_unit.stats.get_time_between_attacks()
-	var final_atk_speed := actor_unit.modifier_handler.get_modified_value(base_atk_speed, Modifier.Type.UNIT_ATKSPEED)
-	actor_unit.attack_timer.wait_time = final_atk_speed
-	actor_unit.attack_timer.start()
+	# Mudar wait_time com o timer rodando vale a partir do próximo ciclo,
+	# então buffs/debuffs de vel. de ataque não "zeram" o ataque atual.
+	actor_unit.attack_timer.wait_time = actor_unit.get_time_between_attacks()
+	if actor_unit.attack_timer.is_stopped():
+		actor_unit.attack_timer.start()
 
 
 func _attack() -> void:
+	if not active:
+		return
+	if not Fx.is_alive(target):
+		target_died.emit.call_deferred()
+		return
+
 	actor_unit.flip_sprite.flip_sprite_towards(target.global_position)
 	actor_unit.animation_player.play("attack")
 	SFXPlayer.play(actor_unit.stats.auto_attack_sound)
-	
+	var damage := actor_unit.roll_attack_damage()
+
 	if actor_unit.stats.is_melee():
 		var hitbox := actor_unit.melee_attack.attack(target.global_position) as HitBox
-		hitbox.damage = _get_attack_damage()
+		hitbox.damage = damage
+		hitbox.source = actor_unit
 		hitbox.collision_layer = actor_unit.stats.get_team_collision_layer()
 		hitbox.collision_mask = actor_unit.stats.get_team_collision_mask()
 		actor_unit.animation_player.animation_finished.connect(_on_attack_hit.unbind(1), CONNECT_ONE_SHOT)
@@ -54,21 +67,18 @@ func _attack() -> void:
 		projectile.target = target.global_position
 		projectile.hitbox.collision_layer = actor_unit.stats.get_team_collision_layer()
 		projectile.hitbox.collision_mask = actor_unit.stats.get_team_collision_mask()
-		projectile.hitbox.damage = _get_attack_damage()
+		projectile.hitbox.damage = damage
+		projectile.hitbox.source = actor_unit
 		projectile.hitbox.hit.connect(_on_attack_hit)
 
 
-func _get_attack_damage() -> int:
-	var base_damage := actor_unit.stats.get_attack_damage()
-	return roundi(actor_unit.modifier_handler.get_modified_value(base_damage, Modifier.Type.UNIT_AD))
-
-
 func _on_attack_hit() -> void:
-	if not target:
+	if not Fx.is_alive(actor_unit):
 		return
-	
-	actor_unit.stats.mana += UnitStats.MANA_PER_ATTACK
-	if target.stats.health <= 0:
+	actor_unit.gain_mana(UnitStats.MANA_PER_ATTACK)
+	if Fx.is_alive(target):
+		actor_unit.attack_landed.emit(target)
+	if active and not Fx.is_alive(target):
 		target_died.emit()
 
 

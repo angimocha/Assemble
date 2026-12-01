@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/solda_quente.tscn" id="4_ab"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Drone Soldador"
+rarity = 1
+gold_cost = 2
+tier = 1
+pool_count = 10
+skin_coordinates = Vector2i(2, 3)
+team = 0
+max_health = Array[int]([32, 51, 83])
+max_mana = 50
+starting_mana = 10
+attack_damage = Array[int]([2, 3, 4])
+ability_power = 0
+attack_speed = 0.7
+armor = 0
+magic_resist = 0
+attack_range = 3
+ranged_attack = ExtResource("2_proj")
+ability = ExtResource("4_ab")
+auto_attack_sound = ExtResource("3_snd")
+ability_name = "Solda a Quente"
+ability_description = "Cura {valor} do aliado mais ferido e {segundo_pct}% disso do segundo mais ferido."
+ability_values = Array[int]([18, 28, 45])
+ability_params = Dictionary[String, float]({
+"segundo_pct": 0.5
+})
+passive_name = "Mão Trêmula"
+passive_description = "Solda Fria: a solda pode falhar ou sair em dobro."
+loose_connection = true

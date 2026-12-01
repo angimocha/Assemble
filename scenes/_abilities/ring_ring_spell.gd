@@ -32,3 +32,6 @@ func _spawn_projectile(enemies: Array[Node]) -> void:
 	var projectile := fireball_attack.attack(enemy.global_position) as Projectile
 	projectile.target = enemy.global_position
 	projectile.hitbox.damage = damage
+	projectile.hitbox.source = caster
+	projectile.hitbox.collision_layer = caster.stats.get_team_collision_layer()
+	projectile.hitbox.collision_mask = caster.stats.get_team_collision_mask()

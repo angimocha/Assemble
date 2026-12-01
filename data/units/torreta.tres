@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/rajada.tscn" id="4_ab"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Torreta Sentinela"
+rarity = 2
+gold_cost = 3
+tier = 1
+pool_count = 8
+skin_coordinates = Vector2i(1, 3)
+team = 0
+max_health = Array[int]([38, 61, 99])
+max_mana = 60
+starting_mana = 0
+attack_damage = Array[int]([3, 4, 7])
+ability_power = 0
+attack_speed = 1.3
+armor = 1
+magic_resist = 0
+attack_range = 7
+ranged_attack = ExtResource("2_proj")
+ability = ExtResource("4_ab")
+auto_attack_sound = ExtResource("3_snd")
+ability_name = "Rajada"
+ability_description = "Dispara {valor} tiros rápidos ({dano_pct}% do dano) no inimigo mais próximo."
+ability_values = Array[int]([5, 7, 10])
+ability_params = Dictionary[String, float]({
+"dano_pct": 0.8,
+"intervalo": 0.1
+})
+passive_name = "Sentinela"
+passive_description = "Não se move e tem alcance longo. Superaquece."
+immobile = true
+overheat = true

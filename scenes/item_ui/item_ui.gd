@@ -1,6 +1,9 @@
 class_name ItemUI
 extends TextureRect
 
+## Clique esquerdo no espaço do item (usado para remover itens no tooltip).
+signal clicked
+
 @export var tooltip_offset: Vector2i
 @export var item: Item:
 	set(value):
@@ -24,6 +27,14 @@ func _ready() -> void:
 	item = self.item
 	mouse_entered.connect(_show_tooltip)
 	mouse_exited.connect(TooltipHandler.popup_2.hide_popup)
+	gui_input.connect(_on_gui_input)
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	if item and event.is_action_pressed("select"):
+		TooltipHandler.popup_2.hide_popup()
+		clicked.emit()
+		accept_event()
 
 
 func _get_item_tooltip() -> DetailedTooltip:

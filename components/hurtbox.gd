@@ -2,7 +2,7 @@
 class_name HurtBox
 extends Area2D
 
-signal hurt(damage: int)
+signal hurt(damage: int, source: Node)
 
 
 func _ready() -> void:
@@ -13,4 +13,5 @@ func _on_area_entered(hitbox: Area2D) -> void:
 	if not hitbox is HitBox:
 		return
 	
-	hurt.emit((hitbox as HitBox).damage)
+	var source: Node = (hitbox as HitBox).source if is_instance_valid((hitbox as HitBox).source) else null
+	hurt.emit((hitbox as HitBox).damage, source)

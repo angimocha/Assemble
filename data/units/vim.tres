@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/wq_salto.tscn" id="4_ab"]
+
+[sub_resource type="AudioStreamRandomizer" id="melee_snd"]
+playback_mode = 1
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+
+[resource]
+script = ExtResource("1_script")
+name = "Vim"
+rarity = 2
+gold_cost = 3
+tier = 1
+pool_count = 8
+skin_coordinates = Vector2i(3, 0)
+team = 0
+max_health = Array[int]([42, 67, 109])
+max_mana = 50
+starting_mana = 0
+attack_damage = Array[int]([7, 10, 16])
+ability_power = 0
+attack_speed = 1.0
+armor = 1
+magic_resist = 0
+attack_range = 1
+ability = ExtResource("4_ab")
+auto_attack_sound = SubResource("melee_snd")
+ability_name = ":wq!"
+ability_description = "Salta até o inimigo com menos vida e causa {valor} de dano, curando {cura_pct}% do dano."
+ability_values = Array[int]([20, 32, 50])
+ability_params = Dictionary[String, float]({
+"cura_pct": 0.5
+})
+passive_name = "Morcego"
+passive_description = "Rouba 20% do dano causado como vida."
+lifesteal = 0.2
+move_speed = 1.2

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/copyleft.tscn" id="4_ab"]
+
+[resource]
+script = ExtResource("1_script")
+name = "GNU"
+rarity = 2
+gold_cost = 3
+tier = 1
+pool_count = 8
+skin_coordinates = Vector2i(2, 0)
+team = 0
+max_health = Array[int]([50, 80, 130])
+max_mana = 60
+starting_mana = 20
+attack_damage = Array[int]([4, 6, 9])
+ability_power = 0
+attack_speed = 0.7
+armor = 2
+magic_resist = 0
+attack_range = 2
+ranged_attack = ExtResource("2_proj")
+ability = ExtResource("4_ab")
+auto_attack_sound = ExtResource("3_snd")
+ability_name = "Copyleft"
+ability_description = "Cura {valor} dos aliados a até {raio} tiles e dá +{vel_ataque_pct}% de vel. de ataque por {duracao}s."
+ability_values = Array[int]([15, 25, 40])
+ability_params = Dictionary[String, float]({
+"raio": 2.0,
+"vel_ataque_pct": 0.3,
+"duracao": 4.0
+})

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/_abilities/solda_quente.gd" id="1_scr"]
+[ext_resource type="AudioStream" path="res://assets/sfx/xp_buy.ogg" id="2_snd"]
+
+[node name="SoldaQuente" type="Node2D"]
+script = ExtResource("1_scr")
+sound = ExtResource("2_snd")

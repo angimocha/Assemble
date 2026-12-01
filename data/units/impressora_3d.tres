@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/impressao_3d.tscn" id="4_ab"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Impressora 3D"
+rarity = 3
+gold_cost = 4
+tier = 1
+pool_count = 6
+skin_coordinates = Vector2i(1, 2)
+team = 0
+max_health = Array[int]([48, 77, 125])
+max_mana = 60
+starting_mana = 20
+attack_damage = Array[int]([3, 4, 7])
+ability_power = 0
+attack_speed = 0.6
+armor = 1
+magic_resist = 0
+attack_range = 3
+ranged_attack = ExtResource("2_proj")
+ability = ExtResource("4_ab")
+auto_attack_sound = ExtResource("3_snd")
+ability_name = "Impressão 3D"
+ability_description = "Dá {valor} de escudo aos {alvos} aliados mais feridos por {duracao}s e imprime um Mini-drone (tier da Impressora)."
+ability_values = Array[int]([20, 35, 60])
+ability_params = Dictionary[String, float]({
+"alvos": 2.0,
+"duracao": 5.0
+})
+passive_name = "Bico Entupido"
+passive_description = "Solda Fria: a impressão pode falhar ou sair em dobro."
+loose_connection = true

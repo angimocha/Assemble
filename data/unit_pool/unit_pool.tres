@@ -1,12 +1,26 @@
-[gd_resource type="Resource" script_class="UnitPool" load_steps=7 format=3 uid="uid://cyvvk24s43f0u"]
+[gd_resource type="Resource" script_class="UnitPool" format=3 uid="uid://cyvvk24s43f0u"]
 
-[ext_resource type="Script" uid="uid://bp143y4igd7sa" path="res://data/units/unit_stats.gd" id="1_qqv41"]
-[ext_resource type="Resource" uid="uid://cxt8jraate1vr" path="res://data/units/postgresql.tres" id="2_6wnsi"]
-[ext_resource type="Script" uid="uid://fr6pdtvxmh24" path="res://data/unit_pool/unit_pool.gd" id="2_k6ff0"]
-[ext_resource type="Resource" uid="uid://dyqvoxv3vg6hp" path="res://data/units/sumo.tres" id="3_xmsgs"]
-[ext_resource type="Resource" uid="uid://47wo0eppmuth" path="res://data/units/drone.tres" id="4_6quqs"]
-[ext_resource type="Resource" uid="uid://0tyl6j6johr7" path="res://data/units/python.tres" id="5_hqa5m"]
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_stats"]
+[ext_resource type="Script" path="res://data/unit_pool/unit_pool.gd" id="2_pool"]
+[ext_resource type="Resource" path="res://data/units/python.tres" id="u0"]
+[ext_resource type="Resource" path="res://data/units/drone.tres" id="u1"]
+[ext_resource type="Resource" path="res://data/units/seguidor_linha.tres" id="u2"]
+[ext_resource type="Resource" path="res://data/units/sumo.tres" id="u3"]
+[ext_resource type="Resource" path="res://data/units/esteira.tres" id="u4"]
+[ext_resource type="Resource" path="res://data/units/perl.tres" id="u5"]
+[ext_resource type="Resource" path="res://data/units/fedora.tres" id="u6"]
+[ext_resource type="Resource" path="res://data/units/roomba.tres" id="u7"]
+[ext_resource type="Resource" path="res://data/units/k9.tres" id="u8"]
+[ext_resource type="Resource" path="res://data/units/drone_soldador.tres" id="u9"]
+[ext_resource type="Resource" path="res://data/units/gnu.tres" id="u10"]
+[ext_resource type="Resource" path="res://data/units/vim.tres" id="u11"]
+[ext_resource type="Resource" path="res://data/units/braco_mecanico.tres" id="u12"]
+[ext_resource type="Resource" path="res://data/units/serra_circular.tres" id="u13"]
+[ext_resource type="Resource" path="res://data/units/torreta.tres" id="u14"]
+[ext_resource type="Resource" path="res://data/units/postgresql.tres" id="u15"]
+[ext_resource type="Resource" path="res://data/units/impressora_3d.tres" id="u16"]
+[ext_resource type="Resource" path="res://data/units/martelo_pneumatico.tres" id="u17"]
 
 [resource]
-script = ExtResource("2_k6ff0")
-available_units = Array[ExtResource("1_qqv41")]([ExtResource("2_6wnsi"), ExtResource("3_xmsgs"), ExtResource("4_6quqs"), ExtResource("5_hqa5m")])
+script = ExtResource("2_pool")
+available_units = Array[ExtResource("1_stats")]([ExtResource("u0"), ExtResource("u1"), ExtResource("u2"), ExtResource("u3"), ExtResource("u4"), ExtResource("u5"), ExtResource("u6"), ExtResource("u7"), ExtResource("u8"), ExtResource("u9"), ExtResource("u10"), ExtResource("u11"), ExtResource("u12"), ExtResource("u13"), ExtResource("u14"), ExtResource("u15"), ExtResource("u16"), ExtResource("u17")])

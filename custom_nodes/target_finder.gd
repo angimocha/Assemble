@@ -18,26 +18,39 @@ func _ready() -> void:
 	)
 
 
+## Escolhe o alvo de acordo com a prioridade da unidade
+## (mais próximo, mais distante = retaguarda, ou menor vida).
 func find_target() -> void:
-	var opposing_group: String = UnitStats.TARGET[actor.stats.team]
-	var all_targets := actor.get_tree().get_nodes_in_group(opposing_group)
-	var distances := all_targets.map(
-		func(target_candidate: BattleUnit) -> float:
-			return actor.global_position.distance_squared_to(target_candidate.global_position)
-	)
-	var idx := distances.find(distances.min())
-	
-	target = all_targets[idx]
+	var enemies := Fx.get_enemies(actor)
+	if enemies.is_empty():
+		target = null
+		return
+
+	match actor.stats.target_priority:
+		UnitStats.TargetPriority.FARTHEST:
+			target = Fx.farthest(actor.global_position, enemies)
+		UnitStats.TargetPriority.LOWEST_HEALTH:
+			target = Fx.lowest_health(enemies)
+		_:
+			target = Fx.closest(actor.global_position, enemies)
 
 
 func has_target_in_range() -> bool:
-	return targets_in_range.size() > 0
+	_prune()
+	return not targets_in_range.is_empty()
+
+
+## Remove referências a unidades já destruídas.
+func _prune() -> void:
+	for i in range(targets_in_range.size() - 1, -1, -1):
+		if not Fx.is_alive(targets_in_range[i]):
+			targets_in_range.remove_at(i)
 
 
 func _on_area_entered(area: Area2D) -> void:
 	if not area is BattleUnit:
 		return
-	
+
 	targets_in_range.append(area)
 	targets_in_range_changed.emit()
 
@@ -45,6 +58,6 @@ func _on_area_entered(area: Area2D) -> void:
 func _on_area_exited(area: Area2D) -> void:
 	if not area is BattleUnit:
 		return
-	
+
 	targets_in_range.erase(area)
 	targets_in_range_changed.emit()

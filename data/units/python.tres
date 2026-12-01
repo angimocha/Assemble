@@ -1,31 +1,38 @@
-[gd_resource type="Resource" script_class="UnitStats" load_steps=7 format=3 uid="uid://0tyl6j6johr7"]
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://0tyl6j6johr7"]
 
-[ext_resource type="Script" uid="uid://bp143y4igd7sa" path="res://data/units/unit_stats.gd" id="1_emb4c"]
-[ext_resource type="Script" uid="uid://dsyxdgrby4ar7" path="res://data/traits/trait.gd" id="2_m1u3i"]
-[ext_resource type="Resource" uid="uid://jdan3bxve344" path="res://data/traits/elf.tres" id="3_yc2ux"]
-[ext_resource type="Resource" uid="uid://bo07jrfhvssep" path="res://data/traits/wizard.tres" id="4_yjlm7"]
-
-[ext_resource type="PackedScene" uid="uid://f5qpqsne2aqm" path="res://scenes/_projectiles/drone_laser.tscn" id="5_prj"]
-[ext_resource type="AudioStream" uid="uid://c3vttm2ahoywu" path="res://assets/sfx/robin_1.wav" id="6_snd"]
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/_projectiles/drone_laser.tscn" id="2_proj"]
+[ext_resource type="AudioStream" path="res://assets/sfx/robin_1.wav" id="3_snd"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/script_rapido.tscn" id="4_ab"]
 
 [resource]
-script = ExtResource("1_emb4c")
+script = ExtResource("1_script")
 name = "Python"
-rarity = 1
-gold_cost = 2
+rarity = 0
+gold_cost = 1
 tier = 1
-traits = Array[ExtResource("2_m1u3i")]([ExtResource("3_yc2ux"), ExtResource("4_yjlm7")])
-pool_count = 5
+pool_count = 12
 skin_coordinates = Vector2i(0, 0)
 team = 0
-max_health = Array[int]([20, 30, 45])
+max_health = Array[int]([24, 38, 62])
 max_mana = 40
 starting_mana = 0
-attack_damage = Array[int]([3, 5, 8])
+attack_damage = Array[int]([4, 6, 9])
 ability_power = 0
 attack_speed = 0.8
 armor = 0
 magic_resist = 0
 attack_range = 3
-ranged_attack = ExtResource("5_prj")
-auto_attack_sound = ExtResource("6_snd")
+ranged_attack = ExtResource("2_proj")
+ability = ExtResource("4_ab")
+auto_attack_sound = ExtResource("3_snd")
+ability_name = "Script Rápido"
+ability_description = "Ganha +{valor}% de vel. de ataque por {duracao}s."
+ability_values = Array[int]([50, 70, 100])
+ability_params = Dictionary[String, float]({
+"duracao": 4.0,
+"passiva_pct": 0.1
+})
+passive_id = &"zen_python"
+passive_name = "Zen do Python"
+passive_description = "+{passiva_pct}% de vel. de ataque para cada aliado adjacente de custo 1 (unidades \"simples\")."

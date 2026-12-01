@@ -58,6 +58,18 @@ func get_all_units() -> Array[Unit]:
 	return unit_array
 
 
+## Retorna o tile ocupado pela unidade, ou (-1, -1).
+func get_tile_of(unit: Node) -> Vector2i:
+	for tile: Vector2i in units:
+		if units[tile] == unit:
+			return tile
+	return Vector2i(-1, -1)
+
+
+func is_tile_in_bounds(tile: Vector2i) -> bool:
+	return units.has(tile)
+
+
 func get_all_occupied_tiles() -> Array[Vector2i]:
 	var tile_array: Array[Vector2i] = []
 	

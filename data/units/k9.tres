@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/roer_fios.tscn" id="4_ab"]
+
+[sub_resource type="AudioStreamRandomizer" id="melee_snd"]
+playback_mode = 1
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+
+[resource]
+script = ExtResource("1_script")
+name = "Robô K9"
+rarity = 1
+gold_cost = 2
+tier = 1
+pool_count = 10
+skin_coordinates = Vector2i(0, 3)
+team = 0
+max_health = Array[int]([36, 58, 94])
+max_mana = 40
+starting_mana = 0
+attack_damage = Array[int]([5, 8, 11])
+ability_power = 0
+attack_speed = 1.0
+armor = 1
+magic_resist = 0
+attack_range = 1
+ability = ExtResource("4_ab")
+auto_attack_sound = SubResource("melee_snd")
+ability_name = "Roer os Fios"
+ability_description = "Morde o alvo (-{reducao} de armadura) e provoca um Curto-Circuito: {valor} de dano a até {raio} tiles e os inimigos travam."
+ability_values = Array[int]([9, 14, 22])
+ability_params = Dictionary[String, float]({
+"reducao": 2.0,
+"raio": 1.5
+})
+passive_id = &"roer_fios"
+passive_name = "Dentes Afiados"
+passive_description = "Caça a retaguarda. Ataques reduzem 1 de armadura do alvo (acumula até 5)."
+move_speed = 1.2
+target_priority = 1

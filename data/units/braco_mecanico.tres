@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3]
+
+[ext_resource type="Script" path="res://data/units/unit_stats.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bjorn_4.ogg" id="s4"]
+[ext_resource type="PackedScene" path="res://scenes/_abilities/pick_and_place.tscn" id="4_ab"]
+
+[sub_resource type="AudioStreamRandomizer" id="melee_snd"]
+playback_mode = 1
+random_pitch = 1.2
+streams_count = 4
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+
+[resource]
+script = ExtResource("1_script")
+name = "Braço Mecânico"
+rarity = 2
+gold_cost = 3
+tier = 1
+pool_count = 8
+skin_coordinates = Vector2i(4, 1)
+team = 0
+max_health = Array[int]([58, 93, 151])
+max_mana = 60
+starting_mana = 10
+attack_damage = Array[int]([6, 9, 14])
+ability_power = 0
+attack_speed = 0.7
+armor = 3
+magic_resist = 0
+attack_range = 1
+ability = ExtResource("4_ab")
+auto_attack_sound = SubResource("melee_snd")
+ability_name = "Pick-and-Place"
+ability_description = "Puxa o inimigo com menos vida para perto, causa {valor} de dano e o atordoa por {atordoamento}s."
+ability_values = Array[int]([14, 22, 34])
+ability_params = Dictionary[String, float]({
+"atordoamento": 1.5
+})

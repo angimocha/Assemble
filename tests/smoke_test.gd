@@ -1,0 +1,83 @@
+extends Node
+## Teste de fumaça (headless): carrega a Arena, monta times aleatórios com
+## todos os personagens, roda várias batalhas aceleradas e imprime o resultado.
+## Uso:
+##   Godot --headless --path . res://tests/smoke_test.tscn
+## Erros de script aparecem no log; o teste termina com "SMOKE TEST FIM".
+
+const ARENA := preload("res://scenes/arena/arena.tscn")
+const UNIT_SCENE := preload("res://scenes/unit/unit.tscn")
+const POOL := preload("res://data/unit_pool/unit_pool.tres")
+const ITEM_DB := preload("res://data/items/item_db.tres")
+const BATTLES := 8
+
+var arena: Arena
+var results: Array[String] = []
+
+
+func _ready() -> void:
+	Engine.time_scale = 6.0
+	Arena.run_enabled = false
+	arena = ARENA.instantiate()
+	add_child(arena)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for i in BATTLES:
+		await _run_battle(i)
+	print("SMOKE TEST RESULTADOS: ", " | ".join(results))
+	print("SMOKE TEST FIM")
+	get_tree().quit()
+
+
+func _run_battle(index: int) -> void:
+	var grid := arena.game_area.unit_grid
+	# limpa o tabuleiro
+	for unit: Unit in grid.get_all_units():
+		grid.remove_unit(grid.get_tile_of(unit))
+		unit.queue_free()
+	await get_tree().process_frame
+
+	var units := POOL.available_units.duplicate()
+	units.shuffle()
+	var team_size := 3 + index % 4
+	for i in team_size:
+		var stats: UnitStats = units[i]
+		var unit := UNIT_SCENE.instantiate() as Unit
+		grid.add_child(unit)
+		var tile := Vector2i(i % 4, 1 + (i * 2) % 6)
+		while grid.is_tile_occupied(tile):
+			tile = grid.get_first_empty_tile()
+		grid.add_unit(tile, unit)
+		unit.global_position = arena.game_area.get_global_from_tile(tile) - Arena.HALF_CELL_SIZE
+		unit.stats = stats
+		unit.stats.tier = 1 + (index + i) % 3
+		# itens aleatórios
+		var components := ITEM_DB.components
+		if not components.is_empty():
+			for k in (index + i) % 3:
+				unit.item_handler.add_item((components.pick_random() as Item).duplicate())
+
+	var enemies: Array = []
+	var enemy_units := POOL.available_units.duplicate()
+	enemy_units.shuffle()
+	for i in 3 + index % 3:
+		enemies.append({"stats": enemy_units[i], "tier": 1 + i % 2, "tile": Vector2i(5 + i % 4, i * 2 % 7)})
+	arena.battle_handler.setup_encounter(enemies)
+	await get_tree().process_frame
+
+	var state := {"done": false, "text": ""}
+	var on_finish := func(victory: bool, tiers_left: int, timed_out: bool):
+		state.done = true
+		state.text = "%s:%s%s" % [index, "V" if victory else "D", " (timeout)" if timed_out else ""]
+	arena.battle_handler.battle_finished.connect(on_finish, CONNECT_ONE_SHOT)
+	arena.battle_handler.game_state.current_phase = GameState.Phase.BATTLE
+	var elapsed := 0.0
+	while not state.done and elapsed < 150.0:
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	if not state.done:
+		state.text = "%s:TRAVOU" % index
+		arena.battle_handler.game_state.current_phase = GameState.Phase.PREPARATION
+	results.append(state.text)
+	for _f in 3:
+		await get_tree().process_frame

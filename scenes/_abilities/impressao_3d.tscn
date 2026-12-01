@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/_abilities/impressao_3d.gd" id="1_scr"]
+[ext_resource type="AudioStream" path="res://assets/sfx/buy.ogg" id="2_snd"]
+[ext_resource type="Resource" path="res://data/units/summons/mini_drone.tres" id="3_sum"]
+
+[node name="Impressao3D" type="Node2D"]
+script = ExtResource("1_scr")
+sound = ExtResource("2_snd")
+summon_stats = ExtResource("3_sum")
