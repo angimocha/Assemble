@@ -111,6 +111,26 @@ static func record_run_end(victory: bool, floor_reached: int) -> void:
 	save()
 
 
+## Quantas runs ficam guardadas no histórico.
+const MAX_HISTORY := 20
+
+
+## Guarda o resumo de uma run (as mais recentes primeiro).
+static func add_run_record(record: Dictionary) -> void:
+	_ensure_loaded()
+	var history: Array = _data.get("history", [])
+	history.push_front(record)
+	if history.size() > MAX_HISTORY:
+		history.resize(MAX_HISTORY)
+	_data["history"] = history
+	save()
+
+
+static func get_history() -> Array:
+	_ensure_loaded()
+	return _data.get("history", [])
+
+
 static func get_stat(key: String) -> int:
 	_ensure_loaded()
 	return int(_data.get(key, 0))

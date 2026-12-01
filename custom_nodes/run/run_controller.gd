@@ -23,6 +23,17 @@ var loss_streak := 0
 var _used_events: Array[RunEvent] = []
 var _shop_offers: Array[Dictionary] = []
 
+## Estatísticas da run atual (vão para o histórico de runs no menu).
+## Dano causado por personagem do jogador nesta run (nome -> dano).
+static var damage_log: Dictionary = {}
+var battles_won := 0
+var battles_lost := 0
+var elites_won := 0
+var nodes_visited := {}
+var gold_earned := 0
+var best_streak := 0
+var _start_msec := 0
+var _last_defeat := ""
 var hud: RunHUD
 var map_ui: RunMapUI
 var dialog: ChoiceDialog
@@ -68,6 +79,15 @@ func start_run() -> void:
 	hp = max_hp
 	win_streak = 0
 	loss_streak = 0
+	damage_log = {}
+	battles_won = 0
+	battles_lost = 0
+	elites_won = 0
+	nodes_visited = {}
+	gold_earned = 0
+	best_streak = 0
+	_start_msec = Time.get_ticks_msec()
+	_last_defeat = ""
 	nodes = MapGenerator.generate(cfg, rng)
 	Progress.record_run_start()
 	current = null
@@ -107,6 +127,8 @@ func _on_map_requested() -> void:
 
 func _on_node_chosen(id: int) -> void:
 	current = nodes[id]
+	var type_name := current.get_type_name()
+	nodes_visited[type_name] = int(nodes_visited.get(type_name, 0)) + 1
 	_update_hud()
 	match current.type:
 		RunNode.Type.BATTLE, RunNode.Type.ELITE, RunNode.Type.BOSS:
@@ -148,9 +170,15 @@ func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) 
 	if victory:
 		win_streak += 1
 		loss_streak = 0
+		battles_won += 1
+		best_streak = maxi(best_streak, win_streak)
+		if current.type == RunNode.Type.ELITE:
+			elites_won += 1
 	else:
 		loss_streak += 1
 		win_streak = 0
+		battles_lost += 1
+		_last_defeat = "%s no andar %s" % [current.get_type_name(), current.floor_index + 1]
 		var damage := cfg.boss_loss_damage if is_boss else cfg.loss_base_damage + floori(current.floor_index * cfg.loss_damage_per_floor)
 		damage += enemy_tiers_left * cfg.loss_damage_per_enemy_tier
 		if not is_boss:
@@ -176,6 +204,7 @@ func _on_battle_finished(victory: bool, enemy_tiers_left: int, timed_out: bool) 
 		lines.append("Elite derrotada: [color=#ffd700]+%s de ouro[/color] e escolha de componente" % cfg.elite_bonus_gold)
 
 	player_stats.gold += income
+	gold_earned += income
 	if not player_stats.is_max_level():
 		player_stats.xp += cfg.xp_per_combat
 		lines.append("+%s de XP" % cfg.xp_per_combat)
@@ -382,14 +411,70 @@ func _show_rest() -> void:
 func _game_over() -> void:
 	var floor_reached := current.floor_index + 1 if current else 0
 	Progress.record_run_end(false, floor_reached)
+	Progress.add_run_record(_build_run_record(false, floor_reached))
 	dialog.open("Fim da run", "Sua vida acabou no andar %s de %s.\nO codigo nao compilou desta vez... ajuste as composicoes e tente outra vez!" % [
 		floor_reached, Balance.cfg.run_floors], _end_options())
 
 
 func _run_victory() -> void:
 	Progress.record_run_end(true, Balance.cfg.run_floors)
+	Progress.add_run_record(_build_run_record(true, Balance.cfg.run_floors))
 	dialog.open("Ato 1 concluido!", "O [color=#ff6b6b]Ransomware[/color] foi descriptografado!\nVida restante: %s/%s - Ouro: %s - Nivel %s" % [
 		hp, max_hp, player_stats.gold, player_stats.level], _end_options())
+
+
+## Resumo da run para o histórico (menu > Extras > Runs anteriores).
+func _build_run_record(victory: bool, floor_reached: int) -> Dictionary:
+	# Time final (tabuleiro), do mais forte para o mais fraco.
+	var team: Array = []
+	for unit: Unit in arena.game_area.unit_grid.get_all_units():
+		team.append({"name": unit.stats.name, "tier": unit.stats.tier, "cost": unit.stats.gold_cost})
+	team.sort_custom(func(a, b): return a.tier * 10 + a.cost > b.tier * 10 + b.cost)
+	# Composições ativas no fim.
+	var traits: Array = []
+	var counts := Trait.count_unique_units(arena.game_area.unit_grid.get_all_units().map(func(u: Unit): return u.stats))
+	for t: Trait in counts:
+		if t.is_active(counts[t]):
+			traits.append("%s %s" % [t.name, counts[t]])
+	# MVP: quem causou mais dano na run.
+	var mvp := ""
+	var mvp_damage := 0
+	for unit_name: String in damage_log:
+		if int(damage_log[unit_name]) > mvp_damage:
+			mvp_damage = int(damage_log[unit_name])
+			mvp = unit_name
+	var total_damage := 0
+	for value in damage_log.values():
+		total_damage += int(value)
+	return {
+		"number": Progress.get_stat("runs"),
+		"date": Time.get_datetime_string_from_system(false, true).substr(0, 16),
+		"victory": victory,
+		"floor": floor_reached,
+		"floors": Balance.cfg.run_floors,
+		"hp": maxi(hp, 0),
+		"max_hp": max_hp,
+		"level": player_stats.level,
+		"gold": player_stats.gold,
+		"gold_earned": gold_earned,
+		"minutes": roundi((Time.get_ticks_msec() - _start_msec) / 60000.0),
+		"wins": battles_won,
+		"losses": battles_lost,
+		"elites": elites_won,
+		"best_streak": best_streak,
+		"defeated_by": "" if victory else _last_defeat,
+		"mvp": mvp,
+		"mvp_damage": mvp_damage,
+		"total_damage": total_damage,
+		"team": team,
+		"traits": traits,
+		"nodes": nodes_visited,
+	}
+
+
+## Chamado pelo BattleUnit: soma o dano causado pelos personagens do jogador.
+static func record_damage(unit_name: String, amount: int) -> void:
+	damage_log[unit_name] = int(damage_log.get(unit_name, 0)) + amount
 
 
 func _end_options() -> Array:

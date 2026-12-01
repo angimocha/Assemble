@@ -271,6 +271,10 @@ func _build_sidebar() -> Control:
 		["Conquistas", "achievements", Progress.get_stat("runs") > 0,
 			"Histórico das suas runs: vitórias, melhor andar e coleção." if Progress.get_stat("runs") > 0
 			else "Este submenu ainda está bloqueado. Jogue uma run para desbloquear."],
+		["Runs anteriores", "runs", not Progress.get_history().is_empty(),
+			"Registro das últimas %s runs: resultado, time final, MVP e caminho escolhido." % Progress.MAX_HISTORY
+			if not Progress.get_history().is_empty()
+			else "Termine uma run (vitória ou derrota) para começar o registro."],
 		["Laboratorio", "lab", false, "Laboratório bloqueado: este recurso ainda não está disponível."]
 	], false)
 
@@ -326,6 +330,8 @@ func _show_comment(comment: String, id: String) -> void:
 		_open_file("composicoes.md")
 	elif id == "achievements":
 		_open_file("historico.log")
+	elif id == "runs":
+		_open_file("runs.log")
 	elif id == "editor":
 		_open_file("main.gd")
 	elif id == "files":
@@ -464,6 +470,8 @@ func _file_lines(file_name: String) -> Array:
 			a.append({"i": 1, "a": "composicoes()", "c": "# abre composicoes.md", "id": "comps"})
 			if Progress.get_stat("runs") > 0:
 				a.append({"i": 1, "a": "historico()", "c": "# abre historico.log", "id": "history"})
+			if not Progress.get_history().is_empty():
+				a.append({"i": 1, "a": "runs()", "c": "# abre runs.log", "id": "runs"})
 			a.append({"i": 1, "a": "sobre()", "c": "# abre sobre.md", "id": "about"})
 			a.append({"i": 1, "a": "sair()", "c": "# fecha o jogo", "id": "quit"})
 		"personagens.json":
@@ -472,6 +480,8 @@ func _file_lines(file_name: String) -> Array:
 			a.append_array(_compositions_file())
 		"historico.log":
 			a.append_array(_history_file())
+		"runs.log":
+			a.append_array(_runs_file())
 		"sobre.md":
 			a.append({"i": 0, "t": _kw("# ASSEMBLE")})
 			a.append({"i": 0, "t": " "})
@@ -595,6 +605,8 @@ func _on_action(id: String) -> void:
 			_open_file("composicoes.md")
 		"history":
 			_open_file("historico.log")
+		"runs":
+			_open_file("runs.log")
 		"about":
 			_open_file("sobre.md")
 		"quit":
@@ -772,4 +784,53 @@ func _history_file() -> Array:
 		var label: String = row[1]
 		var dots := ".".repeat(maxi(2, 26 - label.length()))
 		a.append({"i": 0, "t": _c("#569cd6", "[%s]" % row[0]) + " " + label + " " + _cm(dots) + " " + _nm(row[2])})
+	if not Progress.get_history().is_empty():
+		a.append({"i": 0, "t": " "})
+		a.append({"i": 0, "t": _cm("// detalhes de cada run em runs.log")})
+	return a
+
+
+func _runs_file() -> Array:
+	var a: Array = []
+	var history := Progress.get_history()
+	a.append({"i": 0, "t": _cm("// runs.log - %s runs registradas (guarda as %s mais recentes)" % [history.size(), Progress.MAX_HISTORY])})
+	a.append({"i": 0, "t": _cm("// use a roda do mouse para rolar")})
+	for run: Dictionary in history:
+		a.append({"i": 0, "t": " "})
+		var victory: bool = run.get("victory", false)
+		var result := _c("#7dff8a", "VITORIA") if victory else _c("#ff6b6b", "DERROTA")
+		a.append({"i": 0, "t": _kw("== Run #%s" % run.get("number", "?")) + "  " + _cm(str(run.get("date", ""))) + "  " + result +
+			"  " + _nm("andar %s/%s" % [run.get("floor", 0), run.get("floors", 10)])})
+		if not victory and str(run.get("defeated_by", "")) != "":
+			a.append({"i": 1, "t": _c("#ff6b6b", "derrotado por: %s" % run.defeated_by)})
+		elif victory:
+			a.append({"i": 1, "t": _c("#7dff8a", "o Ransomware foi descriptografado!")})
+		a.append({"i": 1, "t": "vida %s/%s   nível %s   ouro final %s   ouro ganho %s" % [
+			run.get("hp", 0), run.get("max_hp", 0), run.get("level", 0), run.get("gold", 0), run.get("gold_earned", 0)]})
+		a.append({"i": 1, "t": "batalhas: %s vitórias, %s derrotas" % [run.get("wins", 0), run.get("losses", 0)]})
+		a.append({"i": 1, "t": "elites vencidas: %s   melhor sequência: %s" % [run.get("elites", 0), run.get("best_streak", 0)]})
+		a.append({"i": 1, "t": _cm("duração: %s min" % run.get("minutes", 0))})
+		var mvp := str(run.get("mvp", ""))
+		if mvp != "":
+			var total := maxi(int(run.get("total_damage", 0)), 1)
+			var share := roundi(100.0 * int(run.get("mvp_damage", 0)) / total)
+			a.append({"i": 1, "t": _fn("MVP: %s" % mvp) + "  " + _nm("%s de dano (%s%% do time)" % [run.get("mvp_damage", 0), share])})
+		var team: PackedStringArray = []
+		for unit: Dictionary in run.get("team", []):
+			team.append("%s %s" % [unit.get("name", "?"), "*".repeat(int(unit.get("tier", 1)))])
+		if not team.is_empty():
+			var lines := _wrap("time: " + ", ".join(team), WRAP_CHARS - 2)
+			for i in lines.size():
+				a.append({"i": 1 if i == 0 else 2, "t": _ty(lines[i])})
+		var traits: Array = run.get("traits", [])
+		if not traits.is_empty():
+			for line in _wrap("composições: " + ", ".join(traits), WRAP_CHARS - 2):
+				a.append({"i": 1, "t": _st(line)})
+		var visited: Dictionary = run.get("nodes", {})
+		if not visited.is_empty():
+			var path: PackedStringArray = []
+			for node_type in visited:
+				path.append("%s x%s" % [node_type, visited[node_type]])
+			for line in _wrap("caminho: " + ", ".join(path), WRAP_CHARS - 2):
+				a.append({"i": 1, "t": _cm(line)})
 	return a

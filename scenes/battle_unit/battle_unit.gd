@@ -164,6 +164,8 @@ func take_damage(amount: int, source: Variant = null, ignore_armor := false) -> 
 		var lifesteal: float = source.get_lifesteal()
 		if lifesteal > 0.0:
 			source.heal(roundi(dealt * lifesteal), false)
+		if source.stats.team == UnitStats.Team.PLAYER:
+			RunController.record_damage(source.stats.name, dealt)
 
 	took_damage.emit(dealt, source)
 	if killing_blow and Fx.is_alive(source):
