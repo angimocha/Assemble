@@ -15,6 +15,7 @@ var log_lines: PackedStringArray = []
 
 
 func _ready() -> void:
+	Progress.enabled = false
 	Engine.time_scale = 8.0
 	Arena.run_enabled = true
 	arena = ARENA.instantiate()

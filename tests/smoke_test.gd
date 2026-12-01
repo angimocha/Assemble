@@ -16,6 +16,7 @@ var results: Array[String] = []
 
 
 func _ready() -> void:
+	Progress.enabled = false
 	Engine.time_scale = 6.0
 	Arena.run_enabled = false
 	arena = ARENA.instantiate()

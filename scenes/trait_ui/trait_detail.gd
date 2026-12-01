@@ -9,12 +9,12 @@ const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const ACTIVE_COLOR := "fafa82"
 const BOARD_COLOR := Color("7dff8a")
 const BENCH_COLOR := Color("6fb7ff")
-const WIDTH := 220.0
+const WIDTH := 330.0
 
 
 static func create(trait_data: Trait, unique_units: int, tree: SceneTree) -> TraitDetail:
 	var detail := TraitDetail.new()
-	detail.add_theme_constant_override("separation", 4)
+	detail.add_theme_constant_override("separation", 6)
 	detail._build(trait_data, unique_units, tree)
 	return detail
 
@@ -32,28 +32,30 @@ func _build(trait_data: Trait, unique_units: int, tree: SceneTree) -> void:
 	title.text = "%s  (%s)" % [trait_data.name, "funcao" if trait_data.is_role else "familia"]
 	header.add_child(title)
 	add_child(header)
-
-	# Descrição + níveis
-	var text := RichTextLabel.new()
-	text.bbcode_enabled = true
-	text.fit_content = true
-	text.scroll_active = false
-	text.custom_minimum_size = Vector2(WIDTH, 0)
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text.add_theme_constant_override("line_separation", -2)
+	
+	# Descrição
+	_add_text(trait_data.description)
+	
+	# Níveis (o ativo em destaque)
 	var level := trait_data.unit_requirements.filter(func(req: int): return unique_units >= req).size()
-	var lines: PackedStringArray = [trait_data.description, ""]
+	var level_lines: PackedStringArray = []
 	for i in trait_data.level_descriptions.size():
 		var line := trait_data.level_descriptions[i]
 		if i == level - 1:
-			lines.append("[color=#%s]> %s[/color]" % [ACTIVE_COLOR, line])
+			level_lines.append("[color=#%s]> %s[/color]" % [ACTIVE_COLOR, line])
 		else:
-			lines.append("[color=#8a8a8a]%s[/color]" % line)
-	lines.append("")
-	lines.append("No tabuleiro: [color=#%s]%s[/color] unicos" % [ACTIVE_COLOR, unique_units])
-	text.text = "\n".join(lines)
-	add_child(text)
-
+			level_lines.append("[color=#8a8a8a]  %s[/color]" % line)
+	_add_text("\n".join(level_lines))
+	
+	# Situação atual
+	var status := "No tabuleiro: [color=#%s]%s[/color] diferentes" % [ACTIVE_COLOR, unique_units]
+	if level < trait_data.unit_requirements.size():
+		var missing := trait_data.unit_requirements[level] - unique_units
+		status += "  -  %s %s para o proximo nivel" % ["falta" if missing == 1 else "faltam", missing]
+	else:
+		status += "  -  nivel maximo!"
+	_add_text(status)
+	
 	# Membros
 	var owned := _owned_units(tree)
 	var members := HFlowContainer.new()
@@ -64,15 +66,19 @@ func _build(trait_data: Trait, unique_units: int, tree: SceneTree) -> void:
 		if stats.traits.has(trait_data):
 			members.add_child(_member_portrait(stats, owned.get(stats.name, "")))
 	add_child(members)
+	_add_text("[color=#7dff8a]tabuleiro[/color]   [color=#6fb7ff]banco[/color]   [color=#666666]nao tem[/color]")
 
-	var legend := RichTextLabel.new()
-	legend.bbcode_enabled = true
-	legend.fit_content = true
-	legend.scroll_active = false
-	legend.custom_minimum_size = Vector2(WIDTH, 0)
-	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	legend.text = "[color=#7dff8a]tabuleiro[/color] - [color=#6fb7ff]banco[/color] - [color=#666666]nao tem[/color]"
-	add_child(legend)
+
+func _add_text(bbcode: String) -> void:
+	var text := RichTextLabel.new()
+	text.bbcode_enabled = true
+	text.fit_content = true
+	text.scroll_active = false
+	text.custom_minimum_size = Vector2(WIDTH, 0)
+	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text.add_theme_constant_override("line_separation", 0)
+	text.text = bbcode
+	add_child(text)
 
 
 func _member_portrait(stats: UnitStats, where: String) -> Control:

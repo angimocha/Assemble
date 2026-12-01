@@ -257,7 +257,10 @@ func _build_sidebar() -> Control:
 	v.add_child(_margin(_label("▾  ASSEMBLE", Color.WHITE), 7, 2, 0, 2))
 	_add_tree_group(v, "Lobby", "lobby", [
 		["Visao geral", "overview", true, "Visão geral desbloqueada: aqui ficam os módulos disponíveis para iniciar a experiência."],
-		["Personagens", "characters", true, "Personagens desbloqueados: consulte as unidades e suas classes no arquivo personagens.json."],
+		["Personagens", "characters", true, "Compêndio de personagens: %s/%s descobertos. Compre um personagem numa run para liberar os dados dele." % [
+			Progress.known_unit_count(), UNIT_POOL.available_units.size()]],
+		["Composicoes", "compositions", true, "Compêndio de composições: %s/%s desbloqueadas. Ative uma composição numa batalha para liberar os bônus." % [
+			Progress.known_trait_count(), _all_traits().size()]],
 		["Arquivos", "files", true, "Arquivos do projeto: scripts, dados e documentação do ASSEMBLE."]
 	], true)
 	_add_tree_group(v, "Desenvolvimento", "dev", [
@@ -265,7 +268,9 @@ func _build_sidebar() -> Control:
 		["Console", "console", true, "Console desbloqueado: acompanhe as mensagens de inicialização e execução."]
 	], false)
 	_add_tree_group(v, "Extras", "extras", [
-		["Conquistas", "achievements", false, "Este submenu ainda está bloqueado. Continue jogando para desbloquear este conteúdo."],
+		["Conquistas", "achievements", Progress.get_stat("runs") > 0,
+			"Histórico das suas runs: vitórias, melhor andar e coleção." if Progress.get_stat("runs") > 0
+			else "Este submenu ainda está bloqueado. Jogue uma run para desbloquear."],
 		["Laboratorio", "lab", false, "Laboratório bloqueado: este recurso ainda não está disponível."]
 	], false)
 
@@ -317,6 +322,10 @@ func _show_comment(comment: String, id: String) -> void:
 		_comment_label.text = "[color=#6a9955]// %s[/color]\n%s" % [id, comment]
 	if id == "characters":
 		_open_file("personagens.json")
+	elif id == "compositions":
+		_open_file("composicoes.md")
+	elif id == "achievements":
+		_open_file("historico.log")
 	elif id == "editor":
 		_open_file("main.gd")
 	elif id == "files":
@@ -394,7 +403,8 @@ func _build_terminal() -> Control:
 	var texts := [
 		"[color=#6a9955]$[/color] godot --run assemble",
 		"[color=#6a9955]>[/color] carregando unidades ........ [color=#4ec9b0][lb]ok[rb][/color]",
-		"[color=#6a9955]>[/color] 18 unidades, 10 composições carregadas",
+		"[color=#6a9955]>[/color] %s/%s personagens e %s/%s composições descobertos" % [
+			Progress.known_unit_count(), UNIT_POOL.available_units.size(), Progress.known_trait_count(), _all_traits().size()],
 	]
 	for t in texts:
 		var r := _rich(t)
@@ -446,27 +456,22 @@ func _file_lines(file_name: String) -> Array:
 			a.append({"i": 0, "t": _kw("extends") + " " + _ty("Control")})
 			a.append({"i": 0, "t": " "})
 			a.append({"i": 0, "t": _kw("const") + " " + _vr("TITULO") + " = " + _st("\"ASSEMBLE\"")})
-			a.append({"i": 0, "t": _kw("const") + " " + _vr("UNIDADES") + " = " + _nm("4")})
+			a.append({"i": 0, "t": _kw("const") + " " + _vr("UNIDADES") + " = " + _nm(str(UNIT_POOL.available_units.size()))})
 			a.append({"i": 0, "t": " "})
 			a.append({"i": 0, "t": _kw("func") + " " + _fn("menu") + "():"})
 			a.append({"i": 1, "a": "jogar()", "c": "# inicia a partida", "id": "play"})
 			a.append({"i": 1, "a": "personagens()", "c": "# abre personagens.json", "id": "chars"})
+			a.append({"i": 1, "a": "composicoes()", "c": "# abre composicoes.md", "id": "comps"})
+			if Progress.get_stat("runs") > 0:
+				a.append({"i": 1, "a": "historico()", "c": "# abre historico.log", "id": "history"})
 			a.append({"i": 1, "a": "sobre()", "c": "# abre sobre.md", "id": "about"})
 			a.append({"i": 1, "a": "sair()", "c": "# fecha o jogo", "id": "quit"})
 		"personagens.json":
-			var units := []
-			for unit_stats: UnitStats in UNIT_POOL.available_units:
-				units.append([unit_stats.name] + Array(Trait.get_trait_names(unit_stats.traits)))
-			a.append({"i": 0, "t": "{"})
-			a.append({"i": 1, "t": _vr("\"unidades\"") + ": [lb]"})
-			for u in units:
-				a.append({"i": 2, "t": "{" + _vr("\"nome\"") + ": " + _st("\"%s\"" % u[0]) + ","})
-				var classes: PackedStringArray = []
-				for c in u.slice(1):
-					classes.append(_st("\"%s\"" % c))
-				a.append({"i": 3, "t": _vr("\"classes\"") + ": [lb]" + ", ".join(classes) + "[rb]},"})
-			a.append({"i": 1, "t": "[rb]"})
-			a.append({"i": 0, "t": "}"})
+			a.append_array(_characters_file())
+		"composicoes.md":
+			a.append_array(_compositions_file())
+		"historico.log":
+			a.append_array(_history_file())
 		"sobre.md":
 			a.append({"i": 0, "t": _kw("# ASSEMBLE")})
 			a.append({"i": 0, "t": " "})
@@ -476,7 +481,8 @@ func _file_lines(file_name: String) -> Array:
 			a.append({"i": 0, "t": _st("-") + " Compre unidades na loja"})
 			a.append({"i": 0, "t": _st("-") + " Posicione no tabuleiro"})
 			a.append({"i": 0, "t": _st("-") + " Clique em iniciar batalha"})
-			a.append({"i": 0, "t": _st("-") + " Derrote o " + _ty("Malware")})
+			a.append({"i": 0, "t": _st("-") + " Atravesse o mapa e derrote o " + _ty("Ransomware")})
+			a.append({"i": 0, "t": _st("-") + " Consulte " + _fn("personagens.json") + " e " + _fn("composicoes.md")})
 			a.append({"i": 0, "t": _st("-") + " Venda unidades em " + _fn("Vender")})
 	return a
 
@@ -486,6 +492,8 @@ func _language_of(file_name: String) -> String:
 		return "GDScript"
 	if file_name.ends_with(".json"):
 		return "JSON"
+	if file_name.ends_with(".log"):
+		return "Log"
 	return "Markdown"
 
 
@@ -583,6 +591,10 @@ func _on_action(id: String) -> void:
 			_play()
 		"chars":
 			_open_file("personagens.json")
+		"comps":
+			_open_file("composicoes.md")
+		"history":
+			_open_file("historico.log")
 		"about":
 			_open_file("sobre.md")
 		"quit":
@@ -605,3 +617,159 @@ func _play_terminal() -> void:
 func _blink_cursor() -> void:
 	_cursor_on = not _cursor_on
 	_cursor_label.text = CURSOR_BASE + ("_" if _cursor_on else " ")
+
+
+# ---------------------------------------------------------------- compêndio (progresso salvo)
+
+const WRAP_CHARS := 50
+
+
+## Todas as composições, famílias primeiro.
+func _all_traits() -> Array[Trait]:
+	var found: Array[Trait] = []
+	for unit_stats: UnitStats in UNIT_POOL.available_units:
+		for t: Trait in unit_stats.traits:
+			if not found.has(t):
+				found.append(t)
+	# Desbloqueadas primeiro; depois famílias antes de funções; depois por nome.
+	found.sort_custom(func(a: Trait, b: Trait):
+		var a_known := Progress.trait_level(a.name) > 0
+		var b_known := Progress.trait_level(b.name) > 0
+		if a_known != b_known:
+			return a_known
+		if a.is_role != b.is_role:
+			return not a.is_role
+		return a.name < b.name)
+	return found
+
+
+## Quebra um texto em linhas de até WRAP_CHARS caracteres.
+func _wrap(text: String, width := WRAP_CHARS) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	for paragraph in text.split("\n"):
+		var line := ""
+		for word in paragraph.split(" ", false):
+			if line.length() + word.length() + 1 > width and not line.is_empty():
+				lines.append(line)
+				line = word
+			else:
+				line = word if line.is_empty() else line + " " + word
+		lines.append(line)
+	return lines
+
+
+func _add_comment_block(a: Array, indent: int, text: String) -> void:
+	for line in _wrap(text, WRAP_CHARS - indent * 2):
+		a.append({"i": indent, "t": _cm("// " + line)})
+
+
+func _characters_file() -> Array:
+	var a: Array = []
+	var units: Array = UNIT_POOL.available_units.duplicate()
+	units.sort_custom(func(x: UnitStats, y: UnitStats):
+		return x.gold_cost < y.gold_cost if x.gold_cost != y.gold_cost else x.name < y.name)
+	a.append({"i": 0, "t": _cm("// personagens.json - %s/%s descobertos" % [Progress.known_unit_count(), units.size()])})
+	a.append({"i": 0, "t": _cm("// compre um personagem numa run para liberar os dados")})
+	a.append({"i": 0, "t": " "})
+	a.append({"i": 0, "t": "{"})
+	for u: UnitStats in units:
+		if not Progress.is_unit_known(u.name):
+			a.append({"i": 1, "t": _vr("\"???\"") + ": { " + _cm("// custo %s - bloqueado" % u.gold_cost) + " },"})
+			continue
+		a.append({"i": 1, "t": _vr("\"%s\"" % u.name) + ": {"})
+		a.append({"i": 2, "t": _vr("\"custo\"") + ": " + _nm(str(u.gold_cost)) + ","})
+		var traits: PackedStringArray = []
+		for t: Trait in u.traits:
+			traits.append(_st("\"%s\"" % t.name))
+		a.append({"i": 2, "t": _vr("\"composicoes\"") + ": [lb]" + ", ".join(traits) + "[rb],"})
+		a.append({"i": 2, "t": _vr("\"vida\"") + ": " + _nm(str(u.get_max_health())) + ", " +
+			_vr("\"dano\"") + ": " + _nm(str(u.get_attack_damage())) + ", " +
+			_vr("\"alcance\"") + ": " + _nm(str(u.attack_range)) + ","})
+		a.append({"i": 2, "t": _vr("\"vel_ataque\"") + ": " + _nm(str(u.attack_speed)) + ", " +
+			_vr("\"armadura\"") + ": " + _nm(str(u.armor)) + ", " +
+			_vr("\"mana\"") + ": " + _nm(str(u.max_mana)) + ","})
+		var tags: PackedStringArray = []
+		if u.overheat:
+			tags.append(_st("\"Superaquecimento\""))
+		if u.loose_connection:
+			tags.append(_st("\"Solda Fria\""))
+		if u.immobile:
+			tags.append(_st("\"Imóvel\""))
+		if u.displacement_immune:
+			tags.append(_st("\"Inabalável\""))
+		if not tags.is_empty():
+			a.append({"i": 2, "t": _vr("\"especial\"") + ": [lb]" + ", ".join(tags) + "[rb],"})
+		if u.ability_name:
+			a.append({"i": 2, "t": _vr("\"habilidade\"") + ": " + _st("\"%s\"" % u.ability_name) + ","})
+			_add_comment_block(a, 3, u.get_ability_description())
+		if u.passive_name:
+			a.append({"i": 2, "t": _vr("\"passiva\"") + ": " + _st("\"%s\"" % u.passive_name) + ","})
+			_add_comment_block(a, 3, u.get_passive_description())
+		var best := Progress.best_tier(u.name)
+		a.append({"i": 2, "t": _vr("\"melhor\"") + ": " + _st("\"%s estrela%s\"" % [best, "s" if best > 1 else ""])})
+		a.append({"i": 1, "t": "},"})
+	a.append({"i": 0, "t": "}"})
+	return a
+
+
+func _compositions_file() -> Array:
+	var a: Array = []
+	var traits := _all_traits()
+	a.append({"i": 0, "t": _kw("# Composições - %s/%s desbloqueadas" % [Progress.known_trait_count(), traits.size()])})
+	a.append({"i": 0, "t": _cm("Ative uma composição numa batalha para liberar os bônus.")})
+	a.append({"i": 0, "t": _cm("Use a roda do mouse para rolar.")})
+	for t: Trait in traits:
+		a.append({"i": 0, "t": " "})
+		var kind := "função" if t.is_role else "família"
+		var levels: PackedStringArray = []
+		for req: int in t.unit_requirements:
+			levels.append(str(req))
+		var members: Array = UNIT_POOL.available_units.filter(func(u: UnitStats): return u.traits.has(t))
+		var best := Progress.trait_level(t.name)
+		if best <= 0:
+			a.append({"i": 0, "t": _kw("## ???") + _cm("  -  %s  -  níveis %s" % [kind, "/".join(levels)])})
+			a.append({"i": 0, "t": _cm("// bloqueada: ative-a numa batalha")})
+			var known := members.filter(func(u: UnitStats): return Progress.is_unit_known(u.name)).size()
+			a.append({"i": 0, "t": _cm("// %s personagens, descobertos: %s" % [members.size(), known])})
+			continue
+		a.append({"i": 0, "t": _kw("## %s" % t.name) + _cm("  -  %s  -  níveis %s" % [kind, "/".join(levels)])})
+		for line in _wrap(t.description):
+			a.append({"i": 0, "t": line})
+		a.append({"i": 0, "t": " "})
+		for i in t.level_descriptions.size():
+			var reached := i < best
+			var mark := "[x]" if reached else "[ ]"
+			var wrapped := _wrap(t.level_descriptions[i], WRAP_CHARS - 4)
+			for j in wrapped.size():
+				var prefix := (mark + " ") if j == 0 else "    "
+				var text: String = prefix + wrapped[j]
+				a.append({"i": 1, "t": _c("#7dff8a", text) if reached else _c("#858585", text)})
+		var names: PackedStringArray = []
+		for u: UnitStats in members:
+			names.append(u.name if Progress.is_unit_known(u.name) else "???")
+		a.append({"i": 0, "t": " "})
+		for line in _wrap("Membros: " + ", ".join(names)):
+			a.append({"i": 0, "t": _ty(line)})
+	return a
+
+
+func _history_file() -> Array:
+	var a: Array = []
+	var floors := Balance.cfg.run_floors
+	var three_stars := UNIT_POOL.available_units.filter(func(u: UnitStats): return Progress.best_tier(u.name) >= 3).size()
+	var rows := [
+		["run", "runs iniciadas", str(Progress.get_stat("runs"))],
+		["run", "vitórias", str(Progress.get_stat("victories"))],
+		["run", "melhor andar", "%s/%s" % [Progress.get_stat("best_floor"), floors]],
+		["run", "chefes derrotados", str(Progress.get_stat("bosses"))],
+		["colecao", "personagens", "%s/%s" % [Progress.known_unit_count(), UNIT_POOL.available_units.size()]],
+		["colecao", "composições", "%s/%s" % [Progress.known_trait_count(), _all_traits().size()]],
+		["colecao", "personagens 3 estrelas", str(three_stars)],
+	]
+	a.append({"i": 0, "t": _cm("# historico.log - progresso salvo entre runs")})
+	a.append({"i": 0, "t": " "})
+	for row in rows:
+		var label: String = row[1]
+		var dots := ".".repeat(maxi(2, 26 - label.length()))
+		a.append({"i": 0, "t": _c("#569cd6", "[%s]" % row[0]) + " " + label + " " + _cm(dots) + " " + _nm(row[2])})
+	return a

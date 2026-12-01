@@ -44,6 +44,7 @@ func _update_unit_combinations(tier: int) -> void:
 func _combine_units(unit1: Unit, unit2: Unit, unit3: Unit) -> void:
 	_transfer_items(unit1, [unit2, unit3])
 	unit1.stats.tier += 1
+	Progress.discover_unit(unit1.stats)
 	unit2.remove_from_group("units")
 	unit3.remove_from_group("units")
 	unit2.animations.play_combine_animation(unit1.global_position + Arena.QUARTER_CELL_SIZE)

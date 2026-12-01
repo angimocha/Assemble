@@ -14,12 +14,12 @@ const TYPE_NAMES := {
 }
 
 const TYPE_HINTS := {
-	Type.BATTLE: "Combate normal. Renda + chance de componente.",
-	Type.ELITE: "Inimigos mais fortes e com itens. Recompensa: escolha 1 componente + ouro.",
-	Type.EVENT: "Encontro aleatorio com escolhas.",
-	Type.SHOP: "Compre itens e reparos com ouro.",
-	Type.REST: "Recupere vida ou ganhe XP.",
-	Type.BOSS: "Fim do Ato 1.",
+	Type.BATTLE: "Combate normal.\nRecompensa: renda + chance de componente.",
+	Type.ELITE: "Inimigos mais fortes e com itens.\nRecompensa: escolha 1 componente + ouro extra.",
+	Type.EVENT: "Encontro aleatorio.\nVoce escolhe o que fazer.",
+	Type.SHOP: "Compre componentes, itens combinados\ne reparos com ouro.",
+	Type.REST: "Escolha entre recuperar vida\nou ganhar XP.",
+	Type.BOSS: "Ransomware, o chefe do Ato 1.\nSe perder, pode tentar de novo enquanto tiver vida.",
 }
 
 var id: int

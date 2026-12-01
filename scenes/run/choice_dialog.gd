@@ -64,7 +64,7 @@ func _ready() -> void:
 	_body.fit_content = true
 	_body.scroll_active = false
 	_body.custom_minimum_size = Vector2(PANEL_WIDTH, 0)
-	_body.add_theme_constant_override("line_separation", -2)
+	_body.add_theme_constant_override("line_separation", 2)
 	box.add_child(_body)
 
 	_scroll = ScrollContainer.new()

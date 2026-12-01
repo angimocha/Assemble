@@ -31,6 +31,7 @@ func _ready() -> void:
 	trait_tracker.traits_changed.connect(traits.update_traits)
 	sell_portal.unit_sold.connect(bench_items.return_items_from_unit)
 	unit_combiner.items_overflow.connect(bench_items.add_items)
+	unit_spawner.unit_spawned.connect(func(unit: Unit): Progress.discover_unit(unit.stats))
 	
 	MusicPlayer.play(arena_music_stream)
 	UnitNavigation.initialize(battle_grid, game_area)

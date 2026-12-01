@@ -12,6 +12,7 @@ var run: RunController
 
 
 func _ready() -> void:
+	Progress.enabled = false
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--out="):
 			out_dir = arg.substr(6)

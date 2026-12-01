@@ -174,6 +174,7 @@ func _prepare_fight() -> void:
 	for battle_unit in battle_units:
 		_apply_item_modifiers(battle_unit)
 	_apply_team_traits(player_units)
+	Progress.record_traits(Trait.count_unique_units(player_units.map(func(u: BattleUnit): return u.stats)))
 	_apply_team_traits(enemy_units)
 
 	UnitNavigation.update_occupied_tiles()

@@ -1,7 +1,9 @@
 class_name UnitTooltip
 extends VBoxContainer
 
-const INFO_WIDTH := 190.0
+const INFO_WIDTH := 300.0
+## Espaço entre as seções (composições / atributos / habilidade / passiva).
+const SECTION_GAP := 5
 
 @export var stats: UnitStats:
 	set(value):
@@ -39,20 +41,16 @@ var on_item_removed: Callable
 @onready var mana_label: Label = %ManaLabel
 @onready var item_container: HBoxContainer = %ItemContainer
 
-var info_label: RichTextLabel
+var sections_box: VBoxContainer
 var item_hint: Label
 
 
 func _ready() -> void:
-	info_label = RichTextLabel.new()
-	info_label.bbcode_enabled = true
-	info_label.fit_content = true
-	info_label.scroll_active = false
-	info_label.custom_minimum_size = Vector2(INFO_WIDTH, 0)
-	info_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info_label.add_theme_constant_override("line_separation", -2)
-	add_child(info_label)
-	move_child(info_label, item_container.get_index())
+	sections_box = VBoxContainer.new()
+	sections_box.add_theme_constant_override("separation", SECTION_GAP)
+	sections_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sections_box)
+	move_child(sections_box, item_container.get_index())
 
 	item_hint = Label.new()
 	item_hint.text = "clique num item para remove-lo"
@@ -73,14 +71,19 @@ func _on_stats_changed() -> void:
 	mana_label.text = "%s/%s" % [stats.mana, stats.max_mana]
 
 
+## Cada seção vira um bloco separado por um pequeno espaço.
 func _update_info() -> void:
-	var lines: PackedStringArray = []
+	for child in sections_box.get_children():
+		child.queue_free()
+
 	var trait_names := Trait.get_trait_names(stats.traits)
 	if not trait_names.is_empty():
-		lines.append("[color=#fafa82]%s[/color]" % " - ".join(trait_names))
-	lines.append("Dano %s - Vel. %s - Alcance %s - Armadura %s" % [
-		stats.get_attack_damage(), snappedf(stats.attack_speed, 0.01), stats.attack_range, stats.armor
-	])
+		_add_section("[color=#fafa82]%s[/color]" % "  |  ".join(trait_names))
+
+	var attributes: PackedStringArray = [
+		"Dano %s   Vel. ataque %s   Alcance %s   Armadura %s" % [
+			stats.get_attack_damage(), snappedf(stats.attack_speed, 0.01), stats.attack_range, stats.armor],
+	]
 	var tags: PackedStringArray = []
 	if stats.overheat:
 		tags.append("[color=#ff8a3d]Superaquecimento[/color]")
@@ -91,14 +94,26 @@ func _update_info() -> void:
 	if stats.displacement_immune:
 		tags.append("Inabalavel")
 	if not tags.is_empty():
-		lines.append(" - ".join(tags))
+		attributes.append("  |  ".join(tags))
+	_add_section("\n".join(attributes))
+
 	if stats.ability_name:
-		lines.append("[color=#9fd3ff]%s[/color] (mana %s): %s" % [
-			stats.ability_name, stats.max_mana, stats.get_ability_description()
-		])
+		_add_section("[color=#9fd3ff]HABILIDADE: %s[/color]  [color=#8a8f98](%s de mana)[/color]\n%s" % [
+			stats.ability_name, stats.max_mana, stats.get_ability_description()])
 	if stats.passive_name:
-		lines.append("[color=#7dff8a]%s[/color]: %s" % [stats.passive_name, stats.get_passive_description()])
-	info_label.text = "\n".join(lines)
+		_add_section("[color=#7dff8a]PASSIVA: %s[/color]\n%s" % [stats.passive_name, stats.get_passive_description()])
+
+
+func _add_section(bbcode: String) -> void:
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.fit_content = true
+	label.scroll_active = false
+	label.custom_minimum_size = Vector2(INFO_WIDTH, 0)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_constant_override("line_separation", 0)
+	label.text = bbcode
+	sections_box.add_child(label)
 
 
 func _on_items_changed() -> void:

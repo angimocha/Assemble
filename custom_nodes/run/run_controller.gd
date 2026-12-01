@@ -69,6 +69,7 @@ func start_run() -> void:
 	win_streak = 0
 	loss_streak = 0
 	nodes = MapGenerator.generate(cfg, rng)
+	Progress.record_run_start()
 	current = null
 	_update_hud()
 	dialog.open(
@@ -380,11 +381,13 @@ func _show_rest() -> void:
 
 func _game_over() -> void:
 	var floor_reached := current.floor_index + 1 if current else 0
+	Progress.record_run_end(false, floor_reached)
 	dialog.open("Fim da run", "Sua vida acabou no andar %s de %s.\nO codigo nao compilou desta vez... ajuste as composicoes e tente outra vez!" % [
 		floor_reached, Balance.cfg.run_floors], _end_options())
 
 
 func _run_victory() -> void:
+	Progress.record_run_end(true, Balance.cfg.run_floors)
 	dialog.open("Ato 1 concluido!", "O [color=#ff6b6b]Ransomware[/color] foi descriptografado!\nVida restante: %s/%s - Ouro: %s - Nivel %s" % [
 		hp, max_hp, player_stats.gold, player_stats.level], _end_options())
 

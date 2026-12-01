@@ -53,7 +53,8 @@ func _ready() -> void:
 	legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	legend.position = Vector2(12, 300)
 	legend.size = Vector2(616, 50)
-	legend.text = "[color=#aaaaaa]Batalha - [color=#ff8a3d]Elite[/color] - [color=#c07dff]? Evento[/color] - [color=#ffd700]Loja[/color] - [color=#7dff8a]Descanso[/color] - [color=#ff6b6b]Chefe[/color]\nPasse o mouse sobre um no para ver o que ele oferece. O ouro guardado rende juros entre as batalhas.[/color]"
+	legend.add_theme_constant_override("line_separation", 3)
+	legend.text = "[color=#aaaaaa]Batalha[/color]     [color=#ff8a3d]Elite[/color]     [color=#c07dff]? Evento[/color]     [color=#ffd700]Loja[/color]     [color=#7dff8a]Descanso[/color]     [color=#ff6b6b]Chefe[/color]\n[color=#8a8f98]Dica: passe o mouse sobre um no para ver o que ele oferece.[/color]"
 	add_child(legend)
 
 	_close_button = Button.new()
@@ -109,7 +110,7 @@ func _rebuild() -> void:
 		button.focus_mode = Control.FOCUS_NONE
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.tooltip_text = "%s (andar %s)\n%s" % [node.get_type_name(), node.floor_index + 1, RunNode.TYPE_HINTS[node.type]]
+		button.tooltip_text = "%s  -  andar %s\n\n%s" % [node.get_type_name().to_upper(), node.floor_index + 1, RunNode.TYPE_HINTS[node.type]]
 		_style_node_button(button, node)
 		var is_available := choosing and available.has(node.id)
 		button.disabled = not is_available
