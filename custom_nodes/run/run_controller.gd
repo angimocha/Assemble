@@ -9,6 +9,10 @@ const ITEM_DB := preload("res://data/items/item_db.tres")
 const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const EVENT_LIST := preload("res://data/run/event_list.tres")
 const MENU_SCENE := "res://scenes/menu/menu_ide.tscn"
+## Trilhas da run: preparação/mapa, batalha comum/elite e chefe.
+const MUSIC_PREPARATION := preload("res://sounds/preparacao.wav")
+const MUSIC_BATTLE := preload("res://sounds/batalha.wav")
+const MUSIC_BOSS := preload("res://sounds/chefe.wav")
 
 var arena: Arena
 var player_stats: PlayerStats = preload("res://data/player/player_stats.tres")
@@ -44,7 +48,18 @@ func _ready() -> void:
 	_build_ui()
 	arena.battle_handler.battle_finished.connect(_on_battle_finished)
 	player_stats.changed.connect(_update_hud)
+	game_state.changed.connect(_update_music)
 	start_run()
+
+
+## Troca a trilha conforme o momento: preparação, batalha ou chefe.
+func _update_music() -> void:
+	if not game_state.is_battling():
+		MusicPlayer.play_music(MUSIC_PREPARATION)
+	elif current and current.type == RunNode.Type.BOSS:
+		MusicPlayer.play_music(MUSIC_BOSS)
+	else:
+		MusicPlayer.play_music(MUSIC_BATTLE)
 
 
 func _build_ui() -> void:

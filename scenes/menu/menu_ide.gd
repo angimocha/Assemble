@@ -8,6 +8,7 @@ const ICON = preload("res://icon.png")
 const ARENA_SCENE := "res://scenes/arena/arena.tscn"
 const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const ITEM_DB := preload("res://data/items/item_db.tres")
+const MENU_MUSIC := preload("res://sounds/menu.wav")
 const FS := 16
 const INDENT_PX := 12
 
@@ -43,6 +44,7 @@ const CURSOR_BASE := "[color=#6a9955]>[/color] pronto. pressione [color=#dcdcaa]
 
 
 func _ready() -> void:
+	MusicPlayer.play_music(MENU_MUSIC)
 	var bg := ColorRect.new()
 	bg.color = C_BG
 	add_child(bg)
