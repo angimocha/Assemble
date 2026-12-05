@@ -3,7 +3,7 @@
 [ext_resource type="TileSet" uid="uid://c0chx1drw6ddt" path="res://scenes/arena/tileset.tres" id="1_64ph8"]
 [ext_resource type="Script" uid="uid://1v8f0gortgfu" path="res://scenes/arena/arena.gd" id="1_p34ty"]
 [ext_resource type="Texture2D" uid="uid://mbxv0ayrsu3d" path="res://assets/sprites/star_particle.png" id="2_3p7kb"]
-[ext_resource type="AudioStream" path="res://sounds/preparacao.wav" id="2_th4wy"]
+[ext_resource type="AudioStream" path="res://sounds/kulakovka-cyberpunk-music-624631.mp3" id="2_th4wy"]
 [ext_resource type="Script" uid="uid://k04n4d6imqho" path="res://custom_nodes/play_area.gd" id="4_nfvuo"]
 [ext_resource type="Script" uid="uid://dvn2jwl1qt8h2" path="res://custom_nodes/unit_grid.gd" id="4_o6kfo"]
 [ext_resource type="Script" uid="uid://bio7ialwr0utw" path="res://components/tile_highlighter.gd" id="6_0fpan"]

@@ -10,9 +10,9 @@ const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const EVENT_LIST := preload("res://data/run/event_list.tres")
 const MENU_SCENE := "res://scenes/menu/menu_ide.tscn"
 ## Trilhas da run: preparação/mapa, batalha comum/elite e chefe.
-const MUSIC_PREPARATION := preload("res://sounds/preparacao.wav")
-const MUSIC_BATTLE := preload("res://sounds/batalha.wav")
-const MUSIC_BOSS := preload("res://sounds/chefe.wav")
+const MUSIC_PREPARATION := preload("res://sounds/kulakovka-cyberpunk-music-624631.mp3")
+const MUSIC_BATTLE := preload("res://sounds/monume-cyberpunk-603951.mp3")
+const MUSIC_BOSS := preload("res://sounds/poradovskyi-cyberpunk-cyberpunk-music-632727.mp3")
 
 var arena: Arena
 var player_stats: PlayerStats = preload("res://data/player/player_stats.tres")

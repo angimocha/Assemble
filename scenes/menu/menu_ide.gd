@@ -8,7 +8,7 @@ const ICON = preload("res://icon.png")
 const ARENA_SCENE := "res://scenes/arena/arena.tscn"
 const UNIT_POOL := preload("res://data/unit_pool/unit_pool.tres")
 const ITEM_DB := preload("res://data/items/item_db.tres")
-const MENU_MUSIC := preload("res://sounds/menu.wav")
+const MENU_MUSIC := preload("res://sounds/atlasaudio-cyberpunk-music-617559.mp3")
 const FS := 16
 const INDENT_PX := 12
 
